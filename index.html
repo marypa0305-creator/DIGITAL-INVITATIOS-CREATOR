@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NODO Estudio · Paso 1: Sobre de Papel y Sello de Cera</title>
+  <title>NODO Estudio · Generador de Invitaciones (Parte 1: Sobre de Papel y Cera)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="./elementos-graficos.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Allura&family=Bodoni+Moda:ital,wght@0,400;0,600;1,400&family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=DM+Serif+Display:ital@0;1&family=Great+Vibes&family=Italianno&family=Josefin+Sans:wght@300;400;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&family=Marcellus&family=Montserrat:wght@300;400;500;600&family=Parisienne&family=Petit+Formal+Script&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Prata&family=Raleway:wght@300;400;500;600&family=Sacramento&family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
   <style>
-    /* Textura de papel artesanal con fibra, grano y veta */
+    /* Textura de papel artesanal con grano y fibras finas */
     .papel-artesanal {
       background-image:
         radial-gradient(rgba(55, 40, 25, 0.055) 0.85px, transparent 0.85px),
@@ -23,30 +23,30 @@
       perspective: 1400px;
     }
 
-    /* Solapa superior del sobre con doblez */
+    /* Solapa superior triangular del sobre */
     .solapa-sobre {
       transform-origin: top center;
       transform-style: preserve-3d;
-      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
-      z-index: 22;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
+      z-index: 25;
     }
 
     .sobre-abierto .solapa-sobre {
-      transform: rotateX(174deg);
+      transform: rotateX(176deg);
       filter: brightness(0.92);
-      z-index: 4;
+      z-index: 5;
     }
 
-    /* Sello de cera fundida con relieve */
+    /* Sello de cera fundida orgánico con relieve */
     .sello-cera {
       border-radius: 47% 53% 49% 51% / 52% 46% 54% 48%;
       box-shadow:
-        inset 0 2px 4px rgba(255, 255, 255, 0.36),
-        inset 0 -3px 6px rgba(0, 0, 0, 0.44),
+        inset 0 2px 4px rgba(255, 255, 255, 0.38),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.45),
         0 9px 20px rgba(0, 0, 0, 0.28),
-        0 0 0 3px rgba(255, 255, 255, 0.16);
-      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
-      z-index: 30;
+        0 0 0 3px rgba(255, 255, 255, 0.18);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+      z-index: 32;
     }
 
     .sello-cera::before {
@@ -54,27 +54,45 @@
       position: absolute;
       inset: 5px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.32);
       pointer-events: none;
     }
 
     .sobre-abierto .sello-cera {
       opacity: 0;
-      transform: translate(-50%, -50%) scale(0.45) rotate(-20deg);
+      transform: translate(-50%, -50%) scale(0.42) rotate(-20deg);
       pointer-events: none;
     }
 
-    /* Tarjeta con el mensaje de los novios / clientes que sale del sobre */
+    /* Tarjeta con el mensaje: 100% oculta dentro del sobre cerrado */
     .tarjeta-mensaje {
-      transform: translateY(28px);
-      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.28s, box-shadow 0.75s ease 0.28s;
+      opacity: 0;
+      visibility: hidden;
+      clip-path: inset(100% 0 0 0);
+      transform: translateY(42px);
+      transition:
+        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.32s,
+        clip-path 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.32s,
+        opacity 0.35s ease 0.32s,
+        visibility 0s linear 0.32s,
+        box-shadow 0.7s ease 0.32s;
       z-index: 12;
     }
 
+    /* Al abrir el sobre, la tarjeta emerge limpia desde adentro */
     .sobre-abierto .tarjeta-mensaje {
-      transform: translateY(-42px);
-      box-shadow: 0 20px 36px -12px rgba(28, 20, 14, 0.3);
-      z-index: 26;
+      opacity: 1;
+      visibility: visible;
+      clip-path: inset(0 0 0 0);
+      transform: translateY(-48px);
+      box-shadow: 0 22px 38px -12px rgba(28, 20, 14, 0.32);
+      z-index: 28;
+      transition:
+        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.32s,
+        clip-path 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.32s,
+        opacity 0.35s ease 0.32s,
+        visibility 0s linear 0s,
+        box-shadow 0.7s ease 0.32s;
     }
   </style>
 </head>
@@ -82,19 +100,21 @@
 
   <div class="max-w-7xl mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
 
-    <!-- PANEL IZQUIERDO: CONTROLES DEL SOBRE Y LA PRIMERA SECCIÓN -->
+    <!-- =========================================================
+         PANEL IZQUIERDO: BASE COMPLETA DEL GENERADOR
+         ========================================================= -->
     <section class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-stone-200 p-5 md:p-6 space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-4">
         <div>
-          <h1 class="text-xl font-bold text-stone-900">NODO Estudio · Paso 1: Sobre & Tarjeta de Mensaje</h1>
-          <p class="text-xs text-stone-500">Afinando la textura del papel, el sello de cera y la salida de la tarjeta</p>
+          <h1 class="text-xl font-bold text-stone-900">NODO Estudio · Generador de Invitaciones</h1>
+          <p class="text-xs text-stone-500">Parte 1 · Sobre cerrado de papel con sello de cera y tarjeta emergente</p>
         </div>
-        <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-950 border border-amber-300">
-          Paso 1 · Sobre y Mensaje
+        <span id="badge-paquete" class="px-3 py-1 rounded-full text-xs font-bold bg-stone-900 text-white">
+          Paquete 4 · Completo ($2,400 MXN)
         </span>
       </div>
 
-      <!-- 1. Modelo Base -->
+      <!-- 1. Modelo Base y Paquete -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label class="block text-[11px] font-semibold uppercase tracking-wider text-stone-500 mb-1">Modelo Base (8 Estilos)</label>
@@ -110,32 +130,42 @@
             <option value="xv-gala-perla">8. XV Años · Papel Rosa & Cera Dorada</option>
           </select>
         </div>
+
         <div>
-          <label class="block text-[11px] font-semibold uppercase tracking-wider text-stone-500 mb-1">Iniciales en el Sello de Cera</label>
-          <input type="text" id="txt-iniciales" value="C & S" oninput="marcarEditado(); actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2.5 text-sm bg-white">
+          <label class="block text-[11px] font-semibold uppercase tracking-wider text-stone-500 mb-1">Paquete</label>
+          <select id="paquete" onchange="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2.5 text-sm bg-stone-50 font-medium">
+            <option value="p1">Paquete 1 · Esencial ($250 MXN)</option>
+            <option value="p2">Paquete 2 · Sobre de Cera & Confirmación ($550 MXN)</option>
+            <option value="p3">Paquete 3 · Todas las Secciones ($1,200 MXN)</option>
+            <option value="p4" selected>Paquete 4 · Web + Subir Fotos + Rifa ($2,400 MXN)</option>
+          </select>
         </div>
       </div>
 
-      <!-- 2. Colores del Sobre, Cera y Tarjeta -->
-      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 bg-stone-50 p-3 rounded-xl border border-stone-200/70">
+      <!-- 2. Colores del Sobre, Cera, Tarjeta y Texto -->
+      <div class="grid grid-cols-2 sm:grid-cols-6 gap-2.5 bg-stone-50 p-3 rounded-xl border border-stone-200/70">
         <div>
-          <label class="block text-[10px] text-stone-600 mb-1">Fondo Escena</label>
+          <label class="block text-[10px] text-stone-600 mb-1">Fondo</label>
           <input type="color" id="col-bg" value="#F8F5F0" oninput="marcarEditado(); actualizarVista()" class="w-full h-8 rounded cursor-pointer bg-transparent">
         </div>
         <div>
-          <label class="block text-[10px] text-stone-600 mb-1">Papel del Sobre</label>
+          <label class="block text-[10px] text-stone-600 mb-1">Principal</label>
+          <input type="color" id="col-primario" value="#6F5643" oninput="marcarEditado(); actualizarVista()" class="w-full h-8 rounded cursor-pointer bg-transparent">
+        </div>
+        <div>
+          <label class="block text-[10px] text-stone-600 mb-1">Papel Sobre</label>
           <input type="color" id="col-papel-sobre" value="#E5DAC8" oninput="marcarEditado(); actualizarVista()" class="w-full h-8 rounded cursor-pointer bg-transparent">
         </div>
         <div>
-          <label class="block text-[10px] text-stone-600 mb-1">Sello de Cera</label>
+          <label class="block text-[10px] text-stone-600 mb-1">Sello Cera</label>
           <input type="color" id="col-cera" value="#8B4534" oninput="marcarEditado(); actualizarVista()" class="w-full h-8 rounded cursor-pointer bg-transparent">
         </div>
         <div>
-          <label class="block text-[10px] text-stone-600 mb-1">Tarjeta Mensaje</label>
+          <label class="block text-[10px] text-stone-600 mb-1">Tarjeta</label>
           <input type="color" id="col-tarjeta" value="#FFFDF9" oninput="marcarEditado(); actualizarVista()" class="w-full h-8 rounded cursor-pointer bg-transparent">
         </div>
         <div>
-          <label class="block text-[10px] text-stone-600 mb-1">Texto / Firma</label>
+          <label class="block text-[10px] text-stone-600 mb-1">Texto</label>
           <input type="color" id="col-texto" value="#2A2522" oninput="marcarEditado(); actualizarVista()" class="w-full h-8 rounded cursor-pointer bg-transparent">
         </div>
       </div>
@@ -201,9 +231,22 @@
         </div>
       </div>
 
-      <!-- 4. Datos del Sobre y Mensaje de los Novios / Clientes -->
+      <!-- 4. Gráficos de tu Repositorio -->
+      <div class="p-4 rounded-xl bg-stone-50 border border-stone-200/80 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-stone-700">Gráficos de tu Repositorio</span>
+          <label class="inline-flex items-center gap-1.5 text-[11px] text-stone-700 cursor-pointer">
+            <input type="checkbox" id="png-multiply" checked onchange="actualizarVista()" class="rounded accent-stone-900">
+            <span>Integrar fondo blanco (Multiply)</span>
+          </label>
+        </div>
+        <div id="catalogo-pngs" class="grid grid-cols-3 sm:grid-cols-6 gap-2 max-h-24 overflow-y-auto p-1"></div>
+      </div>
+
+      <!-- 5. Datos del Sobre y Tarjeta de Mensaje de los Novios / Clientes -->
       <div class="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-3">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-stone-800">Datos del Sobre & Mensaje Interno</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <label class="block text-xs font-semibold text-stone-600 mb-1">Tipo de Evento</label>
             <input type="text" id="txt-tipo" value="NUESTRA BODA" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-xs bg-white">
@@ -212,21 +255,31 @@
             <label class="block text-xs font-semibold text-stone-600 mb-1">Nombres / Festejada</label>
             <input type="text" id="txt-nombres" value="Camila & Sebastián" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-xs bg-white">
           </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-600 mb-1">Iniciales Sello Cera</label>
+            <input type="text" id="txt-iniciales" value="C & S" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-xs bg-white">
+          </div>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-stone-600 mb-1">Mensaje de los Novios / Clientes (Tarjeta que Sale del Sobre)</label>
+          <label class="block text-xs font-semibold text-stone-600 mb-1">
+            Mensaje de los Novios / Clientes (Permanece oculto dentro del sobre hasta que se abre)
+          </label>
           <textarea id="txt-mensaje-sobre" rows="3" oninput="actualizarVista()"
             class="w-full rounded-lg border-stone-300 border p-2 text-xs bg-white">Con mucha ilusión y amor te invitamos a acompañarnos en este día tan especial. Tu presencia hará que nuestro sueño sea completo.</textarea>
         </div>
       </div>
 
-      <!-- 5. Exportar o Publicar en GitHub -->
+      <!-- ========================================================= -->
+      <!-- [AQUÍ IRÁN LOS CONTROLES DE LA SIGUIENTE PARTE DEL CÓDIGO] -->
+      <!-- ========================================================= -->
+
+      <!-- 6. Exportar o Publicar en GitHub -->
       <div class="p-4 rounded-xl bg-stone-900 text-white space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <p class="text-xs font-bold uppercase tracking-wider text-amber-300">Guardar Prueba en GitHub o Descargar</p>
-            <p class="text-[11px] text-stone-300">Sube este avance a tu repositorio para probarlo en el celular</p>
+            <p class="text-[11px] text-stone-300">Descarga el .HTML o publícalo en eventos/ para probarlo en móvil</p>
           </div>
           <div class="flex gap-2">
             <button type="button" onclick="descargarHtml()" class="px-3.5 py-2 bg-white text-stone-900 text-xs font-bold rounded-lg hover:bg-stone-100">
@@ -241,7 +294,7 @@
           <summary class="cursor-pointer font-medium text-stone-200">Token y ruta en GitHub</summary>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-3">
             <input type="password" id="gh-token" placeholder="GitHub Token (ghp_...)" onchange="guardarGh()" class="rounded bg-stone-900 border border-stone-700 px-2.5 py-1.5 text-xs text-white">
-            <input type="text" id="gh-slug" placeholder="prueba-sobre-paso-1" class="rounded bg-stone-900 border border-stone-700 px-2.5 py-1.5 text-xs text-white">
+            <input type="text" id="gh-slug" placeholder="sobre-paso-1" class="rounded bg-stone-900 border border-stone-700 px-2.5 py-1.5 text-xs text-white">
             <input type="text" id="gh-carpeta" value="eventos" onchange="guardarGh()" class="rounded bg-stone-900 border border-stone-700 px-2.5 py-1.5 text-xs text-white">
           </div>
           <p id="gh-estado" class="text-[11px] text-amber-300 mt-2"></p>
@@ -249,32 +302,43 @@
       </div>
     </section>
 
-    <!-- PANEL DERECHO: VISTA PREVIA DEL SOBRE Y TARJETA DE MENSAJE -->
+    <!-- =========================================================
+         PANEL DERECHO: VISTA PREVIA MÓVIL (PARTE 1: SOBRE + MENSAJE)
+         ========================================================= -->
     <section class="lg:col-span-5 flex flex-col items-center">
       <div class="flex items-center gap-2 mb-2 text-xs text-stone-500">
-        <span>Vista previa móvil · Paso 1</span>
+        <span>Vista previa móvil · Parte 1</span>
         <button id="btn-sobre-toggle" type="button" onclick="toggleSobre()" class="px-3 py-1 rounded-full bg-stone-800 text-white text-[11px] font-medium">
           Abrir Sobre
         </button>
       </div>
 
-      <div id="marco-movil" class="escena-sobre w-full max-w-[390px] min-h-[640px] rounded-[40px] border-[8px] border-stone-900 shadow-2xl overflow-hidden relative flex flex-col justify-center p-5 papel-artesanal">
+      <div id="marco-movil" class="escena-sobre w-full max-w-[390px] min-h-[660px] rounded-[40px] border-[8px] border-stone-900 shadow-2xl overflow-hidden relative flex flex-col justify-between p-5 papel-artesanal">
 
-        <div onclick="toggleSobre()" class="cursor-pointer w-full relative pt-16 pb-2 select-none">
+        <!-- Cabecera sutil de la vista previa -->
+        <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.24em] opacity-60 pt-1">
+          <span id="cab-tipo">NUESTRA BODA</span>
+          <span id="cab-estado">Sobre Cerrado</span>
+        </div>
 
-          <!-- TARJETA CON EL MENSAJE DE LOS NOVIOS / CLIENTES QUE SALE DEL SOBRE -->
-          <div id="tarjeta-mensaje" class="tarjeta-mensaje mx-auto w-[92%] rounded-xl papel-artesanal border border-stone-300/90 p-4 text-center shadow-md relative">
-            <p class="text-[9px] uppercase tracking-[0.26em] opacity-65">Mensaje Especial</p>
-            <p id="prev-mensaje-sobre" class="mt-2 text-sm italic leading-relaxed" style="font-family: 'Cormorant Garamond', serif;"></p>
+        <!-- ESCENA CENTRAL: SOBRE DE PAPEL + SELLO DE CERA + TARJETA OCULTA HASTA ABRIR -->
+        <div onclick="toggleSobre()" class="cursor-pointer w-full relative my-auto pt-24 pb-4 select-none">
+
+          <!-- TARJETA CON EL MENSAJE (100% OCULTA CUANDO EL SOBRE ESTÁ CERRADO) -->
+          <div id="tarjeta-mensaje" class="tarjeta-mensaje mx-auto w-[92%] rounded-xl papel-artesanal border border-stone-300/90 p-4 text-center relative">
+            <div id="ornamento-tarjeta" class="flex justify-center mb-1.5"></div>
+            <p class="text-[9px] uppercase tracking-[0.26em] opacity-60">Para ti, con cariño</p>
+            <p id="prev-mensaje-sobre" class="mt-2 text-[15px] italic leading-relaxed" style="font-family: 'Cormorant Garamond', serif;"></p>
             <p id="prev-firma" class="mt-2.5 text-2xl leading-none"></p>
           </div>
 
-          <!-- BOLSILLO DEL SOBRE DE PAPEL CON TEXTURA Y DOBLECES -->
-          <div id="bolsillo-sobre" class="relative -mt-14 rounded-2xl papel-artesanal border border-black/15 shadow-xl min-h-[220px] flex flex-col justify-end p-5 overflow-hidden">
-            <!-- Pliegues laterales/inferiores del sobre -->
-            <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(32deg, rgba(0,0,0,0.08) 0%, transparent 48%), linear-gradient(-32deg, rgba(0,0,0,0.08) 0%, transparent 48%);"></div>
+          <!-- CUERPO / BOLSILLO DEL SOBRE DE PAPEL CON TEXTURA -->
+          <div id="bolsillo-sobre" class="relative -mt-16 rounded-2xl papel-artesanal border border-black/15 shadow-xl min-h-[225px] flex flex-col justify-end p-5 overflow-hidden">
+            <!-- Pliegues laterales e inferiores del sobre -->
+            <div class="absolute inset-0 pointer-events-none"
+                 style="background: linear-gradient(33deg, rgba(0,0,0,0.09) 0%, transparent 48%), linear-gradient(-33deg, rgba(0,0,0,0.09) 0%, transparent 48%), linear-gradient(to top, rgba(0,0,0,0.06) 0%, transparent 35%);"></div>
 
-            <!-- Solapa superior abatible en 3D con textura -->
+            <!-- Solapa superior triangular abatible en 3D -->
             <div id="solapa-sobre" class="solapa-sobre absolute top-0 left-0 right-0 h-32 papel-artesanal border-b border-black/15"
                  style="clip-path: polygon(0 0, 100% 0, 50% 100%); filter: brightness(0.95);"></div>
 
@@ -285,16 +349,24 @@
               <span class="text-[7px] uppercase tracking-[0.22em] mt-0.5 opacity-90">Abrir</span>
             </div>
 
-            <!-- Datos impresos en el sobre -->
-            <div class="relative z-10 text-center pt-12">
+            <!-- Datos impresos en el frente del sobre -->
+            <div class="relative z-10 text-center pt-14">
               <p id="sobre-tipo" class="text-[9px] uppercase tracking-[0.28em] opacity-75"></p>
               <p id="sobre-nombres" class="mt-0.5 leading-tight"></p>
             </div>
           </div>
 
-          <p class="text-center text-[10px] uppercase tracking-[0.22em] opacity-60 mt-4">
-            Toca para abrir o cerrar el sobre
+          <p id="pie-instruccion" class="text-center text-[10px] uppercase tracking-[0.22em] opacity-65 mt-5">
+            Toca el sello de cera para abrir el sobre
           </p>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- [AQUÍ IRÁ LA SIGUIENTE PARTE DEL CÓDIGO · HTML DE SECCIÓN] -->
+        <!-- ========================================================= -->
+
+        <div class="text-center text-[9px] uppercase tracking-[0.25em] opacity-45 pb-1">
+          NODO Estudio Digital
         </div>
 
       </div>
@@ -308,55 +380,64 @@
 
     const MODELOS_BASE = {
       "arena-sobre": {
-        bg: "#F8F5F0", papelSobre: "#E5DAC8", cera: "#8B4534", tarjeta: "#FFFDF9", texto: "#2A2522",
+        bg: "#F8F5F0", primario: "#6F5643", papelSobre: "#E5DAC8", cera: "#8B4534", tarjeta: "#FFFDF9", texto: "#2A2522",
         fuenteNombres: "'Allura', cursive", fuenteCuerpo: "'Montserrat', sans-serif", tamNombre: 32, italica: false,
         tipo: "NUESTRA BODA", nombres: "Camila & Sebastián", iniciales: "C & S",
         mensajeSobre: "Con mucha ilusión y amor te invitamos a acompañarnos en este día tan especial. Tu presencia hará que nuestro sueño sea completo."
       },
       "eucalipto-sello": {
-        bg: "#F6F8F5", papelSobre: "#E3EAE1", cera: "#B58E46", tarjeta: "#FFFFFF", texto: "#242C24",
+        bg: "#F6F8F5", primario: "#566B55", papelSobre: "#E3EAE1", cera: "#B58E46", tarjeta: "#FFFFFF", texto: "#242C24",
         fuenteNombres: "'Great Vibes', cursive", fuenteCuerpo: "'Plus Jakarta Sans', sans-serif", tamNombre: 32, italica: false,
         tipo: "NOS CASAMOS", nombres: "María & Antonio", iniciales: "M & A",
         mensajeSobre: "Cada momento vivido nos trajo hasta aquí. Queremos compartir contigo la alegría de comenzar nuestra vida juntos."
       },
       "esmeralda-editorial": {
-        bg: "#F5F2EB", papelSobre: "#E8E1D2", cera: "#1B4332", tarjeta: "#FAF8F4", texto: "#1E2925",
+        bg: "#F5F2EB", primario: "#163832", papelSobre: "#E8E1D2", cera: "#1B4332", tarjeta: "#FAF8F4", texto: "#1E2925",
         fuenteNombres: "'Cormorant Garamond', serif", fuenteCuerpo: "'Raleway', sans-serif", tamNombre: 25, italica: false,
         tipo: "NUESTRA BODA", nombres: "SOPHIA & DANIEL", iniciales: "S & D",
         mensajeSobre: "Con gratitud en el corazón, te abrimos las puertas de nuestra celebración para brindarte nuestro cariño."
       },
       "marino-lacre": {
-        bg: "#F5F7FA", papelSobre: "#DCE3EE", cera: "#1F3354", tarjeta: "#FFFFFF", texto: "#1F2937",
+        bg: "#F5F7FA", primario: "#243754", papelSobre: "#DCE3EE", cera: "#1F3354", tarjeta: "#FFFFFF", texto: "#1F2937",
         fuenteNombres: "'Parisienne', cursive", fuenteCuerpo: "'Montserrat', sans-serif", tamNombre: 32, italica: false,
         tipo: "¡NOS CASAMOS!", nombres: "Samantha & Nicolás", iniciales: "S & N",
         mensajeSobre: "Unimos nuestras vidas con ilusión y queremos celebrarlo rodeados de las personas que más queremos."
       },
       "champagne-cronograma": {
-        bg: "#FAF8F5", papelSobre: "#EAE1D5", cera: "#9C7A54", tarjeta: "#FFFFFF", texto: "#2B2825",
+        bg: "#FAF8F5", primario: "#857262", papelSobre: "#EAE1D5", cera: "#9C7A54", tarjeta: "#FFFFFF", texto: "#2B2825",
         fuenteNombres: "'Marcellus', serif", fuenteCuerpo: "'Plus Jakarta Sans', sans-serif", tamNombre: 24, italica: false,
         tipo: "NUESTRA BODA", nombres: "ALEJANDRA & MATEO", iniciales: "A & M",
         mensajeSobre: "Hoy comienza una nueva etapa llena de luz y promesas. Gracias por ser parte de nuestro camino."
       },
       "vino-clasico": {
-        bg: "#FAF6F6", papelSobre: "#EADADF", cera: "#6E1D2D", tarjeta: "#FFFFFF", texto: "#2A181C",
+        bg: "#FAF6F6", primario: "#5A1F2B", papelSobre: "#EADADF", cera: "#6E1D2D", tarjeta: "#FFFFFF", texto: "#2A181C",
         fuenteNombres: "'Allura', cursive", fuenteCuerpo: "'Lora', serif", tamNombre: 34, italica: false,
         tipo: "¡NOS CASAMOS!", nombres: "Marcos & Mariana", iniciales: "M & M",
         mensajeSobre: "Con el amor que nos une y la bendición de Dios, queremos compartir contigo la alegría de este día."
       },
       "jardin-itinerario": {
-        bg: "#F8F9F7", papelSobre: "#E2E7DF", cera: "#5B6B56", tarjeta: "#FFFFFF", texto: "#2A2E28",
+        bg: "#F8F9F7", primario: "#6D7A67", papelSobre: "#E2E7DF", cera: "#5B6B56", tarjeta: "#FFFFFF", texto: "#2A2E28",
         fuenteNombres: "'Alex Brush', cursive", fuenteCuerpo: "'Plus Jakarta Sans', sans-serif", tamNombre: 34, italica: false,
         tipo: "NUESTRA BODA", nombres: "Rafaela & Josué", iniciales: "R & J",
         mensajeSobre: "Celebrar nuestro amor en un jardín rodeados de afecto es un regalo que queremos vivir contigo."
       },
       "xv-gala-perla": {
-        bg: "#FDF8F9", papelSobre: "#F3E3E8", cera: "#B8863B", tarjeta: "#FFFFFF", texto: "#2E1E24",
+        bg: "#FDF8F9", primario: "#9C5A6E", papelSobre: "#F3E3E8", cera: "#B8863B", tarjeta: "#FFFFFF", texto: "#2E1E24",
         fuenteNombres: "'Great Vibes', cursive", fuenteCuerpo: "'Josefin Sans', sans-serif", tamNombre: 34, italica: false,
         tipo: "MIS QUINCE AÑOS", nombres: "Valentina", iniciales: "XV",
         mensajeSobre: "Cumplo quince años y quiero celebrar este sueño tan esperado rodeada de familia y amigos que iluminan mi vida."
       }
     };
 
+    const NOMBRES_PAQUETE = {
+      p1: "Paquete 1 · Esencial ($250 MXN)",
+      p2: "Paquete 2 · Sobre de Cera & Confirmación ($550 MXN)",
+      p3: "Paquete 3 · Todas las Secciones ($1,200 MXN)",
+      p4: "Paquete 4 · Web + Subir Fotos + Rifa ($2,400 MXN)"
+    };
+
+    const CATALOGO = typeof BASE_GRAFICOS !== "undefined" ? BASE_GRAFICOS : [];
+    let pngSeleccionado = CATALOGO.find(i => i.tipo === "png")?.id || CATALOGO[0]?.id || "";
     let sobreAbierto = false;
 
     function marcarEditado() {
@@ -364,11 +445,11 @@
     }
 
     function slugify(s) {
-      return (s || "prueba-sobre")
+      return (s || "sobre-paso-1")
         .toLowerCase()
         .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
         .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-+|-+$/g, "") || "prueba-sobre";
+        .replace(/^-+|-+$/g, "") || "sobre-paso-1";
     }
 
     function toggleSobre() {
@@ -379,8 +460,39 @@
     function sincronizarSobre() {
       const marco = document.getElementById("marco-movil");
       const btn = document.getElementById("btn-sobre-toggle");
+      const cabEstado = document.getElementById("cab-estado");
+      const pie = document.getElementById("pie-instruccion");
+
       marco.classList.toggle("sobre-abierto", sobreAbierto);
       btn.textContent = sobreAbierto ? "Cerrar Sobre" : "Abrir Sobre";
+      cabEstado.textContent = sobreAbierto ? "Sobre Abierto" : "Sobre Cerrado";
+      pie.textContent = sobreAbierto
+        ? "Toca de nuevo para volver a cerrar el sobre"
+        : "Toca el sello de cera para abrir el sobre";
+    }
+
+    function renderCatalogo() {
+      const cont = document.getElementById("catalogo-pngs");
+      cont.innerHTML = "";
+      CATALOGO.forEach(item => {
+        const activo = item.id === pngSeleccionado;
+        const b = document.createElement("button");
+        b.type = "button";
+        b.onclick = () => {
+          pngSeleccionado = item.id;
+          marcarEditado();
+          renderCatalogo();
+          actualizarVista();
+        };
+        b.className = `p-1.5 rounded-lg border text-center flex flex-col items-center ${
+          activo ? "border-stone-900 bg-stone-900 text-white" : "border-stone-200 bg-white text-stone-600"
+        }`;
+        const thumb = item.tipo === "png" && item.src
+          ? `<img src="${item.src}" alt="${item.nombre}" class="w-7 h-6 object-contain bg-white rounded-sm mb-1">`
+          : `<div class="w-8 h-5 mb-1">${item.svg || ""}</div>`;
+        b.innerHTML = `${thumb}<span class="text-[9px] truncate w-full">${item.nombre}</span>`;
+        cont.appendChild(b);
+      });
     }
 
     function aplicarModeloBase() {
@@ -389,6 +501,7 @@
       if (!m) return;
 
       document.getElementById("col-bg").value = m.bg;
+      document.getElementById("col-primario").value = m.primario;
       document.getElementById("col-papel-sobre").value = m.papelSobre;
       document.getElementById("col-cera").value = m.cera;
       document.getElementById("col-tarjeta").value = m.tarjeta;
@@ -407,6 +520,9 @@
     }
 
     function actualizarVista() {
+      const paquete = document.getElementById("paquete").value;
+      document.getElementById("badge-paquete").textContent = NOMBRES_PAQUETE[paquete];
+
       const bg = document.getElementById("col-bg").value;
       const papelSobre = document.getElementById("col-papel-sobre").value;
       const cera = document.getElementById("col-cera").value;
@@ -417,6 +533,7 @@
       const fuenteCuerpo = document.getElementById("fuente-cuerpo").value;
       const tamNombre = document.getElementById("tam-nombre").value;
       const italica = document.getElementById("nombre-italica").checked;
+      const multiply = document.getElementById("png-multiply").checked;
 
       document.getElementById("val-tam-nombre").textContent = `${tamNombre}px`;
 
@@ -435,6 +552,7 @@
       marco.style.color = texto;
       marco.style.fontFamily = fuenteCuerpo;
 
+      document.getElementById("cab-tipo").textContent = tipo;
       document.getElementById("bolsillo-sobre").style.backgroundColor = papelSobre;
       document.getElementById("solapa-sobre").style.backgroundColor = papelSobre;
       document.getElementById("sello-cera").style.backgroundColor = cera;
@@ -447,6 +565,21 @@
       sobreNom.style.fontSize = `${tamNombre}px`;
       sobreNom.style.fontStyle = italica ? "italic" : "normal";
 
+      // Ornamento sutil dentro de la tarjeta emergente
+      const fig = CATALOGO.find(f => f.id === pngSeleccionado);
+      const ornTarjeta = document.getElementById("ornamento-tarjeta");
+      ornTarjeta.style.color = cera;
+      if (fig) {
+        if (fig.tipo === "png" && fig.src) {
+          const blend = multiply ? "mix-blend-mode: multiply;" : "";
+          ornTarjeta.innerHTML = `<img src="${fig.src}" alt="${fig.nombre}" style="width:54px; opacity:0.9; ${blend}" class="object-contain">`;
+        } else {
+          ornTarjeta.innerHTML = `<div style="width:54px;" class="opacity-85">${fig.svg || ""}</div>`;
+        }
+      } else {
+        ornTarjeta.innerHTML = "";
+      }
+
       const tarjetaEl = document.getElementById("tarjeta-mensaje");
       tarjetaEl.style.backgroundColor = tarjeta;
       tarjetaEl.style.color = texto;
@@ -458,16 +591,32 @@
       firmaEl.style.color = cera;
 
       sincronizarSobre();
+
+      // =========================================================
+      // [AQUÍ IRÁ LA SIGUIENTE PARTE DEL CÓDIGO · SINCRONIZACIÓN]
+      // =========================================================
     }
 
     function construirHtmlExportable() {
       const nombres = document.getElementById("txt-nombres").value || "Sobre";
       const marco = document.getElementById("marco-movil").cloneNode(true);
       marco.classList.remove("sobre-abierto");
+
+      marco.querySelectorAll("img").forEach(img => {
+        const s = img.getAttribute("src") || "";
+        if (s.startsWith("./")) {
+          img.setAttribute("src", `https://${REPO_OWNER}.github.io/${REPO_NAME}/${s.slice(2)}`);
+        }
+      });
+
       const trigger = marco.querySelector("[onclick='toggleSobre()']");
       if (trigger) {
-        trigger.setAttribute("onclick", "this.parentElement.classList.toggle('sobre-abierto');");
+        trigger.setAttribute("onclick", "const m=this.parentElement;const a=m.classList.toggle('sobre-abierto');m.querySelector('#cab-estado').textContent=a?'Sobre Abierto':'Sobre Cerrado';");
       }
+
+      // =========================================================
+      // [AQUÍ IRÁ LA SIGUIENTE PARTE DEL CÓDIGO · AJUSTES EXPORT]
+      // =========================================================
 
       return `<!DOCTYPE html>
 <html lang="es">
@@ -482,12 +631,12 @@
   <style>
     .papel-artesanal { background-image: radial-gradient(rgba(55,40,25,0.055) 0.85px, transparent 0.85px), repeating-linear-gradient(24deg, rgba(255,255,255,0.16) 0px, rgba(255,255,255,0.16) 2px, transparent 2px, transparent 6px); background-size: 13px 13px, 100% 100%; }
     .escena-sobre { perspective: 1400px; }
-    .solapa-sobre { transform-origin: top center; transform-style: preserve-3d; transition: transform 0.9s cubic-bezier(0.22,1,0.36,1), filter 0.6s ease; z-index: 22; }
-    .sobre-abierto .solapa-sobre { transform: rotateX(174deg); filter: brightness(0.92); z-index: 4; }
-    .sello-cera { border-radius: 47% 53% 49% 51% / 52% 46% 54% 48%; box-shadow: inset 0 2px 4px rgba(255,255,255,0.36), inset 0 -3px 6px rgba(0,0,0,0.44), 0 9px 20px rgba(0,0,0,0.28); transition: transform 0.38s cubic-bezier(0.22,1,0.36,1), opacity 0.35s ease; z-index: 30; }
-    .sobre-abierto .sello-cera { opacity: 0; transform: translate(-50%,-50%) scale(0.45) rotate(-20deg); pointer-events: none; }
-    .tarjeta-mensaje { transform: translateY(28px); transition: transform 0.95s cubic-bezier(0.22,1,0.36,1) 0.28s, box-shadow 0.75s ease 0.28s; z-index: 12; }
-    .sobre-abierto .tarjeta-mensaje { transform: translateY(-42px); box-shadow: 0 20px 36px -12px rgba(28,20,14,0.3); z-index: 26; }
+    .solapa-sobre { transform-origin: top center; transform-style: preserve-3d; transition: transform 0.85s cubic-bezier(0.22,1,0.36,1), filter 0.6s ease; z-index: 25; }
+    .sobre-abierto .solapa-sobre { transform: rotateX(176deg); filter: brightness(0.92); z-index: 5; }
+    .sello-cera { border-radius: 47% 53% 49% 51% / 52% 46% 54% 48%; box-shadow: inset 0 2px 4px rgba(255,255,255,0.38), inset 0 -3px 6px rgba(0,0,0,0.45), 0 9px 20px rgba(0,0,0,0.28); transition: transform 0.35s cubic-bezier(0.22,1,0.36,1), opacity 0.3s ease; z-index: 32; }
+    .sobre-abierto .sello-cera { opacity: 0; transform: translate(-50%,-50%) scale(0.42) rotate(-20deg); pointer-events: none; }
+    .tarjeta-mensaje { opacity: 0; visibility: hidden; clip-path: inset(100% 0 0 0); transform: translateY(42px); transition: transform 0.9s cubic-bezier(0.22,1,0.36,1) 0.32s, clip-path 0.85s cubic-bezier(0.22,1,0.36,1) 0.32s, opacity 0.35s ease 0.32s, visibility 0s linear 0.32s, box-shadow 0.7s ease 0.32s; z-index: 12; }
+    .sobre-abierto .tarjeta-mensaje { opacity: 1; visibility: visible; clip-path: inset(0 0 0 0); transform: translateY(-48px); box-shadow: 0 22px 38px -12px rgba(28,20,14,0.32); z-index: 28; transition: transform 0.9s cubic-bezier(0.22,1,0.36,1) 0.32s, clip-path 0.85s cubic-bezier(0.22,1,0.36,1) 0.32s, opacity 0.35s ease 0.32s, visibility 0s linear 0s, box-shadow 0.7s ease 0.32s; }
   </style>
 </head>
 <body class="m-0 min-h-screen flex items-center justify-center bg-stone-100 p-3">
@@ -565,6 +714,7 @@
     if (tok) document.getElementById("gh-token").value = tok;
     if (carp) document.getElementById("gh-carpeta").value = carp;
 
+    renderCatalogo();
     aplicarModeloBase();
   </script>
 </body>
