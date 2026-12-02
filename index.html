@@ -3,302 +3,357 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Estudio de Invitaciones · Modelos, Tipografías y Publicación Web</title>
+  <title>Estudio de Invitaciones · Núcleo Fijo y Paquetes Modulares</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="./elementos-graficos.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Allura&family=Bodoni+Moda:ital,wght@0,400;0,600;1,400&family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=DM+Serif+Display:ital@0;1&family=Great+Vibes&family=Italianno&family=Josefin+Sans:wght@300;400;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&family=Marcellus&family=Monsieur+La+Doulaise&family=Montserrat:wght@300;400;500;600&family=Parisienne&family=Petit+Formal+Script&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Prata&family=Raleway:wght@300;400;500;600&family=Sacramento&family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Allura&family=Bodoni+Moda:ital,wght@0,400;0,600;1,400&family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=DM+Serif+Display:ital@0;1&family=Great+Vibes&family=Italianno&family=Josefin+Sans:wght@300;400;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&family=Marcellus&family=Montserrat:wght@300;400;500;600&family=Parisienne&family=Petit+Formal+Script&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Prata&family=Raleway:wght@300;400;500;600&family=Sacramento&family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    @keyframes pulsoSello {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+    .pulso-sello { animation: pulsoSello 2.5s ease-in-out infinite; }
+  </style>
 </head>
 <body class="bg-stone-100 text-stone-800 min-h-screen" style="font-family: 'Plus Jakarta Sans', sans-serif;">
 
   <div class="max-w-7xl mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
-    
-    <!-- PANEL IZQUIERDO: CONFIGURADOR -->
-    <section class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-stone-200 p-6 space-y-5">
+
+    <!-- PANEL IZQUIERDO -->
+    <section class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-stone-200 p-5 md:p-6 space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-4">
         <div>
-          <h1 class="text-xl font-bold text-stone-900">Estudio de Invitaciones Digitales</h1>
-          <p class="text-xs text-stone-500">Modelos Boda y XV Años · 24 Tipografías · Publicación Web</p>
+          <h1 class="text-xl font-bold text-stone-900">Estudio de Invitaciones Modulares</h1>
+          <p class="text-xs text-stone-500">Núcleo fijo en todos los diseños + extras según el paquete</p>
         </div>
-        <span id="badge-precio" class="px-3 py-1 rounded-full text-xs font-bold bg-stone-900 text-white">
-          $1,100 MXN
+        <span id="badge-paquete" class="px-3 py-1 rounded-full text-xs font-bold bg-stone-900 text-white">
+          Paquete 4 · Experiencia Web Completa
         </span>
       </div>
 
-      <!-- 1. Modelos Prearmados + Paquete -->
+      <!-- 1. Modelo Base y Paquete de Extras -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label class="block text-[11px] font-semibold uppercase tracking-wider text-stone-500 mb-1">Modelo Estético Prearmado</label>
-          <select id="modelo-preset" onchange="aplicarModelo()" class="w-full rounded-lg border-stone-300 border p-2.5 text-sm bg-stone-50 font-medium">
-            <option value="personalizado">Personalizado / Manual</option>
-            <option value="boda-editorial" selected>Boda · Editorial Clásica</option>
-            <option value="boda-botanica">Boda · Botánica Romántica</option>
-            <option value="boda-caligrafia">Boda · Caligrafía Imperial</option>
-            <option value="xv-gala">XV Años · Gala Dorado & Marfil</option>
-            <option value="xv-rose">XV Años · Rose & Editorial</option>
-            <option value="xv-princesa">XV Años · Caligrafía & Cristal</option>
+          <label class="block text-[11px] font-semibold uppercase tracking-wider text-stone-500 mb-1">Modelo Base</label>
+          <select id="modelo-base" onchange="aplicarModeloBase()" class="w-full rounded-lg border-stone-300 border p-2.5 text-sm bg-stone-50 font-medium">
+            <option value="personalizado">Personalizado / Editado</option>
+            <option value="arena-sobre">1. Boda · Sobre Arena & Botánica</option>
+            <option value="eucalipto-sello">2. Boda · Eucalipto & Sello Dorado</option>
+            <option value="esmeralda-editorial">3. Boda · Esmeralda Editorial</option>
+            <option value="marino-lacre">4. Boda · Azul Marino & Lacre</option>
+            <option value="champagne-cronograma">5. Boda · Champagne & Cronograma</option>
+            <option value="vino-clasico">6. Boda · Vino / Marsala Clásico</option>
+            <option value="jardin-itinerario">7. Boda · Jardín Botánico & Itinerario</option>
+            <option value="xv-gala-perla" selected>8. XV Años · Gala Rosa & Perla</option>
           </select>
         </div>
 
         <div>
-          <label class="block text-[11px] font-semibold uppercase tracking-wider text-stone-500 mb-1">Paquete</label>
-          <select id="paquete" onchange="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2.5 text-sm bg-stone-50">
-            <option value="basico">1. Esencial ($200 MXN)</option>
-            <option value="interactivo">2. Interactivo ($490 MXN)</option>
-            <option value="web_rsvp" selected>3. Web & RSVP ($1,100 MXN)</option>
-            <option value="vip">4. Experiencia Total VIP ($2,200 MXN)</option>
+          <label class="block text-[11px] font-semibold uppercase tracking-wider text-stone-500 mb-1">Paquete (Define los Extras)</label>
+          <select id="paquete" onchange="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2.5 text-sm bg-stone-50 font-medium">
+            <option value="p1">Paquete 1 · Esencial ($250 MXN)</option>
+            <option value="p2">Paquete 2 · Confirmación & Sobre ($550 MXN)</option>
+            <option value="p3">Paquete 3 · Fotos/Video & Itinerario ($1,200 MXN)</option>
+            <option value="p4" selected>Paquete 4 · Web, Subir Fotos y Juegos ($2,400 MXN)</option>
           </select>
         </div>
       </div>
 
-      <!-- 2. Selector de Tipografías (Nombres + Cuerpo) y Tamaño -->
+      <!-- 2. Colores -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 bg-stone-50 p-3 rounded-xl border border-stone-200/70">
+        <div>
+          <label class="block text-[11px] text-stone-600 mb-1">Fondo</label>
+          <input type="color" id="col-bg" value="#FDF8F9" oninput="marcarEditado(); actualizarVista()" class="w-full h-8 rounded cursor-pointer bg-transparent">
+        </div>
+        <div>
+          <label class="block text-[11px] text-stone-600 mb-1">Principal</label>
+          <input type="color" id="col-primario" value="#9C5A6E" oninput="marcarEditado(); actualizarVista()" class="w-full h-8 rounded cursor-pointer bg-transparent">
+        </div>
+        <div>
+          <label class="block text-[11px] text-stone-600 mb-1">Texto</label>
+          <input type="color" id="col-texto" value="#2E1E24" oninput="marcarEditado(); actualizarVista()" class="w-full h-8 rounded cursor-pointer bg-transparent">
+        </div>
+        <div>
+          <label class="block text-[11px] text-stone-600 mb-1">Acento</label>
+          <input type="color" id="col-acento" value="#C89B54" oninput="marcarEditado(); actualizarVista()" class="w-full h-8 rounded cursor-pointer bg-transparent">
+        </div>
+        <div>
+          <label class="block text-[11px] text-stone-600 mb-1">Tarjeta</label>
+          <input type="color" id="col-tarjeta" value="#FFFFFF" oninput="marcarEditado(); actualizarVista()" class="w-full h-8 rounded cursor-pointer bg-transparent">
+        </div>
+      </div>
+
+      <!-- 3. Tipografías -->
       <div class="p-4 rounded-xl bg-stone-50 border border-stone-200/80 space-y-3">
         <div class="flex items-center justify-between">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-stone-700">Tipografías del Diseño</span>
-          <span id="preview-fuente-label" class="text-[11px] text-stone-500">Cormorant + Plus Jakarta</span>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-stone-700">Tipografías</span>
+          <label class="inline-flex items-center gap-1.5 text-xs text-stone-600 cursor-pointer">
+            <input type="checkbox" id="nombre-italica" onchange="actualizarVista()" class="rounded accent-stone-900">
+            <span>Itálica en nombres</span>
+          </label>
         </div>
-
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
-            <label class="block text-[11px] font-semibold text-stone-600 mb-1">Fuente Principal (Nombres)</label>
-            <select id="fuente-titulos" onchange="marcarPersonalizado(); actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-xs bg-white">
+            <label class="block text-[11px] font-semibold text-stone-600 mb-1">Fuente Nombres</label>
+            <select id="fuente-nombres" onchange="marcarEditado(); actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-xs bg-white">
               <optgroup label="Caligráficas & Script">
-                <option value="'Great Vibes', cursive">Great Vibes (Clásica)</option>
-                <option value="'Alex Brush', cursive">Alex Brush (Fluida)</option>
-                <option value="'Allura', cursive">Allura (Romántica)</option>
-                <option value="'Parisienne', cursive">Parisienne (Parisina)</option>
-                <option value="'Pinyon Script', cursive">Pinyon Script (Gala)</option>
-                <option value="'Sacramento', cursive">Sacramento (Monolínea)</option>
-                <option value="'Tangerine', cursive">Tangerine (Alta y Fina)</option>
-                <option value="'Italianno', cursive">Italianno (Italiana)</option>
-                <option value="'Monsieur La Doulaise', cursive">Monsieur La Doulaise (Real)</option>
-                <option value="'Petit Formal Script', cursive">Petit Formal Script</option>
+                <option value="'Great Vibes', cursive">Great Vibes</option>
+                <option value="'Alex Brush', cursive">Alex Brush</option>
+                <option value="'Allura', cursive">Allura</option>
+                <option value="'Parisienne', cursive">Parisienne</option>
+                <option value="'Pinyon Script', cursive">Pinyon Script</option>
+                <option value="'Sacramento', cursive">Sacramento</option>
+                <option value="'Tangerine', cursive">Tangerine</option>
+                <option value="'Italianno', cursive">Italianno</option>
               </optgroup>
               <optgroup label="Editoriales & Serif">
-                <option value="'Cormorant Garamond', serif" selected>Cormorant Garamond</option>
+                <option value="'Cormorant Garamond', serif">Cormorant Garamond</option>
                 <option value="'Playfair Display', serif">Playfair Display</option>
-                <option value="'Bodoni Moda', serif">Bodoni Moda (Vogue)</option>
-                <option value="'Cinzel', serif">Cinzel (Mayúsculas Clásicas)</option>
-                <option value="'Cinzel Decorative', serif">Cinzel Decorative (Ornamental)</option>
+                <option value="'Bodoni Moda', serif">Bodoni Moda</option>
+                <option value="'Cinzel', serif">Cinzel</option>
+                <option value="'Cinzel Decorative', serif">Cinzel Decorative</option>
                 <option value="'DM Serif Display', serif">DM Serif Display</option>
-                <option value="'Prata', serif">Prata (Editorial)</option>
-                <option value="'Marcellus', serif">Marcellus (Romana)</option>
-                <option value="'Libre Baskerville', serif">Libre Baskerville</option>
-                <option value="'Lora', serif">Lora</option>
+                <option value="'Prata', serif">Prata</option>
+                <option value="'Marcellus', serif">Marcellus</option>
               </optgroup>
-              <optgroup label="Modernas & Limpias">
+              <optgroup label="Modernas">
                 <option value="'Josefin Sans', sans-serif">Josefin Sans</option>
                 <option value="'Montserrat', sans-serif">Montserrat</option>
-                <option value="'Raleway', sans-serif">Raleway</option>
-                <option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans</option>
               </optgroup>
             </select>
           </div>
-
           <div>
-            <label class="block text-[11px] font-semibold text-stone-600 mb-1">Fuente Secundaria (Textos)</label>
-            <select id="fuente-cuerpo" onchange="marcarPersonalizado(); actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-xs bg-white">
-              <option value="'Plus Jakarta Sans', sans-serif" selected>Plus Jakarta Sans (Limpia)</option>
-              <option value="'Montserrat', sans-serif">Montserrat (Geométrica)</option>
-              <option value="'Raleway', sans-serif">Raleway (Elegante Fina)</option>
-              <option value="'Josefin Sans', sans-serif">Josefin Sans (Vintage)</option>
-              <option value="'Cormorant Garamond', serif">Cormorant Garamond (Editorial)</option>
-              <option value="'Lora', serif">Lora (Literaria)</option>
-              <option value="'Libre Baskerville', serif">Libre Baskerville (Clásica)</option>
-              <option value="'Marcellus', serif">Marcellus (Sofisticada)</option>
+            <label class="block text-[11px] font-semibold text-stone-600 mb-1">Fuente Textos</label>
+            <select id="fuente-cuerpo" onchange="marcarEditado(); actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-xs bg-white">
+              <option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans</option>
+              <option value="'Montserrat', sans-serif">Montserrat</option>
+              <option value="'Raleway', sans-serif">Raleway</option>
+              <option value="'Josefin Sans', sans-serif">Josefin Sans</option>
+              <option value="'Cormorant Garamond', serif">Cormorant Garamond</option>
+              <option value="'Lora', serif">Lora</option>
+              <option value="'Libre Baskerville', serif">Libre Baskerville</option>
             </select>
           </div>
-
           <div>
             <div class="flex justify-between text-[11px] font-semibold text-stone-600 mb-1">
               <span>Tamaño Nombres</span>
-              <span id="val-tamano-titulo">46px</span>
+              <span id="val-tam-nombre">48px</span>
             </div>
-            <input type="range" id="tamano-titulo" min="30" max="68" value="46" oninput="actualizarVista()" class="w-full accent-stone-800 mt-2">
+            <input type="range" id="tam-nombre" min="28" max="62" value="48" oninput="actualizarVista()" class="w-full accent-stone-800 mt-2">
           </div>
         </div>
+      </div>
 
-        <div class="flex items-center gap-4 pt-1">
-          <label class="inline-flex items-center gap-1.5 text-xs text-stone-600 cursor-pointer">
-            <input type="checkbox" id="titulo-italica" checked onchange="actualizarVista()" class="rounded border-stone-300 accent-stone-900">
-            <span>Estilo Itálica en Nombres</span>
+      <!-- 4. Gráficos del Repositorio -->
+      <div class="p-4 rounded-xl bg-stone-50 border border-stone-200/80 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-stone-700">Gráficos de tu Repositorio</span>
+          <label class="inline-flex items-center gap-1.5 text-[11px] text-stone-700 cursor-pointer">
+            <input type="checkbox" id="png-multiply" checked onchange="actualizarVista()" class="rounded accent-stone-900">
+            <span>Integrar fondo blanco (Multiply)</span>
           </label>
         </div>
+        <div id="catalogo-pngs" class="grid grid-cols-3 sm:grid-cols-6 gap-2 max-h-24 overflow-y-auto p-1"></div>
       </div>
 
-      <!-- 3. Encuadre y Colores -->
-      <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 bg-stone-50 p-3 rounded-xl border border-stone-200/70">
-        <div>
-          <label class="block text-[11px] font-semibold text-stone-600 mb-1">Encuadre</label>
-          <select id="encuadre" onchange="marcarPersonalizado(); actualizarVista()" class="w-full rounded-lg border-stone-300 border p-1.5 text-xs bg-white">
-            <option value="puro">Limpio</option>
-            <option value="linea-fina" selected>Línea Fina</option>
-            <option value="arco">Arco</option>
-            <option value="doble-filete">Doble Filete</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs text-stone-600 mb-1">Fondo</label>
-          <input type="color" id="color-bg" value="#FAF7F2" oninput="marcarPersonalizado(); actualizarVista()" class="w-full h-8 rounded cursor-pointer border-0 bg-transparent">
-        </div>
-        <div>
-          <label class="block text-xs text-stone-600 mb-1">Texto</label>
-          <input type="color" id="color-primario" value="#262320" oninput="marcarPersonalizado(); actualizarVista()" class="w-full h-8 rounded cursor-pointer border-0 bg-transparent">
-        </div>
-        <div>
-          <label class="block text-xs text-stone-600 mb-1">Acento</label>
-          <input type="color" id="color-acento" value="#9A7B4F" oninput="marcarPersonalizado(); actualizarVista()" class="w-full h-8 rounded cursor-pointer border-0 bg-transparent">
+      <!-- 5. NÚCLEO FIJO (Siempre presente en todas las invitaciones) -->
+      <div class="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-3">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-stone-800">Núcleo Fijo del Evento (Obligatorio en Todos los Paquetes)</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-stone-600 mb-1">Tipo de Evento</label>
+            <input type="text" id="txt-tipo" value="MIS QUINCE AÑOS" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-sm bg-white">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-600 mb-1">Nombres / Festejada</label>
+            <input type="text" id="txt-nombres" value="Valentina" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-sm bg-white">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-600 mb-1">Fecha</label>
+            <input type="date" id="txt-fecha" value="2027-06-19" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-sm bg-white">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-600 mb-1">Hora</label>
+            <input type="time" id="txt-hora" value="18:00" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-sm bg-white">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-600 mb-1">Lugar / Recinto</label>
+            <input type="text" id="txt-lugar" value="Hacienda San José · Bosque de las Lomas" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-sm bg-white">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-600 mb-1">Enlace Google Maps</label>
+            <input type="url" id="txt-maps" value="https://maps.google.com/?q=Bosque+de+las+Lomas+CDMX" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-sm bg-white">
+          </div>
         </div>
       </div>
 
-      <!-- 4. Arte subido al vuelo + Base Gráfica -->
-      <div class="p-4 rounded-xl bg-stone-50 border border-stone-200/80 space-y-3">
-        <div class="flex items-center justify-between">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-stone-700">Arte Extra / PNG / Foto</span>
-          <button type="button" onclick="limpiarImagen()" class="text-[11px] text-stone-400 hover:text-red-600 underline">Quitar archivo</button>
+      <!-- 6. EXTRAS SEGÚN PAQUETE (Paquetes 2, 3 y 4) -->
+      <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200 space-y-3">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-amber-950">Extras Según el Paquete</p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">WhatsApp Confirmación (Paquete 2+)</label>
+            <input type="tel" id="txt-wa" value="5512345678" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-xs bg-white">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Foto o Video del Evento (Paquete 3+)</label>
+            <div class="flex gap-2">
+              <label class="px-2.5 py-2 bg-white border border-stone-300 rounded-lg cursor-pointer text-xs font-medium shrink-0">
+                Foto
+                <input type="file" accept="image/*" onchange="cargarFotoEvento(event)" class="hidden">
+              </label>
+              <input type="url" id="url-video" placeholder="Link YouTube / Video (Paquete 3+)" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-1.5 text-xs bg-white">
+            </div>
+          </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <label class="flex items-center justify-center gap-2 px-3 py-2 bg-white border border-dashed border-stone-300 rounded-lg cursor-pointer hover:border-stone-500 transition text-xs font-medium text-stone-700">
-            <span>+ Subir PNG / SVG / Foto</span>
-            <input type="file" id="input-arte" accept="image/*" onchange="cargarArtePersonalizado(event)" class="hidden">
-          </label>
-
-          <select id="modo-arte" onchange="actualizarVista()" class="rounded-lg border-stone-300 border p-2 text-xs bg-white">
-            <option value="cabecera">Posición: Superior / Emblema</option>
-            <option value="esquinas">Posición: Esquinas Opuestas</option>
-            <option value="fondo-sutil">Posición: Marca de Agua</option>
-            <option value="retrato">Posición: Retrato / Ilustración</option>
-          </select>
-        </div>
-
-        <div class="grid grid-cols-2 gap-4 pt-1">
           <div>
-            <div class="flex justify-between text-[11px] text-stone-500 mb-1">
-              <span>Tamaño</span>
-              <span id="val-tamano">110px</span>
-            </div>
-            <input type="range" id="arte-tamano" min="40" max="260" value="110" oninput="actualizarVista()" class="w-full accent-stone-800">
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Itinerario Web (Paquete 3+)</label>
+            <input type="text" id="txt-itinerario" value="18:00 Ceremonia · 19:30 Cóctel · 21:00 Cena · 22:30 Fiesta" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-xs bg-white">
           </div>
           <div>
-            <div class="flex justify-between text-[11px] text-stone-500 mb-1">
-              <span>Opacidad</span>
-              <span id="val-opacidad">100%</span>
-            </div>
-            <input type="range" id="arte-opacidad" min="10" max="100" value="100" oninput="actualizarVista()" class="w-full accent-stone-800">
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Link Subir Fotos del Evento (Paquete 4)</label>
+            <input type="url" id="url-subir-fotos" value="https://photos.google.com" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-xs bg-white">
           </div>
         </div>
 
-        <div class="pt-2 border-t border-stone-200/60">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-stone-500">Elementos de tu Carpeta / Base Gráfica</span>
-            <select id="filtro-categoria" onchange="renderizarCatalogo()" class="text-xs border border-stone-200 rounded-md px-2 py-0.5 bg-white text-stone-600">
-              <option value="todos">Todas</option>
-              <option value="floral">Floral</option>
-              <option value="geometrico">Geométrico</option>
-              <option value="celebracion">Celebración</option>
-              <option value="infantil">Infantil</option>
-            </select>
-          </div>
-          <div id="catalogo-figuras" class="grid grid-cols-3 sm:grid-cols-6 gap-2 max-h-36 overflow-y-auto p-1"></div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Pregunta de Juego / Dinámica (Paquete 4)</label>
+          <input type="text" id="txt-juego" value="¿Cuál es la canción que no puede faltar en la pista?" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-xs bg-white">
         </div>
       </div>
 
-      <!-- 5. Datos del Evento -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div>
-          <label class="block text-xs font-semibold text-stone-600 mb-1">Encabezado</label>
-          <input type="text" id="tipo-evento" value="NUESTRA BODA" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-sm">
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-stone-600 mb-1">Nombres / Festejada</label>
-          <input type="text" id="nombres" value="Sofía & Mateo" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-sm">
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-stone-600 mb-1">Fecha</label>
-          <input type="date" id="fecha" value="2027-06-19" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-sm">
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-stone-600 mb-1">Hora</label>
-          <input type="time" id="hora" value="18:00" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-sm">
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div>
-          <label class="block text-xs font-semibold text-stone-600 mb-1">Lugar y Dirección</label>
-          <input type="text" id="lugar" value="Hacienda San José · Bosque de las Lomas" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-sm">
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-stone-600 mb-1">Link Google Maps</label>
-          <input type="url" id="link-maps" value="https://maps.google.com/?q=Bosque+de+las+Lomas+CDMX" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-sm">
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-stone-100">
-        <div>
-          <label class="block text-xs font-semibold text-stone-600 mb-1">WhatsApp RSVP (10 dígitos)</label>
-          <input type="tel" id="whatsapp-num" value="5512345678" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-sm">
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-stone-600 mb-1">Dress Code (Paquete 3+)</label>
-          <input type="text" id="dresscode" value="Etiqueta formal · Evitar blanco" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-sm">
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-stone-600 mb-1">Regalos / Mesa (Paquete 3+)</label>
-          <input type="text" id="regalos" value="Liverpool #51234567 · Lluvia de sobres" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-sm">
-        </div>
-      </div>
-
-      <!-- 6. Generar, Descargar o Publicar Página Web del Evento -->
+      <!-- 7. Descargar o Publicar en GitHub -->
       <div class="p-4 rounded-xl bg-stone-900 text-white space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <p class="text-xs font-bold uppercase tracking-wider text-amber-300">Generación y Publicación Web</p>
-            <p class="text-[11px] text-stone-300">Descarga la página HTML del evento o publícala directo en tu GitHub Pages</p>
+            <p class="text-xs font-bold uppercase tracking-wider text-amber-300">Generar y Publicar Página Web</p>
+            <p class="text-[11px] text-stone-300">Descarga el archivo .html o publícalo directo en eventos/ de GitHub</p>
           </div>
           <div class="flex gap-2">
-            <button type="button" onclick="descargarHtmlEvento()" class="px-3.5 py-2 bg-white text-stone-900 hover:bg-stone-100 text-xs font-bold rounded-lg transition">
+            <button type="button" onclick="descargarHtml()" class="px-3.5 py-2 bg-white text-stone-900 text-xs font-bold rounded-lg hover:bg-stone-100">
               Descargar .HTML
             </button>
-            <button type="button" onclick="publicarEnGitHub()" class="px-3.5 py-2 bg-amber-500 hover:bg-amber-400 text-stone-950 text-xs font-bold rounded-lg transition">
+            <button type="button" onclick="publicarGitHub()" class="px-3.5 py-2 bg-amber-500 text-stone-950 text-xs font-bold rounded-lg hover:bg-amber-400">
               Publicar en GitHub
             </button>
           </div>
         </div>
-
-        <details class="text-xs bg-stone-800/80 rounded-lg p-3">
-          <summary class="cursor-pointer font-medium text-stone-200">Configurar publicación automática en GitHub (Token y Ruta)</summary>
+        <details class="text-xs bg-stone-800 rounded-lg p-3">
+          <summary class="cursor-pointer font-medium text-stone-200">Configurar Token y nombre de archivo para GitHub</summary>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-3">
-            <input type="password" id="gh-token" placeholder="GitHub Token (ghp_...)" onchange="guardarConfigGh()" class="rounded bg-stone-900 border border-stone-700 px-2.5 py-1.5 text-xs text-white">
-            <input type="text" id="gh-slug" placeholder="Nombre archivo (ej. boda-sofia-mateo)" oninput="actualizarVista()" class="rounded bg-stone-900 border border-stone-700 px-2.5 py-1.5 text-xs text-white">
-            <input type="text" id="gh-carpeta" value="eventos" onchange="guardarConfigGh()" placeholder="Carpeta (ej. eventos)" class="rounded bg-stone-900 border border-stone-700 px-2.5 py-1.5 text-xs text-white">
+            <input type="password" id="gh-token" placeholder="GitHub Token (ghp_...)" onchange="guardarGh()" class="rounded bg-stone-900 border border-stone-700 px-2.5 py-1.5 text-xs text-white">
+            <input type="text" id="gh-slug" placeholder="nombre-del-evento" class="rounded bg-stone-900 border border-stone-700 px-2.5 py-1.5 text-xs text-white">
+            <input type="text" id="gh-carpeta" value="eventos" onchange="guardarGh()" class="rounded bg-stone-900 border border-stone-700 px-2.5 py-1.5 text-xs text-white">
           </div>
-          <p id="estado-publicacion" class="text-[11px] text-amber-300 mt-2"></p>
+          <p id="gh-estado" class="text-[11px] text-amber-300 mt-2"></p>
         </details>
       </div>
     </section>
 
-    <!-- PANEL DERECHO: PREVIEW MÓVIL -->
+    <!-- PANEL DERECHO: VISTA PREVIA MÓVIL -->
     <section class="lg:col-span-5 flex flex-col items-center">
-      <div class="w-full max-w-[380px] rounded-[38px] border-[8px] border-stone-900 shadow-2xl overflow-hidden bg-white">
-        <div id="invitacion-preview" class="relative p-7 text-center min-h-[650px] flex flex-col justify-between transition-colors duration-300 overflow-hidden">
-          <div id="capa-marco" class="pointer-events-none absolute inset-4 transition-all"></div>
-          <div id="capa-arte-especial" class="pointer-events-none absolute inset-0 overflow-hidden"></div>
+      <div class="flex items-center gap-2 mb-2 text-xs text-stone-500">
+        <span>Vista previa móvil</span>
+        <button id="btn-sobre-toggle" type="button" onclick="toggleSobre()" class="hidden px-2.5 py-0.5 rounded-full bg-stone-800 text-white text-[11px]">
+          Abrir Sobre
+        </button>
+      </div>
 
-          <div class="relative z-10 flex flex-col items-center space-y-2.5 pt-4">
-            <div id="contenedor-arte-superior" class="flex items-center justify-center transition-all"></div>
-            <p id="prev-tipo" class="text-[11px] tracking-[0.28em] uppercase font-medium"></p>
-            <h2 id="prev-nombres" class="leading-tight py-1 px-2 break-words max-w-full"></h2>
-            <div id="prev-divisor" class="w-10 h-[1px] mx-auto my-2 opacity-60"></div>
-            <p id="prev-fecha-hora" class="text-xs tracking-wide font-medium"></p>
-            <p id="prev-lugar" class="text-xs opacity-75 max-w-[250px] leading-relaxed"></p>
-            <div id="contenedor-mapa-btn" class="pt-1"></div>
+      <div class="w-full max-w-[390px] rounded-[40px] border-[8px] border-stone-900 shadow-2xl overflow-hidden relative bg-white">
+        <!-- SOBRE INTERACTIVO (Paquete 2+) -->
+        <div id="sobre-portada" onclick="abrirSobre()" class="hidden absolute inset-0 z-30 cursor-pointer flex flex-col items-center justify-between p-8 text-center transition-all duration-700">
+          <p class="text-[10px] uppercase tracking-[0.28em] opacity-85 pt-4">Invitación Digital</p>
+          <div class="flex flex-col items-center my-auto">
+            <div id="sello-btn" class="pulso-sello w-20 h-20 rounded-full shadow-xl border-2 border-white/50 flex flex-col items-center justify-center">
+              <span class="text-xs font-bold tracking-widest uppercase">Abrir</span>
+            </div>
+            <p id="sobre-nombres" class="mt-4 text-3xl leading-tight"></p>
+            <p id="sobre-tipo" class="text-[10px] tracking-[0.25em] uppercase mt-1 opacity-90"></p>
+          </div>
+          <span class="px-4 py-1.5 rounded-full bg-black/20 text-[10px] uppercase tracking-widest mb-2">
+            Toca para abrir
+          </span>
+        </div>
+
+        <!-- LIENZO DE INVITACIÓN -->
+        <div id="lienzo-invitacion" class="min-h-[680px] max-h-[760px] overflow-y-auto transition-colors duration-300">
+          <!-- NÚCLEO FIJO 1 & 2: TIPO DE EVENTO + NOMBRES -->
+          <div id="bloque-cabecera" class="px-6 pt-7 pb-8 text-center">
+            <div id="ornamento-top" class="flex justify-center mb-2.5"></div>
+            <p id="prev-tipo" class="text-[11px] uppercase tracking-[0.26em] mb-1.5 opacity-90"></p>
+            <h2 id="prev-nombres" class="leading-tight break-words"></h2>
+            <p id="prev-fecha-hora" class="mt-2.5 text-xs tracking-wide opacity-90"></p>
           </div>
 
-          <div id="modulos-dinamicos" class="relative z-10 my-4 space-y-2.5 text-left text-xs"></div>
-          <div class="relative z-10 space-y-2 pb-2" id="zona-cta"></div>
+          <div class="px-5 py-4 space-y-4">
+            <!-- NÚCLEO FIJO 3: LUGAR EN GOOGLE MAPS -->
+            <div id="sec-lugar" class="p-3.5 rounded-xl border border-current/15 text-center space-y-1.5">
+              <p class="text-[9px] font-bold uppercase tracking-widest opacity-65">Lugar del Evento</p>
+              <p id="prev-lugar" class="text-xs font-medium"></p>
+              <a id="btn-mapa" href="#" target="_blank" rel="noopener noreferrer" class="inline-block text-[10px] uppercase tracking-widest border px-3 py-1 rounded-full">
+                Ver en Google Maps
+              </a>
+            </div>
+
+            <!-- NÚCLEO FIJO 4 & 5: CALENDARIO + CUENTA REGRESIVA -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div id="sec-calendario" class="p-3 rounded-xl border border-current/15 text-center">
+                <p id="cal-titulo" class="text-[10px] font-bold uppercase tracking-widest mb-1.5"></p>
+                <div id="cal-grid" class="grid grid-cols-7 gap-0.5 text-[10px] text-center"></div>
+              </div>
+
+              <div id="sec-cuenta" class="p-3 rounded-xl border border-current/15 text-center flex flex-col justify-center">
+                <span class="block text-[9px] uppercase tracking-widest opacity-65 mb-1">Cuenta Regresiva</span>
+                <div id="cuenta-numeros" class="flex justify-center gap-3 font-semibold text-sm"></div>
+              </div>
+            </div>
+
+            <!-- EXTRA PAQUETE 3+: FOTOS / VIDEO + ITINERARIO -->
+            <div id="extra-p3" class="hidden space-y-3">
+              <div id="bloque-media" class="rounded-xl overflow-hidden border border-current/15 hidden"></div>
+              <div id="sec-itinerario" class="p-3.5 rounded-xl border border-current/15 text-left">
+                <p class="text-[10px] font-bold uppercase tracking-widest mb-1">Itinerario del Evento</p>
+                <p id="prev-itinerario" class="text-xs leading-relaxed"></p>
+              </div>
+            </div>
+
+            <!-- EXTRA PAQUETE 4: SUBIR FOTOS DEL EVENTO + JUEGOS Y DINÁMICAS -->
+            <div id="extra-p4" class="hidden space-y-3">
+              <div id="sec-fotos-invitados" class="p-3.5 rounded-xl border border-current/15 flex items-center justify-between gap-2">
+                <div class="text-left">
+                  <p class="text-[10px] font-bold uppercase tracking-widest">Fotos del Evento</p>
+                  <p class="text-[11px] opacity-80">Comparte tus fotos tomadas ese día</p>
+                </div>
+                <a id="btn-subir-fotos" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-wider shrink-0">
+                  Subir Fotos
+                </a>
+              </div>
+
+              <div id="sec-juego" class="p-3.5 rounded-xl border border-current/15 text-left space-y-2">
+                <p class="text-[10px] font-bold uppercase tracking-widest">Juego & Dinámica</p>
+                <p id="prev-juego-pregunta" class="text-xs font-medium"></p>
+                <div class="flex gap-1.5">
+                  <input id="juego-respuesta" type="text" placeholder="Escribe tu respuesta o canción..." class="w-full text-xs px-2.5 py-1.5 rounded border border-stone-300 bg-white text-stone-800">
+                  <button type="button" id="btn-juego-enviar" onclick="enviarDinamica()" class="px-3 py-1.5 rounded text-[10px] font-bold uppercase shrink-0">
+                    Jugar
+                  </button>
+                </div>
+                <p id="juego-confirmacion" class="text-[11px] opacity-85"></p>
+              </div>
+            </div>
+
+            <!-- EXTRA PAQUETE 2+: CONFIRMACIÓN DE ASISTENCIA -->
+            <div id="extra-rsvp" class="hidden pt-1 pb-4">
+              <a id="btn-wa" href="#" target="_blank" rel="noopener noreferrer" class="block w-full py-3 rounded-full text-xs font-semibold uppercase tracking-widest text-center shadow-sm">
+                Confirmar Asistencia por WhatsApp
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -309,406 +364,412 @@
     const REPO_OWNER = "marypa0305-creator";
     const REPO_NAME = "DIGITAL-INVITATIOS-CREATOR";
 
-    const MODELOS_ESTETICOS = {
-      "boda-editorial": {
-        paquete: "web_rsvp",
-        encuadre: "linea-fina",
-        bg: "#FAF7F2",
-        primario: "#262320",
-        acento: "#9A7B4F",
-        fuenteTitulos: "'Cormorant Garamond', serif",
-        fuenteCuerpo: "'Plus Jakarta Sans', sans-serif",
-        tamanoTitulo: 48,
-        italica: true,
-        tipoEvento: "NUESTRA BODA",
-        nombres: "Sofía & Mateo",
-        lugar: "Hacienda San José · Bosque de las Lomas",
-        dresscode: "Etiqueta formal · Evitar blanco",
-        regalos: "Liverpool #51234567 · Lluvia de sobres",
-        figuraPreferida: "rama-olivo",
-        modoArte: "cabecera"
+    const MODELOS_BASE = {
+      "arena-sobre": {
+        bg: "#F7F4EF", primario: "#7A5C48", texto: "#2D2926", acento: "#C4A47C", tarjeta: "#FFFFFF",
+        fuenteNombres: "'Allura', cursive", fuenteCuerpo: "'Montserrat', sans-serif", tamNombre: 48, italica: false,
+        tipo: "NUESTRA BODA", nombres: "Camila & Sebastián", lugar: "Salón Tajibos · Santa Cruz",
+        itinerario: "17:30 Ceremonia · 19:00 Cóctel · 20:30 Cena · 22:00 Fiesta",
+        juego: "¿Qué canción no puede faltar en la pista?"
       },
-      "boda-botanica": {
-        paquete: "vip",
-        encuadre: "arco",
-        bg: "#F8F9F6",
-        primario: "#1F2E26",
-        acento: "#6B7F68",
-        fuenteTitulos: "'Playfair Display', serif",
-        fuenteCuerpo: "'Lora', serif",
-        tamanoTitulo: 42,
-        italica: true,
-        tipoEvento: "JUNTOS PARA SIEMPRE",
-        nombres: "Valeria & Diego",
-        lugar: "Jardín Botánico · San Ángel",
-        dresscode: "Formal de jardín · Tonos naturales",
-        regalos: "Mesa de regalos online · Lluvia de sobres",
-        figuraPreferida: "flor-botanica",
-        modoArte: "cabecera"
+      "eucalipto-sello": {
+        bg: "#F6F8F5", primario: "#5F745E", texto: "#283028", acento: "#C5A059", tarjeta: "#FFFFFF",
+        fuenteNombres: "'Great Vibes', cursive", fuenteCuerpo: "'Plus Jakarta Sans', sans-serif", tamNombre: 48, italica: false,
+        tipo: "NOS CASAMOS", nombres: "María & Antonio", lugar: "Jardín Botánico · San Ángel",
+        itinerario: "17:00 Ceremonia · 18:30 Recepción · 20:00 Cena · 22:00 Baile",
+        juego: "¿En qué ciudad o lugar imaginan nuestra luna de miel?"
       },
-      "boda-caligrafia": {
-        paquete: "web_rsvp",
-        encuadre: "linea-fina",
-        bg: "#FBF9F6",
-        primario: "#2B2623",
-        acento: "#8C6D46",
-        fuenteTitulos: "'Great Vibes', cursive",
-        fuenteCuerpo: "'Montserrat', sans-serif",
-        tamanoTitulo: 54,
-        italica: false,
-        tipoEvento: "NOS CASAMOS",
-        nombres: "Camila & Sebastián",
-        lugar: "Ex Convento de San Hipólito · Centro",
-        dresscode: "Formal rigor · Colores oscuros o neutros",
-        regalos: "Amazon · Lluvia de sobres",
-        figuraPreferida: "png-1",
-        modoArte: "esquinas"
+      "esmeralda-editorial": {
+        bg: "#F5F2EB", primario: "#163832", texto: "#1E2925", acento: "#C7A667", tarjeta: "#FAF8F4",
+        fuenteNombres: "'Cormorant Garamond', serif", fuenteCuerpo: "'Raleway', sans-serif", tamNombre: 40, italica: false,
+        tipo: "WE'RE GETTING MARRIED", nombres: "SOPHIA & DANIEL", lugar: "Hacienda San Gabriel · Valle de Bravo",
+        itinerario: "16:00 Ceremonia · 17:30 Cóctel · 19:00 Cena · 21:00 Fiesta",
+        juego: "Déjanos un consejo para nuestra vida juntos"
       },
-      "xv-gala": {
-        paquete: "web_rsvp",
-        encuadre: "doble-filete",
-        bg: "#FDFBF9",
-        primario: "#27272A",
-        acento: "#B0894C",
-        fuenteTitulos: "'Cinzel Decorative', serif",
-        fuenteCuerpo: "'Raleway', sans-serif",
-        tamanoTitulo: 36,
-        italica: false,
-        tipoEvento: "MIS QUINCE AÑOS",
-        nombres: "Regina Valentina",
-        lugar: "Salón Real · Polanco",
-        dresscode: "Formal de noche · Evitar dorado y blanco",
-        regalos: "Lluvia de sobres · Mesa de regalos",
-        figuraPreferida: "destello-editorial",
-        modoArte: "cabecera"
+      "marino-lacre": {
+        bg: "#F5F7FA", primario: "#243754", texto: "#1F2937", acento: "#D4AF37", tarjeta: "#FFFFFF",
+        fuenteNombres: "'Parisienne', cursive", fuenteCuerpo: "'Montserrat', sans-serif", tamNombre: 48, italica: false,
+        tipo: "¡NOS CASAMOS!", nombres: "Samantha & Nicolás", lugar: "Quinta Las Palmas · Lomas",
+        itinerario: "18:00 Ceremonia · 19:30 Brindis · 21:00 Cena · 22:30 Fiesta",
+        juego: "¿Quién crees que llorará primero en la ceremonia?"
       },
-      "xv-rose": {
-        paquete: "vip",
-        encuadre: "linea-fina",
-        bg: "#FDF7F8",
-        primario: "#3B1F2B",
-        acento: "#B56576",
-        fuenteTitulos: "'Allura', cursive",
-        fuenteCuerpo: "'Plus Jakarta Sans', sans-serif",
-        tamanoTitulo: 56,
-        italica: false,
-        tipoEvento: "XV AÑOS",
-        nombres: "Isabella Sofía",
-        lugar: "Quinta Las Rosas · Interlomas",
-        dresscode: "Formal · Tonos pastel y neutros",
-        regalos: "Obsequio o lluvia de sobres",
-        figuraPreferida: "png-6",
-        modoArte: "esquinas"
+      "champagne-cronograma": {
+        bg: "#FAF8F5", primario: "#8C7A6B", texto: "#2B2825", acento: "#B59E84", tarjeta: "#FFFFFF",
+        fuenteNombres: "'Marcellus', serif", fuenteCuerpo: "'Plus Jakarta Sans', sans-serif", tamNombre: 36, italica: false,
+        tipo: "NUESTRA BODA", nombres: "ALEJANDRA & MATEO", lugar: "Jardín La Isla · Valle de Bravo",
+        itinerario: "17:00 Ceremonia · 18:30 Cóctel · 20:00 Cena · 21:30 Baile",
+        juego: "¿Cuál es tu recuerdo favorito con nosotros?"
       },
-      "xv-princesa": {
-        paquete: "vip",
-        encuadre: "arco",
-        bg: "#F8F7FA",
-        primario: "#282336",
-        acento: "#7E6B9E",
-        fuenteTitulos: "'Alex Brush', cursive",
-        fuenteCuerpo: "'Josefin Sans', sans-serif",
-        tamanoTitulo: 54,
-        italica: false,
-        tipoEvento: "MIS XV AÑOS",
-        nombres: "Renata Victoria",
-        lugar: "Jardín Santa Fe · Ciudad de México",
-        dresscode: "Etiqueta · Evitar lila y lavanda",
-        regalos: "Mesa de regalos · Lluvia de sobres",
-        figuraPreferida: "png-9",
-        modoArte: "esquinas"
+      "vino-clasico": {
+        bg: "#FAF6F6", primario: "#5A1F2B", texto: "#2A181C", acento: "#C9A66B", tarjeta: "#FFFFFF",
+        fuenteNombres: "'Allura', cursive", fuenteCuerpo: "'Lora', serif", tamNombre: 50, italica: false,
+        tipo: "NUESTRA BODA", nombres: "Marcos & Mariana", lugar: "Salón Vendimia · Centro Histórico",
+        itinerario: "17:00 Ceremonia · 18:30 Recepción · 20:00 Banquete · 22:00 Fiesta",
+        juego: "¿Qué tema de baile nos recomiendas para abrir la pista?"
+      },
+      "jardin-itinerario": {
+        bg: "#F8F9F7", primario: "#6D7A67", texto: "#2A2E28", acento: "#9AA693", tarjeta: "#FFFFFF",
+        fuenteNombres: "'Alex Brush', cursive", fuenteCuerpo: "'Plus Jakarta Sans', sans-serif", tamNombre: 50, italica: false,
+        tipo: "OUR WEDDING", nombres: "Rafaela & Josué", lugar: "Villa de las Flores · Jardín",
+        itinerario: "17:00 Ceremonia · 18:30 Cóctel · 20:00 Cena · 21:30 Fiesta",
+        juego: "Tu predicción: ¿a qué hora termina el baile?"
+      },
+      "xv-gala-perla": {
+        bg: "#FDF8F9", primario: "#9C5A6E", texto: "#2E1E24", acento: "#C89B54", tarjeta: "#FFFFFF",
+        fuenteNombres: "'Great Vibes', cursive", fuenteCuerpo: "'Josefin Sans', sans-serif", tamNombre: 52, italica: false,
+        tipo: "MIS QUINCE AÑOS", nombres: "Valentina", lugar: "Salón Real · Ciudad de México",
+        itinerario: "19:00 Misa · 20:30 Recepción · 21:30 Cena · 22:30 Vals & Fiesta",
+        juego: "¿Qué canción propones para la hora loca o el baile?"
       }
+    };
+
+    const NOMBRES_PAQUETE = {
+      p1: "Paquete 1 · Esencial ($250 MXN)",
+      p2: "Paquete 2 · Confirmación & Sobre ($550 MXN)",
+      p3: "Paquete 3 · Fotos/Video & Itinerario ($1,200 MXN)",
+      p4: "Paquete 4 · Web, Subir Fotos y Juegos ($2,400 MXN)"
     };
 
     const CATALOGO = typeof BASE_GRAFICOS !== "undefined" ? BASE_GRAFICOS : [];
-    let figuraSeleccionada = CATALOGO[0]?.id || "";
-    let imagenPersonalizadaBase64 = null;
+    let pngSeleccionado = CATALOGO.find(i => i.tipo === "png")?.id || CATALOGO[0]?.id || "";
+    let fotoEventoBase64 = null;
+    let sobreAbierto = false;
 
-    const precios = {
-      basico: "$200 MXN · Esencial",
-      interactivo: "$490 MXN · Interactivo",
-      web_rsvp: "$1,100 MXN · Web & RSVP",
-      vip: "$2,200 MXN · Experiencia Total"
-    };
-
-    function marcarPersonalizado() {
-      document.getElementById("modelo-preset").value = "personalizado";
+    function marcarEditado() {
+      document.getElementById("modelo-base").value = "personalizado";
     }
 
-    function slugify(texto) {
-      return (texto || "evento")
+    function slugify(s) {
+      return (s || "invitacion")
         .toLowerCase()
         .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
         .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-+|-+$/g, "") || "evento";
+        .replace(/^-+|-+$/g, "") || "invitacion";
     }
 
-    function aplicarModelo() {
-      const clave = document.getElementById("modelo-preset").value;
-      const m = MODELOS_ESTETICOS[clave];
+    function abrirSobre() {
+      sobreAbierto = true;
+      sincronizarSobre();
+    }
+
+    function toggleSobre() {
+      sobreAbierto = !sobreAbierto;
+      sincronizarSobre();
+    }
+
+    function sincronizarSobre() {
+      const paquete = document.getElementById("paquete").value;
+      const tieneSobre = paquete === "p2" || paquete === "p3" || paquete === "p4";
+      const capa = document.getElementById("sobre-portada");
+      const btn = document.getElementById("btn-sobre-toggle");
+      if (!tieneSobre) {
+        capa.classList.add("hidden");
+        btn.classList.add("hidden");
+        return;
+      }
+      capa.classList.remove("hidden");
+      btn.classList.remove("hidden");
+      btn.textContent = sobreAbierto ? "Ver Sobre" : "Abrir Sobre";
+      capa.style.transform = sobreAbierto ? "translateY(-102%)" : "translateY(0)";
+      capa.style.opacity = sobreAbierto ? "0" : "1";
+      capa.style.pointerEvents = sobreAbierto ? "none" : "auto";
+    }
+
+    function aplicarModeloBase() {
+      const key = document.getElementById("modelo-base").value;
+      const m = MODELOS_BASE[key];
       if (!m) return;
 
-      document.getElementById("paquete").value = m.paquete;
-      document.getElementById("encuadre").value = m.encuadre;
-      document.getElementById("color-bg").value = m.bg;
-      document.getElementById("color-primario").value = m.primario;
-      document.getElementById("color-acento").value = m.acento;
-      document.getElementById("fuente-titulos").value = m.fuenteTitulos;
+      document.getElementById("col-bg").value = m.bg;
+      document.getElementById("col-primario").value = m.primario;
+      document.getElementById("col-texto").value = m.texto;
+      document.getElementById("col-acento").value = m.acento;
+      document.getElementById("col-tarjeta").value = m.tarjeta;
+      document.getElementById("fuente-nombres").value = m.fuenteNombres;
       document.getElementById("fuente-cuerpo").value = m.fuenteCuerpo;
-      document.getElementById("tamano-titulo").value = m.tamanoTitulo;
-      document.getElementById("titulo-italica").checked = m.italica;
-      document.getElementById("tipo-evento").value = m.tipoEvento;
-      document.getElementById("nombres").value = m.nombres;
-      document.getElementById("lugar").value = m.lugar;
-      document.getElementById("dresscode").value = m.dresscode;
-      document.getElementById("regalos").value = m.regalos;
-      document.getElementById("modo-arte").value = m.modoArte;
+      document.getElementById("tam-nombre").value = m.tamNombre;
+      document.getElementById("nombre-italica").checked = m.italica;
+      document.getElementById("txt-tipo").value = m.tipo;
+      document.getElementById("txt-nombres").value = m.nombres;
+      document.getElementById("txt-lugar").value = m.lugar;
+      document.getElementById("txt-itinerario").value = m.itinerario;
+      document.getElementById("txt-juego").value = m.juego;
 
-      imagenPersonalizadaBase64 = null;
-      const matchFig = CATALOGO.find(f => f.id === m.figuraPreferida);
-      if (matchFig) figuraSeleccionada = matchFig.id;
-
-      renderizarCatalogo();
+      sobreAbierto = false;
       actualizarVista();
     }
 
-    function renderizarElemento(item, tamano, opacidad) {
-      if (!item) return "";
-      if (item.tipo === "png" && item.src) {
-        return `<img src="${item.src}" alt="${item.nombre}" style="width:${tamano}px; opacity:${opacidad/100};" class="object-contain transition-all" />`;
-      }
-      return `<div style="width:${tamano}px; opacity:${opacidad/100};" class="transition-all">${item.svg || ""}</div>`;
-    }
-
-    function cargarArtePersonalizado(event) {
-      const file = event.target.files[0];
+    function cargarFotoEvento(e) {
+      const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = e => {
-        imagenPersonalizadaBase64 = e.target.result;
-        marcarPersonalizado();
+      reader.onload = ev => {
+        fotoEventoBase64 = ev.target.result;
         actualizarVista();
       };
       reader.readAsDataURL(file);
     }
 
-    function limpiarImagen() {
-      imagenPersonalizadaBase64 = null;
-      document.getElementById("input-arte").value = "";
-      actualizarVista();
-    }
-
-    function renderizarCatalogo() {
-      const filtro = document.getElementById("filtro-categoria").value;
-      const contenedor = document.getElementById("catalogo-figuras");
-      contenedor.innerHTML = "";
-
-      const lista = filtro === "todos" ? CATALOGO : CATALOGO.filter(i => i.categoria === filtro);
-
-      lista.forEach(fig => {
-        const activa = !imagenPersonalizadaBase64 && fig.id === figuraSeleccionada;
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.onclick = () => {
-          imagenPersonalizadaBase64 = null;
-          figuraSeleccionada = fig.id;
-          if (fig.zonaSugerida) document.getElementById("modo-arte").value = fig.zonaSugerida;
-          marcarPersonalizado();
-          renderizarCatalogo();
+    function renderCatalogo() {
+      const cont = document.getElementById("catalogo-pngs");
+      cont.innerHTML = "";
+      CATALOGO.forEach(item => {
+        const activo = item.id === pngSeleccionado;
+        const b = document.createElement("button");
+        b.type = "button";
+        b.onclick = () => {
+          pngSeleccionado = item.id;
+          marcarEditado();
+          renderCatalogo();
           actualizarVista();
         };
-        btn.className = `flex flex-col items-center justify-center p-2 rounded-lg border text-center transition ${
-          activa
-            ? "border-stone-900 bg-stone-900 text-white"
-            : "border-stone-200 bg-white hover:bg-stone-50 text-stone-600"
+        b.className = `p-1.5 rounded-lg border text-center flex flex-col items-center ${
+          activo ? "border-stone-900 bg-stone-900 text-white" : "border-stone-200 bg-white text-stone-600"
         }`;
-        const miniatura = fig.tipo === "png" && fig.src
-          ? `<img src="${fig.src}" alt="${fig.nombre}" class="w-7 h-6 object-contain mb-1" />`
-          : `<div class="w-9 h-5 mb-1">${fig.svg || ""}</div>`;
-        btn.innerHTML = `${miniatura}<span class="text-[10px] font-medium truncate w-full">${fig.nombre}</span>`;
-        contenedor.appendChild(btn);
+        const thumb = item.tipo === "png" && item.src
+          ? `<img src="${item.src}" alt="${item.nombre}" class="w-7 h-6 object-contain bg-white rounded-sm mb-1">`
+          : `<div class="w-8 h-5 mb-1">${item.svg || ""}</div>`;
+        b.innerHTML = `${thumb}<span class="text-[9px] truncate w-full">${item.nombre}</span>`;
+        cont.appendChild(b);
       });
     }
 
-    function calcularCuentaRegresiva(fechaStr, horaStr) {
-      if (!fechaStr) return { dias: 0, horas: 0, mins: 0 };
-      const objetivo = new Date(`${fechaStr}T${horaStr || "12:00"}:00`);
-      const diff = objetivo - new Date();
-      if (diff <= 0) return { dias: 0, horas: 0, mins: 0 };
+    function calcularCuenta(fechaStr, horaStr) {
+      if (!fechaStr) return { d: 0, h: 0, m: 0 };
+      const diff = new Date(`${fechaStr}T${horaStr || "18:00"}:00`) - new Date();
+      if (diff <= 0) return { d: 0, h: 0, m: 0 };
       return {
-        dias: Math.floor(diff / (1000 * 60 * 60 * 24)),
-        horas: Math.floor((diff / (1000 * 60 * 60)) % 24),
-        mins: Math.floor((diff / 1000 / 60) % 60)
+        d: Math.floor(diff / 86400000),
+        h: Math.floor((diff / 3600000) % 24),
+        m: Math.floor((diff / 60000) % 60)
       };
+    }
+
+    function renderCalendario(fechaStr, acento) {
+      const tituloEl = document.getElementById("cal-titulo");
+      const gridEl = document.getElementById("cal-grid");
+      if (!fechaStr) {
+        tituloEl.textContent = "Calendario";
+        gridEl.innerHTML = "";
+        return;
+      }
+      const [y, m, d] = fechaStr.split("-").map(Number);
+      const fechaObj = new Date(y, m - 1, d);
+      tituloEl.textContent = fechaObj.toLocaleDateString("es-MX", { month: "long", year: "numeric" }).toUpperCase();
+
+      const primerDia = new Date(y, m - 1, 1).getDay();
+      const totalDias = new Date(y, m, 0).getDate();
+      const diasLetras = ["D", "L", "M", "M", "J", "V", "S"];
+
+      let html = diasLetras.map(l => `<span class="opacity-60 font-semibold">${l}</span>`).join("");
+      for (let i = 0; i < primerDia; i++) html += `<span></span>`;
+      for (let dia = 1; dia <= totalDias; dia++) {
+        const esMarcado = dia === d;
+        html += esMarcado
+          ? `<span style="background-color:${acento}; color:#FFFFFF" class="rounded-full font-bold">${dia}</span>`
+          : `<span class="opacity-85">${dia}</span>`;
+      }
+      gridEl.innerHTML = html;
+    }
+
+    function embedVideo(url) {
+      if (!url) return "";
+      const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      if (yt) {
+        return `<iframe class="w-full aspect-video" src="https://www.youtube.com/embed/${yt[1]}" frameborder="0" allowfullscreen></iframe>`;
+      }
+      return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="block p-2.5 text-center text-xs underline font-medium">Ver Video del Evento</a>`;
+    }
+
+    function enviarDinamica() {
+      const resp = document.getElementById("juego-respuesta").value.trim();
+      const conf = document.getElementById("juego-confirmacion");
+      conf.textContent = resp
+        ? `¡Respuesta registrada: "${resp}"!`
+        : "Escribe una respuesta o canción para participar.";
     }
 
     function actualizarVista() {
       const paquete = document.getElementById("paquete").value;
-      const encuadre = document.getElementById("encuadre").value;
-      const modoArte = document.getElementById("modo-arte").value;
-      const tamano = document.getElementById("arte-tamano").value;
-      const opacidad = document.getElementById("arte-opacidad").value;
+      document.getElementById("badge-paquete").textContent = NOMBRES_PAQUETE[paquete];
 
-      const fuenteTitulos = document.getElementById("fuente-titulos").value;
+      const bg = document.getElementById("col-bg").value;
+      const primario = document.getElementById("col-primario").value;
+      const texto = document.getElementById("col-texto").value;
+      const acento = document.getElementById("col-acento").value;
+      const tarjeta = document.getElementById("col-tarjeta").value;
+
+      const fuenteNombres = document.getElementById("fuente-nombres").value;
       const fuenteCuerpo = document.getElementById("fuente-cuerpo").value;
-      const tamanoTitulo = document.getElementById("tamano-titulo").value;
-      const italica = document.getElementById("titulo-italica").checked;
+      const tamNombre = document.getElementById("tam-nombre").value;
+      const italica = document.getElementById("nombre-italica").checked;
+      const multiply = document.getElementById("png-multiply").checked;
 
-      document.getElementById("val-tamano").textContent = `${tamano}px`;
-      document.getElementById("val-opacidad").textContent = `${opacidad}%`;
-      document.getElementById("val-tamano-titulo").textContent = `${tamanoTitulo}px`;
+      document.getElementById("val-tam-nombre").textContent = `${tamNombre}px`;
 
-      const nombreT = fuenteTitulos.split(",")[0].replace(/'/g, "");
-      const nombreC = fuenteCuerpo.split(",")[0].replace(/'/g, "");
-      document.getElementById("preview-fuente-label").textContent = `${nombreT} + ${nombreC}`;
-
-      const bg = document.getElementById("color-bg").value;
-      const primario = document.getElementById("color-primario").value;
-      const acento = document.getElementById("color-acento").value;
-
-      document.getElementById("badge-precio").textContent = precios[paquete];
-
-      const preview = document.getElementById("invitacion-preview");
-      preview.style.backgroundColor = bg;
-      preview.style.color = primario;
-      preview.style.fontFamily = fuenteCuerpo;
-
-      const marco = document.getElementById("capa-marco");
-      marco.style.borderColor = acento;
-      marco.className = "pointer-events-none absolute inset-4 transition-all";
-      if (encuadre === "linea-fina") marco.classList.add("border", "opacity-40");
-      else if (encuadre === "arco") marco.classList.add("border", "rounded-t-full", "opacity-45");
-      else if (encuadre === "doble-filete") marco.classList.add("border-2", "border-double", "opacity-50");
-
-      const contSup = document.getElementById("contenedor-arte-superior");
-      const capaEspecial = document.getElementById("capa-arte-especial");
-      contSup.innerHTML = "";
-      capaEspecial.innerHTML = "";
-      contSup.style.color = acento;
-      capaEspecial.style.color = acento;
-
-      const figObj = CATALOGO.find(f => f.id === figuraSeleccionada);
-      const elementoVisual = imagenPersonalizadaBase64
-        ? `<img src="${imagenPersonalizadaBase64}" style="width:${tamano}px; opacity:${opacidad/100};" class="object-contain transition-all" />`
-        : renderizarElemento(figObj, tamano, opacidad);
-
-      if (elementoVisual) {
-        if (modoArte === "cabecera") contSup.innerHTML = elementoVisual;
-        else if (modoArte === "retrato") contSup.innerHTML = `<div class="rounded-2xl overflow-hidden shadow-sm border border-current/15 mb-1">${elementoVisual}</div>`;
-        else if (modoArte === "esquinas") {
-          capaEspecial.innerHTML = `
-            <div class="absolute -top-3 -left-3">${elementoVisual}</div>
-            <div class="absolute -bottom-3 -right-3 rotate-180">${elementoVisual}</div>
-          `;
-        } else if (modoArte === "fondo-sutil") {
-          capaEspecial.innerHTML = `<div class="w-full h-full flex items-center justify-center scale-150">${elementoVisual}</div>`;
-        }
-      }
-
-      const nombres = document.getElementById("nombres").value;
-      const tipoEvento = document.getElementById("tipo-evento").value;
-      const fechaRaw = document.getElementById("fecha").value;
-      const hora = document.getElementById("hora").value;
-      const lugar = document.getElementById("lugar").value;
-      const linkMaps = document.getElementById("link-maps").value;
-      const whatsappNum = document.getElementById("whatsapp-num").value.replace(/\D/g, "");
+      const tipo = document.getElementById("txt-tipo").value || "EVENTO";
+      const nombres = document.getElementById("txt-nombres").value || "Invitación";
+      const fechaRaw = document.getElementById("txt-fecha").value;
+      const hora = document.getElementById("txt-hora").value || "18:00";
+      const lugar = document.getElementById("txt-lugar").value;
+      const maps = document.getElementById("txt-maps").value;
+      const waNum = document.getElementById("txt-wa").value.replace(/\D/g, "");
+      const itinerario = document.getElementById("txt-itinerario").value;
+      const urlSubirFotos = document.getElementById("url-subir-fotos").value;
+      const juegoPreg = document.getElementById("txt-juego").value;
 
       const slugInput = document.getElementById("gh-slug");
       if (slugInput && !slugInput.dataset.manual) {
         slugInput.value = slugify(nombres);
       }
 
-      document.getElementById("prev-tipo").style.color = acento;
-      document.getElementById("prev-tipo").textContent = tipoEvento;
+      // Sobre (Paquete 2+)
+      const sobre = document.getElementById("sobre-portada");
+      sobre.style.background = `linear-gradient(165deg, ${primario} 0%, ${bg} 175%)`;
+      sobre.style.color = "#FFFFFF";
+      sobre.style.fontFamily = fuenteCuerpo;
+      document.getElementById("sello-btn").style.backgroundColor = acento;
+      document.getElementById("sobre-nombres").textContent = nombres;
+      document.getElementById("sobre-nombres").style.fontFamily = fuenteNombres;
+      document.getElementById("sobre-tipo").textContent = tipo;
+      sincronizarSobre();
 
-      const elNombres = document.getElementById("prev-nombres");
-      elNombres.textContent = nombres;
-      elNombres.style.fontFamily = fuenteTitulos;
-      elNombres.style.fontSize = `${tamanoTitulo}px`;
-      elNombres.style.fontStyle = italica ? "italic" : "normal";
+      // Lienzo & Núcleo Fijo
+      const lienzo = document.getElementById("lienzo-invitacion");
+      lienzo.style.backgroundColor = bg;
+      lienzo.style.color = texto;
+      lienzo.style.fontFamily = fuenteCuerpo;
 
-      document.getElementById("prev-divisor").style.backgroundColor = acento;
+      const cab = document.getElementById("bloque-cabecera");
+      cab.style.backgroundColor = primario;
+      cab.style.color = "#FFFFFF";
 
-      const fechaFormateada = fechaRaw
+      const fig = CATALOGO.find(f => f.id === pngSeleccionado);
+      const ornCont = document.getElementById("ornamento-top");
+      ornCont.style.color = acento;
+      if (fig) {
+        if (fig.tipo === "png" && fig.src) {
+          const blend = multiply ? "mix-blend-mode: multiply;" : "";
+          ornCont.innerHTML = `<img src="${fig.src}" alt="${fig.nombre}" style="width:86px; opacity:0.95; ${blend}" class="object-contain rounded bg-white/80 p-1">`;
+        } else {
+          ornCont.innerHTML = `<div style="width:86px;" class="opacity-95">${fig.svg || ""}</div>`;
+        }
+      } else {
+        ornCont.innerHTML = "";
+      }
+
+      document.getElementById("prev-tipo").textContent = tipo;
+      const elNom = document.getElementById("prev-nombres");
+      elNom.textContent = nombres;
+      elNom.style.fontFamily = fuenteNombres;
+      elNom.style.fontSize = `${tamNombre}px`;
+      elNom.style.fontStyle = italica ? "italic" : "normal";
+
+      const fechaLarga = fechaRaw
         ? new Date(fechaRaw + "T12:00:00").toLocaleDateString("es-MX", { weekday: "long", day: "numeric", month: "long", year: "numeric" })
         : "";
-      document.getElementById("prev-fecha-hora").textContent = `${fechaFormateada} · ${hora} hrs`;
+      document.getElementById("prev-fecha-hora").textContent = `${fechaLarga} · ${hora} hrs`;
+
+      [
+        document.getElementById("sec-lugar"),
+        document.getElementById("sec-calendario"),
+        document.getElementById("sec-cuenta"),
+        document.getElementById("sec-itinerario"),
+        document.getElementById("sec-fotos-invitados"),
+        document.getElementById("sec-juego")
+      ].forEach(el => { el.style.backgroundColor = tarjeta; });
+
       document.getElementById("prev-lugar").textContent = lugar;
+      const btnMapa = document.getElementById("btn-mapa");
+      btnMapa.href = maps || "#";
+      btnMapa.style.color = primario;
+      btnMapa.style.borderColor = primario;
 
-      const mapaCont = document.getElementById("contenedor-mapa-btn");
-      mapaCont.innerHTML = linkMaps
-        ? `<a href="${linkMaps}" target="_blank" rel="noopener noreferrer" style="color:${acento}; border-color:${acento}" class="inline-block text-[10px] uppercase tracking-widest border px-3 py-1 rounded-full hover:opacity-75 transition">Ver Ubicación</a>`
-        : "";
+      renderCalendario(fechaRaw, acento);
 
-      const modulos = document.getElementById("modulos-dinamicos");
-      modulos.innerHTML = "";
+      const cd = calcularCuenta(fechaRaw, hora);
+      document.getElementById("cuenta-numeros").style.color = primario;
+      document.getElementById("cuenta-numeros").innerHTML = `
+        <div><span>${cd.d}</span><span class="block text-[8px] uppercase font-normal opacity-70">Días</span></div>
+        <div><span>${cd.h}</span><span class="block text-[8px] uppercase font-normal opacity-70">Hrs</span></div>
+        <div><span>${cd.m}</span><span class="block text-[8px] uppercase font-normal opacity-70">Min</span></div>
+      `;
 
-      if (paquete !== "basico") {
-        const cd = calcularCuentaRegresiva(fechaRaw, hora);
-        modulos.innerHTML += `
-          <div class="p-3 rounded-xl border border-current/15 bg-white/50 backdrop-blur-sm text-center">
-            <span class="block text-[9px] uppercase tracking-widest opacity-65 mb-1">Faltan</span>
-            <div class="flex justify-center gap-4 font-semibold" style="color:${acento}">
-              <div><span class="text-base block leading-none">${cd.dias}</span><span class="text-[9px] uppercase opacity-75">Días</span></div>
-              <div><span class="text-base block leading-none">${cd.horas}</span><span class="text-[9px] uppercase opacity-75">Hrs</span></div>
-              <div><span class="text-base block leading-none">${cd.mins}</span><span class="text-[9px] uppercase opacity-75">Min</span></div>
-            </div>
-          </div>
-        `;
-      }
-
-      if (paquete === "web_rsvp" || paquete === "vip") {
-        modulos.innerHTML += `
-          <div class="p-3 rounded-xl border border-current/15 bg-white/50 space-y-1">
-            <p><strong style="color:${acento}">Dress Code:</strong> ${document.getElementById("dresscode").value}</p>
-            <p><strong style="color:${acento}">Mesa de Regalos:</strong> ${document.getElementById("regalos").value}</p>
-          </div>
-        `;
-      }
-
-      if (paquete === "vip") {
-        modulos.innerHTML += `
-          <div class="p-3 rounded-xl border border-current/15 bg-white/50">
-            <p class="font-semibold" style="color:${acento}">✦ Pase Digital QR + Álbum Compartido</p>
-            <p class="opacity-75 text-[11px]">Acceso personalizado con código QR y galería en vivo.</p>
-          </div>
-        `;
-      }
-
-      const cta = document.getElementById("zona-cta");
-      const msgWa = encodeURIComponent(`¡Hola! Confirmo mi asistencia al evento: ${nombres} (${fechaFormateada}).`);
-      const urlWa = `https://wa.me/52${whatsappNum}?text=${msgWa}`;
-
-      if (paquete === "basico") {
-        cta.innerHTML = `<p class="text-[10px] tracking-widest uppercase opacity-60">Esperamos contar con tu presencia</p>`;
-      } else if (paquete === "interactivo") {
-        cta.innerHTML = `
-          <a href="${urlWa}" target="_blank" rel="noopener noreferrer" style="background-color:${primario}; color:${bg}" class="block w-full py-2.5 rounded-full text-xs font-medium tracking-wider uppercase text-center">
-            Confirmar por WhatsApp
-          </a>
-        `;
+      // Extras Paquete 2+ (Confirmación)
+      const extraRsvp = document.getElementById("extra-rsvp");
+      if (paquete === "p2" || paquete === "p3" || paquete === "p4") {
+        extraRsvp.classList.remove("hidden");
+        const msgWa = encodeURIComponent(`¡Hola! Confirmo mi asistencia a ${nombres} (${tipo} · ${fechaLarga}).`);
+        const btnWa = document.getElementById("btn-wa");
+        btnWa.href = `https://wa.me/52${waNum}?text=${msgWa}`;
+        btnWa.style.backgroundColor = primario;
+        btnWa.style.color = "#FFFFFF";
       } else {
-        cta.innerHTML = `
-          <div class="bg-white/80 p-3 rounded-xl border border-current/15 space-y-2 text-left">
-            <p class="text-[10px] font-bold uppercase tracking-widest" style="color:${acento}">Confirmación RSVP</p>
-            <input type="text" placeholder="Tu nombre completo" class="w-full text-xs p-2 rounded border border-stone-200 bg-white text-stone-800">
-            <a href="${urlWa}" target="_blank" rel="noopener noreferrer" style="background-color:${primario}; color:${bg}" class="block w-full py-2 rounded-lg text-xs font-medium uppercase tracking-wider text-center">
-              Confirmar Asistencia
-            </a>
-          </div>
-        `;
+        extraRsvp.classList.add("hidden");
+      }
+
+      // Extras Paquete 3+ (Fotos/Video + Itinerario)
+      const extraP3 = document.getElementById("extra-p3");
+      if (paquete === "p3" || paquete === "p4") {
+        extraP3.classList.remove("hidden");
+        document.getElementById("prev-itinerario").textContent = itinerario;
+
+        const mediaBox = document.getElementById("bloque-media");
+        const videoUrl = document.getElementById("url-video").value.trim();
+        mediaBox.innerHTML = "";
+        if (fotoEventoBase64) {
+          mediaBox.innerHTML += `<img src="${fotoEventoBase64}" alt="Foto del evento" class="w-full h-44 object-cover">`;
+        }
+        if (videoUrl) {
+          mediaBox.innerHTML += embedVideo(videoUrl);
+        }
+        mediaBox.classList.toggle("hidden", !fotoEventoBase64 && !videoUrl);
+      } else {
+        extraP3.classList.add("hidden");
+      }
+
+      // Extras Paquete 4 (Subir Fotos + Juegos y Dinámicas)
+      const extraP4 = document.getElementById("extra-p4");
+      if (paquete === "p4") {
+        extraP4.classList.remove("hidden");
+        const btnSubir = document.getElementById("btn-subir-fotos");
+        btnSubir.href = urlSubirFotos || "#";
+        btnSubir.style.backgroundColor = acento;
+        btnSubir.style.color = "#FFFFFF";
+
+        document.getElementById("prev-juego-pregunta").textContent = juegoPreg;
+        const btnJuego = document.getElementById("btn-juego-enviar");
+        btnJuego.style.backgroundColor = primario;
+        btnJuego.style.color = "#FFFFFF";
+      } else {
+        extraP4.classList.add("hidden");
       }
     }
 
-    function construirHtmlEventoCompleto() {
-      const nombres = document.getElementById("nombres").value || "Invitación";
-      const clon = document.getElementById("invitacion-preview").cloneNode(true);
-      clon.querySelectorAll("img").forEach(img => {
-        const srcAttr = img.getAttribute("src") || "";
-        if (srcAttr.startsWith("./")) {
-          img.setAttribute("src", `https://${REPO_OWNER}.github.io/${REPO_NAME}/${srcAttr.slice(2)}`);
+    function construirHtmlExportable() {
+      const nombres = document.getElementById("txt-nombres").value || "Invitación";
+      const paquete = document.getElementById("paquete").value;
+      const lienzo = document.getElementById("lienzo-invitacion").cloneNode(true);
+      lienzo.style.maxHeight = "none";
+
+      lienzo.querySelectorAll("img").forEach(img => {
+        const s = img.getAttribute("src") || "";
+        if (s.startsWith("./")) {
+          img.setAttribute("src", `https://${REPO_OWNER}.github.io/${REPO_NAME}/${s.slice(2)}`);
         }
       });
+
+      let sobreHtml = "";
+      if (paquete === "p2" || paquete === "p3" || paquete === "p4") {
+        const sobreClon = document.getElementById("sobre-portada").cloneNode(true);
+        sobreClon.classList.remove("hidden");
+        sobreClon.style.transform = "translateY(0)";
+        sobreClon.style.opacity = "1";
+        sobreClon.style.pointerEvents = "auto";
+        sobreClon.setAttribute("onclick", "this.style.transform='translateY(-102%)';this.style.opacity='0';this.style.pointerEvents='none';");
+        sobreHtml = sobreClon.outerHTML;
+      }
+
       return `<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -718,19 +779,20 @@
   <script src="https://cdn.tailwindcss.com"><\/script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Allura&family=Bodoni+Moda:ital,wght@0,400;0,600;1,400&family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=DM+Serif+Display:ital@0;1&family=Great+Vibes&family=Italianno&family=Josefin+Sans:wght@300;400;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&family=Marcellus&family=Monsieur+La+Doulaise&family=Montserrat:wght@300;400;500;600&family=Parisienne&family=Petit+Formal+Script&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Prata&family=Raleway:wght@300;400;500;600&family=Sacramento&family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Allura&family=Bodoni+Moda:ital,wght@0,400;0,600;1,400&family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=DM+Serif+Display:ital@0;1&family=Great+Vibes&family=Italianno&family=Josefin+Sans:wght@300;400;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&family=Marcellus&family=Montserrat:wght@300;400;500;600&family=Parisienne&family=Petit+Formal+Script&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Prata&family=Raleway:wght@300;400;500;600&family=Sacramento&family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
 </head>
-<body class="m-0 min-h-screen flex items-center justify-center bg-stone-100 p-4">
-  <div class="w-full max-w-[420px] rounded-[32px] overflow-hidden shadow-xl">
-    ${clon.outerHTML}
+<body class="m-0 min-h-screen flex items-center justify-center bg-stone-100 p-3">
+  <div class="w-full max-w-[420px] rounded-[32px] overflow-hidden shadow-2xl relative bg-white">
+    ${sobreHtml}
+    ${lienzo.outerHTML}
   </div>
 </body>
 </html>`;
     }
 
-    function descargarHtmlEvento() {
-      const slug = slugify(document.getElementById("gh-slug").value || document.getElementById("nombres").value);
-      const blob = new Blob([construirHtmlEventoCompleto()], { type: "text/html;charset=utf-8" });
+    function descargarHtml() {
+      const slug = slugify(document.getElementById("gh-slug").value || document.getElementById("txt-nombres").value);
+      const blob = new Blob([construirHtmlExportable()], { type: "text/html;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
@@ -739,61 +801,52 @@
       URL.revokeObjectURL(url);
     }
 
-    function guardarConfigGh() {
-      localStorage.setItem("gh_inv_token", document.getElementById("gh-token").value.trim());
-      localStorage.setItem("gh_inv_carpeta", document.getElementById("gh-carpeta").value.trim() || "eventos");
+    function guardarGh() {
+      localStorage.setItem("gh_token_inv", document.getElementById("gh-token").value.trim());
+      localStorage.setItem("gh_carpeta_inv", document.getElementById("gh-carpeta").value.trim() || "eventos");
     }
 
-    async function publicarEnGitHub() {
+    async function publicarGitHub() {
       const token = document.getElementById("gh-token").value.trim();
       const carpeta = (document.getElementById("gh-carpeta").value.trim() || "eventos").replace(/^\/+|\/+$/g, "");
-      const slug = slugify(document.getElementById("gh-slug").value || document.getElementById("nombres").value);
-      const estado = document.getElementById("estado-publicacion");
+      const slug = slugify(document.getElementById("gh-slug").value || document.getElementById("txt-nombres").value);
+      const estado = document.getElementById("gh-estado");
 
       if (!token) {
-        estado.textContent = "Primero pega tu GitHub Token en la configuración desplegable de arriba.";
+        estado.textContent = "Pega tu GitHub Token en la sección desplegable de arriba para publicar.";
         return;
       }
 
-      guardarConfigGh();
-      const rutaArchivo = `${carpeta}/${slug}.html`;
-      const apiUrl = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${rutaArchivo}`;
-      const contenidoBase64 = btoa(unescape(encodeURIComponent(construirHtmlEventoCompleto())));
-
-      estado.textContent = "Publicando página del evento en GitHub...";
+      guardarGh();
+      const ruta = `${carpeta}/${slug}.html`;
+      const api = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${ruta}`;
+      const b64 = btoa(unescape(encodeURIComponent(construirHtmlExportable())));
+      estado.textContent = "Publicando en GitHub...";
 
       try {
-        let shaActual = undefined;
-        const checkResp = await fetch(apiUrl, {
-          headers: { Authorization: `Bearer ${token}` }
-        });
-        if (checkResp.ok) {
-          const dataCheck = await checkResp.json();
-          shaActual = dataCheck.sha;
+        let sha = undefined;
+        const resGet = await fetch(api, { headers: { Authorization: `Bearer ${token}` } });
+        if (resGet.ok) {
+          const j = await resGet.json();
+          sha = j.sha;
         }
-
-        const putResp = await fetch(apiUrl, {
+        const resPut = await fetch(api, {
           method: "PUT",
-          headers: {
-            Authorization: `Bearer ${token}`,
-            "Content-Type": "application/json"
-          },
+          headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
           body: JSON.stringify({
-            message: `Publica invitación ${rutaArchivo}`,
-            content: contenidoBase64,
-            ...(shaActual ? { sha: shaActual } : {})
+            message: `Publica ${ruta}`,
+            content: b64,
+            ...(sha ? { sha } : {})
           })
         });
-
-        if (!putResp.ok) {
-          const errData = await putResp.json();
-          throw new Error(errData.message || "Error al publicar");
+        if (!resPut.ok) {
+          const err = await resPut.json();
+          throw new Error(err.message || "Error al publicar");
         }
-
-        const urlPublica = `https://${REPO_OWNER}.github.io/${REPO_NAME}/${rutaArchivo}`;
-        estado.innerHTML = `¡Publicado! En ~1 min estará disponible en: <a href="${urlPublica}" target="_blank" class="underline font-bold">${urlPublica}</a>`;
-      } catch (err) {
-        estado.textContent = `No se pudo publicar: ${err.message}`;
+        const linkFinal = `https://${REPO_OWNER}.github.io/${REPO_NAME}/${ruta}`;
+        estado.innerHTML = `¡Listo! En ~1 min estará activa en: <a href="${linkFinal}" target="_blank" class="underline font-bold">${linkFinal}</a>`;
+      } catch (e) {
+        estado.textContent = `Error: ${e.message}`;
       }
     }
 
@@ -801,13 +854,13 @@
       e.target.dataset.manual = e.target.value.trim() ? "1" : "";
     });
 
-    const tokenGuardado = localStorage.getItem("gh_inv_token");
-    const carpetaGuardada = localStorage.getItem("gh_inv_carpeta");
-    if (tokenGuardado) document.getElementById("gh-token").value = tokenGuardado;
-    if (carpetaGuardada) document.getElementById("gh-carpeta").value = carpetaGuardada;
+    const tok = localStorage.getItem("gh_token_inv");
+    const carp = localStorage.getItem("gh_carpeta_inv");
+    if (tok) document.getElementById("gh-token").value = tok;
+    if (carp) document.getElementById("gh-carpeta").value = carp;
 
-    renderizarCatalogo();
-    aplicarModelo();
+    renderCatalogo();
+    aplicarModeloBase();
   </script>
 </body>
 </html>
