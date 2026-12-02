@@ -3,60 +3,80 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Estudio de Invitaciones · Núcleo Fijo y Paquetes Modulares</title>
+  <title>NODO Estudio · 8 Modelos Base Completos</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="./elementos-graficos.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Allura&family=Bodoni+Moda:ital,wght@0,400;0,600;1,400&family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=DM+Serif+Display:ital@0;1&family=Great+Vibes&family=Italianno&family=Josefin+Sans:wght@300;400;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&family=Marcellus&family=Montserrat:wght@300;400;500;600&family=Parisienne&family=Petit+Formal+Script&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Prata&family=Raleway:wght@300;400;500;600&family=Sacramento&family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
   <style>
-    @keyframes pulsoSello {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.04); }
+    .escena-sobre { perspective: 1200px; }
+    .solapa-superior {
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
     }
-    .pulso-sello { animation: pulsoSello 2.5s ease-in-out infinite; }
+    .sobre-abierto .solapa-superior {
+      transform: rotateX(174deg);
+      opacity: 0.2;
+    }
+    .sello-lacre {
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+    .sobre-abierto .sello-lacre {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.45);
+    }
+    .cuerpo-sobre {
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.35s, opacity 0.7s ease 0.35s;
+    }
+    .sobre-abierto .cuerpo-sobre {
+      transform: translateY(-104%);
+      opacity: 0;
+      pointer-events: none;
+    }
   </style>
 </head>
 <body class="bg-stone-100 text-stone-800 min-h-screen" style="font-family: 'Plus Jakarta Sans', sans-serif;">
 
   <div class="max-w-7xl mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
 
-    <!-- PANEL IZQUIERDO -->
+    <!-- PANEL IZQUIERDO: CONFIGURACIÓN -->
     <section class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-stone-200 p-5 md:p-6 space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-4">
         <div>
-          <h1 class="text-xl font-bold text-stone-900">Estudio de Invitaciones Modulares</h1>
-          <p class="text-xs text-stone-500">Núcleo fijo en todos los diseños + extras según el paquete</p>
+          <h1 class="text-xl font-bold text-stone-900">Estudio · 8 Modelos Base Completos</h1>
+          <p class="text-xs text-stone-500">Todas las secciones activas + fotos genéricas opcionales + sobre animado</p>
         </div>
         <span id="badge-paquete" class="px-3 py-1 rounded-full text-xs font-bold bg-stone-900 text-white">
-          Paquete 4 · Experiencia Web Completa
+          Paquete 4 · Completo ($2,400)
         </span>
       </div>
 
-      <!-- 1. Modelo Base y Paquete de Extras -->
+      <!-- 1. Modelo Base y Paquete -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label class="block text-[11px] font-semibold uppercase tracking-wider text-stone-500 mb-1">Modelo Base</label>
+          <label class="block text-[11px] font-semibold uppercase tracking-wider text-stone-500 mb-1">Modelo Base (8 Estilos)</label>
           <select id="modelo-base" onchange="aplicarModeloBase()" class="w-full rounded-lg border-stone-300 border p-2.5 text-sm bg-stone-50 font-medium">
             <option value="personalizado">Personalizado / Editado</option>
-            <option value="arena-sobre">1. Boda · Sobre Arena & Botánica</option>
+            <option value="arena-sobre" selected>1. Boda · Sobre Arena & Botánica</option>
             <option value="eucalipto-sello">2. Boda · Eucalipto & Sello Dorado</option>
             <option value="esmeralda-editorial">3. Boda · Esmeralda Editorial</option>
             <option value="marino-lacre">4. Boda · Azul Marino & Lacre</option>
             <option value="champagne-cronograma">5. Boda · Champagne & Cronograma</option>
             <option value="vino-clasico">6. Boda · Vino / Marsala Clásico</option>
             <option value="jardin-itinerario">7. Boda · Jardín Botánico & Itinerario</option>
-            <option value="xv-gala-perla" selected>8. XV Años · Gala Rosa & Perla</option>
+            <option value="xv-gala-perla">8. XV Años · Gala Rosa & Perla</option>
           </select>
         </div>
 
         <div>
-          <label class="block text-[11px] font-semibold uppercase tracking-wider text-stone-500 mb-1">Paquete (Define los Extras)</label>
+          <label class="block text-[11px] font-semibold uppercase tracking-wider text-stone-500 mb-1">Paquete (Activa Extras)</label>
           <select id="paquete" onchange="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2.5 text-sm bg-stone-50 font-medium">
             <option value="p1">Paquete 1 · Esencial ($250 MXN)</option>
             <option value="p2">Paquete 2 · Confirmación & Sobre ($550 MXN)</option>
-            <option value="p3">Paquete 3 · Fotos/Video & Itinerario ($1,200 MXN)</option>
-            <option value="p4" selected>Paquete 4 · Web, Subir Fotos y Juegos ($2,400 MXN)</option>
+            <option value="p3">Paquete 3 · Todas las Secciones ($1,200 MXN)</option>
+            <option value="p4" selected>Paquete 4 · Web + Subir Fotos + Rifa ($2,400 MXN)</option>
           </select>
         </div>
       </div>
@@ -65,19 +85,19 @@
       <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 bg-stone-50 p-3 rounded-xl border border-stone-200/70">
         <div>
           <label class="block text-[11px] text-stone-600 mb-1">Fondo</label>
-          <input type="color" id="col-bg" value="#FDF8F9" oninput="marcarEditado(); actualizarVista()" class="w-full h-8 rounded cursor-pointer bg-transparent">
+          <input type="color" id="col-bg" value="#F7F4EF" oninput="marcarEditado(); actualizarVista()" class="w-full h-8 rounded cursor-pointer bg-transparent">
         </div>
         <div>
           <label class="block text-[11px] text-stone-600 mb-1">Principal</label>
-          <input type="color" id="col-primario" value="#9C5A6E" oninput="marcarEditado(); actualizarVista()" class="w-full h-8 rounded cursor-pointer bg-transparent">
+          <input type="color" id="col-primario" value="#7A5C48" oninput="marcarEditado(); actualizarVista()" class="w-full h-8 rounded cursor-pointer bg-transparent">
         </div>
         <div>
           <label class="block text-[11px] text-stone-600 mb-1">Texto</label>
-          <input type="color" id="col-texto" value="#2E1E24" oninput="marcarEditado(); actualizarVista()" class="w-full h-8 rounded cursor-pointer bg-transparent">
+          <input type="color" id="col-texto" value="#2D2926" oninput="marcarEditado(); actualizarVista()" class="w-full h-8 rounded cursor-pointer bg-transparent">
         </div>
         <div>
-          <label class="block text-[11px] text-stone-600 mb-1">Acento</label>
-          <input type="color" id="col-acento" value="#C89B54" oninput="marcarEditado(); actualizarVista()" class="w-full h-8 rounded cursor-pointer bg-transparent">
+          <label class="block text-[11px] text-stone-600 mb-1">Acento / Lacre</label>
+          <input type="color" id="col-acento" value="#C4A47C" oninput="marcarEditado(); actualizarVista()" class="w-full h-8 rounded cursor-pointer bg-transparent">
         </div>
         <div>
           <label class="block text-[11px] text-stone-600 mb-1">Tarjeta</label>
@@ -101,7 +121,7 @@
               <optgroup label="Caligráficas & Script">
                 <option value="'Great Vibes', cursive">Great Vibes</option>
                 <option value="'Alex Brush', cursive">Alex Brush</option>
-                <option value="'Allura', cursive">Allura</option>
+                <option value="'Allura', cursive" selected>Allura</option>
                 <option value="'Parisienne', cursive">Parisienne</option>
                 <option value="'Pinyon Script', cursive">Pinyon Script</option>
                 <option value="'Sacramento', cursive">Sacramento</option>
@@ -128,7 +148,7 @@
             <label class="block text-[11px] font-semibold text-stone-600 mb-1">Fuente Textos</label>
             <select id="fuente-cuerpo" onchange="marcarEditado(); actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-xs bg-white">
               <option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans</option>
-              <option value="'Montserrat', sans-serif">Montserrat</option>
+              <option value="'Montserrat', sans-serif" selected>Montserrat</option>
               <option value="'Raleway', sans-serif">Raleway</option>
               <option value="'Josefin Sans', sans-serif">Josefin Sans</option>
               <option value="'Cormorant Garamond', serif">Cormorant Garamond</option>
@@ -146,7 +166,41 @@
         </div>
       </div>
 
-      <!-- 4. Gráficos del Repositorio -->
+      <!-- 4. Sección de Fotografías (Genéricas o del Cliente / Opcional) -->
+      <div class="p-4 rounded-xl bg-stone-50 border border-stone-200/80 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-stone-800">Fotografías de Pareja / Quinceañera</span>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold text-stone-800 cursor-pointer bg-white px-3 py-1 rounded-full border border-stone-300">
+            <input type="checkbox" id="incluir-fotos" checked onchange="actualizarVista()" class="rounded accent-stone-900">
+            <span>Incluir fotografías (desmarcar para quitar)</span>
+          </label>
+        </div>
+
+        <div id="controles-fotos" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-semibold text-stone-600 mb-1">Foto 1 · Principal (Genérica o Cliente)</label>
+            <div class="flex gap-1.5">
+              <label class="px-2.5 py-1.5 bg-white border border-stone-300 rounded-lg cursor-pointer text-xs font-medium shrink-0">
+                Subir
+                <input type="file" accept="image/*" onchange="cargarFoto(event, 1)" class="hidden">
+              </label>
+              <input type="url" id="url-foto-1" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border px-2 py-1.5 text-xs bg-white">
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-stone-600 mb-1">Foto 2 · Cierre / Galería (Genérica o Cliente)</label>
+            <div class="flex gap-1.5">
+              <label class="px-2.5 py-1.5 bg-white border border-stone-300 rounded-lg cursor-pointer text-xs font-medium shrink-0">
+                Subir
+                <input type="file" accept="image/*" onchange="cargarFoto(event, 2)" class="hidden">
+              </label>
+              <input type="url" id="url-foto-2" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border px-2 py-1.5 text-xs bg-white">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Gráficos del Repositorio -->
       <div class="p-4 rounded-xl bg-stone-50 border border-stone-200/80 space-y-2">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span class="text-[11px] font-bold uppercase tracking-wider text-stone-700">Gráficos de tu Repositorio</span>
@@ -158,81 +212,129 @@
         <div id="catalogo-pngs" class="grid grid-cols-3 sm:grid-cols-6 gap-2 max-h-24 overflow-y-auto p-1"></div>
       </div>
 
-      <!-- 5. NÚCLEO FIJO (Siempre presente en todas las invitaciones) -->
+      <!-- 6. Textos Principales y Núcleo Fijo -->
       <div class="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-3">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-stone-800">Núcleo Fijo del Evento (Obligatorio en Todos los Paquetes)</p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-stone-800">Núcleo Fijo (Nombres, Tipo, Maps, Calendario y Cuenta Regresiva)</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <label class="block text-xs font-semibold text-stone-600 mb-1">Tipo de Evento</label>
-            <input type="text" id="txt-tipo" value="MIS QUINCE AÑOS" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-sm bg-white">
+            <input type="text" id="txt-tipo" value="NUESTRA BODA" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-xs bg-white">
           </div>
           <div>
             <label class="block text-xs font-semibold text-stone-600 mb-1">Nombres / Festejada</label>
-            <input type="text" id="txt-nombres" value="Valentina" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-sm bg-white">
+            <input type="text" id="txt-nombres" value="Camila & Sebastián" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-xs bg-white">
           </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-600 mb-1">Iniciales Monograma</label>
+            <input type="text" id="txt-iniciales" value="C | S" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-xs bg-white">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <label class="block text-xs font-semibold text-stone-600 mb-1">Fecha</label>
-            <input type="date" id="txt-fecha" value="2027-06-19" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-sm bg-white">
+            <input type="date" id="txt-fecha" value="2027-04-19" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-xs bg-white">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-stone-600 mb-1">Hora</label>
-            <input type="time" id="txt-hora" value="18:00" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-sm bg-white">
+            <label class="block text-xs font-semibold text-stone-600 mb-1">Hora Ceremonia</label>
+            <input type="time" id="txt-hora" value="17:00" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-xs bg-white">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-stone-600 mb-1">Lugar / Recinto</label>
-            <input type="text" id="txt-lugar" value="Hacienda San José · Bosque de las Lomas" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-sm bg-white">
+            <label class="block text-xs font-semibold text-stone-600 mb-1">Hora Recepción</label>
+            <input type="time" id="txt-hora-recep" value="19:00" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-xs bg-white">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-stone-600 mb-1">Ceremonia · Lugar</label>
+            <input type="text" id="txt-lugar" value="Parroquia San Patricio · Lomas" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-xs bg-white">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-stone-600 mb-1">Enlace Google Maps</label>
-            <input type="url" id="txt-maps" value="https://maps.google.com/?q=Bosque+de+las+Lomas+CDMX" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-sm bg-white">
+            <label class="block text-xs font-semibold text-stone-600 mb-1">Google Maps Ceremonia</label>
+            <input type="url" id="txt-maps" value="https://maps.google.com/?q=Lomas+de+Chapultepec+CDMX" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-xs bg-white">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-600 mb-1">Recepción · Salón / Jardín</label>
+            <input type="text" id="txt-recepcion" value="Salón Tajibos · Jardín Principal" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-xs bg-white">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-600 mb-1">Google Maps Recepción</label>
+            <input type="url" id="txt-maps-recep" value="https://maps.google.com/?q=Bosque+de+las+Lomas+CDMX" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-xs bg-white">
           </div>
         </div>
       </div>
 
-      <!-- 6. EXTRAS SEGÚN PAQUETE (Paquetes 2, 3 y 4) -->
+      <!-- 7. Secciones Adicionales (Cita, Padres, Itinerario, Dress Code, Regalos, Rifa y WhatsApp) -->
       <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200 space-y-3">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-amber-950">Extras Según el Paquete</p>
+        <p class="text-[11px] font-bold uppercase tracking-wider text-amber-950">Secciones Completas & Extras</p>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-semibold text-stone-700 mb-1">WhatsApp Confirmación (Paquete 2+)</label>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Cita / Frase Especial</label>
+            <input type="text" id="txt-cita" value="“Nuestro amor nació en Dios, crece en Cristo y permanecerá por su gracia.”" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-xs bg-white">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Padres / Padrinos</label>
+            <input type="text" id="txt-padres" value="Padres del Novio: Carlos & Lucía · Padres de la Novia: Andrés & Juliana" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-xs bg-white">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Itinerario (separa por · )</label>
+            <input type="text" id="txt-itinerario" value="17:00 Ceremonia · 18:30 Cóctel · 20:00 Cena · 21:30 Primer Baile · 22:00 Fiesta" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-xs bg-white">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Video / Canción (YouTube opcional)</label>
+            <input type="url" id="url-video" placeholder="https://youtube.com/watch?v=..." oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-xs bg-white">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Código de Vestimenta (Dress Code)</label>
+            <input type="text" id="txt-dresscode" value="Formal · Mujeres evitar blanco y beige · Solo adultos" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-xs bg-white">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Mesa de Regalos / Lluvia de Sobres</label>
+            <input type="text" id="txt-regalos" value="Lluvia de sobres · Transferencia o mesa de regalos" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-xs bg-white">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">WhatsApp Confirmación</label>
             <input type="tel" id="txt-wa" value="5512345678" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-xs bg-white">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-stone-700 mb-1">Foto o Video del Evento (Paquete 3+)</label>
-            <div class="flex gap-2">
-              <label class="px-2.5 py-2 bg-white border border-stone-300 rounded-lg cursor-pointer text-xs font-medium shrink-0">
-                Foto
-                <input type="file" accept="image/*" onchange="cargarFotoEvento(event)" class="hidden">
-              </label>
-              <input type="url" id="url-video" placeholder="Link YouTube / Video (Paquete 3+)" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-1.5 text-xs bg-white">
-            </div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Link Subir Fotos Evento (Paq. 4)</label>
+            <input type="url" id="url-subir-fotos" value="https://photos.google.com" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-xs bg-white">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Título Rifa / Dinámica (Paq. 4)</label>
+            <input type="text" id="txt-rifa-titulo" value="Rifa de la Noche" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-xs bg-white">
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-semibold text-stone-700 mb-1">Itinerario Web (Paquete 3+)</label>
-            <input type="text" id="txt-itinerario" value="18:00 Ceremonia · 19:30 Cóctel · 21:00 Cena · 22:30 Fiesta" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-xs bg-white">
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Premio / Dinámica de la Rifa</label>
+            <input type="text" id="txt-rifa-premio" value="Sorteo especial entre invitados · Premio sorpresa en mesa" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-xs bg-white">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-stone-700 mb-1">Link Subir Fotos del Evento (Paquete 4)</label>
-            <input type="url" id="url-subir-fotos" value="https://photos.google.com" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-xs bg-white">
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Instrucción Rifa</label>
+            <input type="text" id="txt-rifa-regla" value="Elige tu número del 01 al 100 para participar en la dinámica" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-xs bg-white">
           </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-stone-700 mb-1">Pregunta de Juego / Dinámica (Paquete 4)</label>
-          <input type="text" id="txt-juego" value="¿Cuál es la canción que no puede faltar en la pista?" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-xs bg-white">
         </div>
       </div>
 
-      <!-- 7. Descargar o Publicar en GitHub -->
+      <!-- 8. Descargar o Publicar en GitHub -->
       <div class="p-4 rounded-xl bg-stone-900 text-white space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <p class="text-xs font-bold uppercase tracking-wider text-amber-300">Generar y Publicar Página Web</p>
-            <p class="text-[11px] text-stone-300">Descarga el archivo .html o publícalo directo en eventos/ de GitHub</p>
+            <p class="text-xs font-bold uppercase tracking-wider text-amber-300">Exportar o Publicar en GitHub</p>
+            <p class="text-[11px] text-stone-300">Descarga el archivo .html o publícalo en eventos/ de GitHub Pages</p>
           </div>
           <div class="flex gap-2">
             <button type="button" onclick="descargarHtml()" class="px-3.5 py-2 bg-white text-stone-900 text-xs font-bold rounded-lg hover:bg-stone-100">
@@ -244,7 +346,7 @@
           </div>
         </div>
         <details class="text-xs bg-stone-800 rounded-lg p-3">
-          <summary class="cursor-pointer font-medium text-stone-200">Configurar Token y nombre de archivo para GitHub</summary>
+          <summary class="cursor-pointer font-medium text-stone-200">Token y nombre de archivo para GitHub</summary>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-3">
             <input type="password" id="gh-token" placeholder="GitHub Token (ghp_...)" onchange="guardarGh()" class="rounded bg-stone-900 border border-stone-700 px-2.5 py-1.5 text-xs text-white">
             <input type="text" id="gh-slug" placeholder="nombre-del-evento" class="rounded bg-stone-900 border border-stone-700 px-2.5 py-1.5 text-xs text-white">
@@ -259,48 +361,57 @@
     <section class="lg:col-span-5 flex flex-col items-center">
       <div class="flex items-center gap-2 mb-2 text-xs text-stone-500">
         <span>Vista previa móvil</span>
-        <button id="btn-sobre-toggle" type="button" onclick="toggleSobre()" class="hidden px-2.5 py-0.5 rounded-full bg-stone-800 text-white text-[11px]">
+        <button id="btn-sobre-toggle" type="button" onclick="toggleSobre()" class="px-3 py-1 rounded-full bg-stone-800 text-white text-[11px] font-medium">
           Abrir Sobre
         </button>
       </div>
 
-      <div class="w-full max-w-[390px] rounded-[40px] border-[8px] border-stone-900 shadow-2xl overflow-hidden relative bg-white">
-        <!-- SOBRE INTERACTIVO (Paquete 2+) -->
-        <div id="sobre-portada" onclick="abrirSobre()" class="hidden absolute inset-0 z-30 cursor-pointer flex flex-col items-center justify-between p-8 text-center transition-all duration-700">
-          <p class="text-[10px] uppercase tracking-[0.28em] opacity-85 pt-4">Invitación Digital</p>
-          <div class="flex flex-col items-center my-auto">
-            <div id="sello-btn" class="pulso-sello w-20 h-20 rounded-full shadow-xl border-2 border-white/50 flex flex-col items-center justify-center">
-              <span class="text-xs font-bold tracking-widest uppercase">Abrir</span>
-            </div>
-            <p id="sobre-nombres" class="mt-4 text-3xl leading-tight"></p>
-            <p id="sobre-tipo" class="text-[10px] tracking-[0.25em] uppercase mt-1 opacity-90"></p>
+      <div id="marco-movil" class="escena-sobre w-full max-w-[390px] rounded-[40px] border-[8px] border-stone-900 shadow-2xl overflow-hidden relative bg-white">
+        <!-- SOBRE ANIMADO 3D -->
+        <div id="sobre-portada" onclick="abrirSobre()" class="cuerpo-sobre absolute inset-0 z-30 cursor-pointer flex flex-col justify-between p-6 text-center select-none">
+          <div id="solapa-sobre" class="solapa-superior absolute top-0 left-0 right-0 h-44 z-20 pointer-events-none" style="clip-path: polygon(0 0, 100% 0, 50% 100%); filter: brightness(0.84);"></div>
+          <div id="sello-lacre" class="sello-lacre absolute top-36 left-1/2 z-30 w-16 h-16 rounded-full shadow-xl border-2 border-white/65 flex flex-col items-center justify-center" style="transform: translate(-50%, -50%);">
+            <span id="sello-iniciales" class="text-xs font-bold tracking-wider">C | S</span>
+            <span class="text-[8px] uppercase tracking-widest opacity-90">Abrir</span>
           </div>
-          <span class="px-4 py-1.5 rounded-full bg-black/20 text-[10px] uppercase tracking-widest mb-2">
-            Toca para abrir
+
+          <div class="relative z-10 pt-44 my-auto flex flex-col items-center">
+            <p id="sobre-tipo" class="text-[10px] tracking-[0.26em] uppercase opacity-90"></p>
+            <p id="sobre-nombres" class="mt-1 text-3xl leading-tight"></p>
+            <p id="sobre-fecha" class="mt-2 text-[11px] tracking-widest uppercase opacity-85"></p>
+          </div>
+
+          <span class="relative z-10 mx-auto px-4 py-1.5 rounded-full bg-black/25 text-[10px] uppercase tracking-widest">
+            Toca para abrir el sobre
           </span>
         </div>
 
-        <!-- LIENZO DE INVITACIÓN -->
-        <div id="lienzo-invitacion" class="min-h-[680px] max-h-[760px] overflow-y-auto transition-colors duration-300">
-          <!-- NÚCLEO FIJO 1 & 2: TIPO DE EVENTO + NOMBRES -->
-          <div id="bloque-cabecera" class="px-6 pt-7 pb-8 text-center">
-            <div id="ornamento-top" class="flex justify-center mb-2.5"></div>
-            <p id="prev-tipo" class="text-[11px] uppercase tracking-[0.26em] mb-1.5 opacity-90"></p>
+        <!-- CUERPO COMPLETO DE LA INVITACIÓN -->
+        <div id="lienzo-invitacion" class="min-h-[680px] max-h-[780px] overflow-y-auto transition-colors duration-300">
+          <!-- 1. PORTADA + MONOGRAMA -->
+          <div id="bloque-cabecera" class="px-6 pt-7 pb-9 text-center">
+            <div id="ornamento-top" class="flex justify-center mb-2"></div>
+            <p id="prev-iniciales" class="text-lg tracking-[0.3em] font-semibold mb-1"></p>
+            <p id="prev-tipo" class="text-[10px] uppercase tracking-[0.26em] mb-1.5 opacity-90"></p>
             <h2 id="prev-nombres" class="leading-tight break-words"></h2>
             <p id="prev-fecha-hora" class="mt-2.5 text-xs tracking-wide opacity-90"></p>
           </div>
 
-          <div class="px-5 py-4 space-y-4">
-            <!-- NÚCLEO FIJO 3: LUGAR EN GOOGLE MAPS -->
-            <div id="sec-lugar" class="p-3.5 rounded-xl border border-current/15 text-center space-y-1.5">
-              <p class="text-[9px] font-bold uppercase tracking-widest opacity-65">Lugar del Evento</p>
-              <p id="prev-lugar" class="text-xs font-medium"></p>
-              <a id="btn-mapa" href="#" target="_blank" rel="noopener noreferrer" class="inline-block text-[10px] uppercase tracking-widest border px-3 py-1 rounded-full">
-                Ver en Google Maps
-              </a>
+          <!-- 2. FOTO PRINCIPAL (OPCIONAL - GENÉRICA O CLIENTE) -->
+          <div id="bloque-foto-1" class="px-5 -mt-5 mb-3">
+            <div class="rounded-2xl overflow-hidden shadow-md border-4 border-white">
+              <img id="img-foto-1" src="" alt="Fotografía principal" class="w-full h-52 object-cover">
+            </div>
+          </div>
+
+          <div class="px-5 py-3 space-y-3.5 text-center">
+            <!-- 3. CITA Y PADRES / PADRINOS -->
+            <div id="sec-cita-padres" class="p-3.5 rounded-xl border border-current/15 space-y-1.5">
+              <p id="prev-cita" class="text-xs italic opacity-90"></p>
+              <p id="prev-padres" class="text-[11px] font-medium opacity-80 pt-1 border-t border-current/10"></p>
             </div>
 
-            <!-- NÚCLEO FIJO 4 & 5: CALENDARIO + CUENTA REGRESIVA -->
+            <!-- 4. CALENDARIO + CUENTA REGRESIVA (NÚCLEO FIJO) -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div id="sec-calendario" class="p-3 rounded-xl border border-current/15 text-center">
                 <p id="cal-titulo" class="text-[10px] font-bold uppercase tracking-widest mb-1.5"></p>
@@ -309,21 +420,51 @@
 
               <div id="sec-cuenta" class="p-3 rounded-xl border border-current/15 text-center flex flex-col justify-center">
                 <span class="block text-[9px] uppercase tracking-widest opacity-65 mb-1">Cuenta Regresiva</span>
-                <div id="cuenta-numeros" class="flex justify-center gap-3 font-semibold text-sm"></div>
+                <div id="cuenta-numeros" class="flex justify-center gap-2.5 font-semibold text-sm"></div>
               </div>
             </div>
 
-            <!-- EXTRA PAQUETE 3+: FOTOS / VIDEO + ITINERARIO -->
-            <div id="extra-p3" class="hidden space-y-3">
-              <div id="bloque-media" class="rounded-xl overflow-hidden border border-current/15 hidden"></div>
-              <div id="sec-itinerario" class="p-3.5 rounded-xl border border-current/15 text-left">
-                <p class="text-[10px] font-bold uppercase tracking-widest mb-1">Itinerario del Evento</p>
-                <p id="prev-itinerario" class="text-xs leading-relaxed"></p>
+            <!-- 5. CEREMONIA Y RECEPCIÓN EN GOOGLE MAPS (NÚCLEO FIJO) -->
+            <div id="sec-lugares" class="p-3.5 rounded-xl border border-current/15 space-y-3 text-xs">
+              <div>
+                <p class="text-[9px] font-bold uppercase tracking-widest opacity-65">Ceremonia · <span id="prev-hora-cer"></span></p>
+                <p id="prev-lugar" class="font-semibold mt-0.5"></p>
+                <a id="btn-mapa" href="#" target="_blank" rel="noopener noreferrer" class="inline-block mt-1 text-[10px] uppercase tracking-widest border px-3 py-1 rounded-full">
+                  Ver Ubicación
+                </a>
+              </div>
+              <div class="pt-2.5 border-t border-current/10">
+                <p class="text-[9px] font-bold uppercase tracking-widest opacity-65">Recepción · <span id="prev-hora-rec"></span></p>
+                <p id="prev-recepcion" class="font-semibold mt-0.5"></p>
+                <a id="btn-mapa-recep" href="#" target="_blank" rel="noopener noreferrer" class="inline-block mt-1 text-[10px] uppercase tracking-widest border px-3 py-1 rounded-full">
+                  Ver Ubicación
+                </a>
               </div>
             </div>
 
-            <!-- EXTRA PAQUETE 4: SUBIR FOTOS DEL EVENTO + JUEGOS Y DINÁMICAS -->
-            <div id="extra-p4" class="hidden space-y-3">
+            <!-- 6. VIDEO OPCIONAL -->
+            <div id="bloque-video" class="rounded-xl overflow-hidden border border-current/15 hidden"></div>
+
+            <!-- 7. ITINERARIO VERTICAL -->
+            <div id="sec-itinerario" class="p-3.5 rounded-xl border border-current/15 text-left">
+              <p class="text-[10px] font-bold uppercase tracking-widest text-center mb-2">Itinerario del Evento</p>
+              <ul id="lista-itinerario" class="space-y-1.5 text-xs"></ul>
+            </div>
+
+            <!-- 8. DRESS CODE & MESA DE REGALOS -->
+            <div id="sec-dress-regalos" class="p-3.5 rounded-xl border border-current/15 text-left text-xs space-y-2">
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-widest opacity-70">Código de Vestimenta</p>
+                <p id="prev-dresscode" class="mt-0.5"></p>
+              </div>
+              <div class="pt-2 border-t border-current/10">
+                <p class="text-[10px] font-bold uppercase tracking-widest opacity-70">Mesa de Regalos / Sobres</p>
+                <p id="prev-regalos" class="mt-0.5"></p>
+              </div>
+            </div>
+
+            <!-- 9. PAQUETE 4: SUBIR FOTOS DEL EVENTO + RIFA / DINÁMICA -->
+            <div id="extra-p4" class="space-y-3">
               <div id="sec-fotos-invitados" class="p-3.5 rounded-xl border border-current/15 flex items-center justify-between gap-2">
                 <div class="text-left">
                   <p class="text-[10px] font-bold uppercase tracking-widest">Fotos del Evento</p>
@@ -334,24 +475,36 @@
                 </a>
               </div>
 
-              <div id="sec-juego" class="p-3.5 rounded-xl border border-current/15 text-left space-y-2">
-                <p class="text-[10px] font-bold uppercase tracking-widest">Juego & Dinámica</p>
-                <p id="prev-juego-pregunta" class="text-xs font-medium"></p>
-                <div class="flex gap-1.5">
-                  <input id="juego-respuesta" type="text" placeholder="Escribe tu respuesta o canción..." class="w-full text-xs px-2.5 py-1.5 rounded border border-stone-300 bg-white text-stone-800">
-                  <button type="button" id="btn-juego-enviar" onclick="enviarDinamica()" class="px-3 py-1.5 rounded text-[10px] font-bold uppercase shrink-0">
-                    Jugar
+              <div id="sec-rifa" class="p-3.5 rounded-xl border border-current/15 text-left space-y-2">
+                <div class="flex items-center justify-between">
+                  <p id="prev-rifa-titulo" class="text-[10px] font-bold uppercase tracking-widest"></p>
+                  <span class="text-[9px] px-2 py-0.5 rounded-full border border-current/30 uppercase">Rifa / Dinámica</span>
+                </div>
+                <p id="prev-rifa-premio" class="text-xs font-semibold"></p>
+                <p id="prev-rifa-regla" class="text-[11px] opacity-80"></p>
+                <div class="flex gap-1.5 pt-1">
+                  <input id="rifa-boleto" type="text" placeholder="Escribe tu número (ej. 27)" class="w-full text-xs px-2.5 py-1.5 rounded border border-stone-300 bg-white text-stone-800">
+                  <button type="button" id="btn-rifa-participar" onclick="registrarRifa()" class="px-3 py-1.5 rounded text-[10px] font-bold uppercase shrink-0">
+                    Participar
                   </button>
                 </div>
-                <p id="juego-confirmacion" class="text-[11px] opacity-85"></p>
+                <p id="rifa-estado" class="text-[11px] font-medium"></p>
               </div>
             </div>
 
-            <!-- EXTRA PAQUETE 2+: CONFIRMACIÓN DE ASISTENCIA -->
-            <div id="extra-rsvp" class="hidden pt-1 pb-4">
+            <!-- 10. CONFIRMACIÓN POR WHATSAPP -->
+            <div id="extra-rsvp" class="pt-1">
               <a id="btn-wa" href="#" target="_blank" rel="noopener noreferrer" class="block w-full py-3 rounded-full text-xs font-semibold uppercase tracking-widest text-center shadow-sm">
                 Confirmar Asistencia por WhatsApp
               </a>
+            </div>
+
+            <!-- 11. FOTO DE CIERRE (OPCIONAL - GENÉRICA O CLIENTE) -->
+            <div id="bloque-foto-2" class="pt-2 pb-4">
+              <div class="rounded-2xl overflow-hidden shadow-md border-4 border-white">
+                <img id="img-foto-2" src="" alt="Fotografía de cierre" class="w-full h-48 object-cover">
+              </div>
+              <p class="text-[11px] uppercase tracking-[0.22em] opacity-75 mt-3">¡Te esperamos para celebrar juntos!</p>
             </div>
           </div>
         </div>
@@ -364,75 +517,134 @@
     const REPO_OWNER = "marypa0305-creator";
     const REPO_NAME = "DIGITAL-INVITATIOS-CREATOR";
 
+    // Fotografías genéricas libres de derechos (Unsplash) de parejas y quinceañeras
+    const FOTOS_GENERICAS = {
+      boda1: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
+      boda2: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80",
+      boda3: "https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=800&q=80",
+      boda4: "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=80",
+      xv1: "https://images.unsplash.com/photo-1566737236500-c8ac43014a67?auto=format&fit=crop&w=800&q=80",
+      xv2: "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=800&q=80"
+    };
+
     const MODELOS_BASE = {
       "arena-sobre": {
         bg: "#F7F4EF", primario: "#7A5C48", texto: "#2D2926", acento: "#C4A47C", tarjeta: "#FFFFFF",
         fuenteNombres: "'Allura', cursive", fuenteCuerpo: "'Montserrat', sans-serif", tamNombre: 48, italica: false,
-        tipo: "NUESTRA BODA", nombres: "Camila & Sebastián", lugar: "Salón Tajibos · Santa Cruz",
-        itinerario: "17:30 Ceremonia · 19:00 Cóctel · 20:30 Cena · 22:00 Fiesta",
-        juego: "¿Qué canción no puede faltar en la pista?"
+        tipo: "NUESTRA BODA", nombres: "Camila & Sebastián", iniciales: "C | S",
+        foto1: FOTOS_GENERICAS.boda1, foto2: FOTOS_GENERICAS.boda2,
+        cita: "“Nuestro amor nació en Dios, crece en Cristo y permanecerá por su gracia.”",
+        padres: "Padres del Novio: Carlos & Lucía · Padres de la Novia: Andrés & Juliana",
+        lugar: "Parroquia San Patricio · Lomas", recepcion: "Salón Tajibos · Jardín Principal",
+        itinerario: "17:00 Ceremonia · 18:30 Cóctel · 20:00 Cena · 21:30 Primer Baile · 22:00 Fiesta",
+        dresscode: "Formal · Mujeres evitar blanco y beige · Solo adultos",
+        regalos: "Lluvia de sobres · Transferencia bancaria",
+        rifaTitulo: "Rifa de la Noche", rifaPremio: "Sorteo especial entre invitados · Premio sorpresa", rifaRegla: "Elige tu número del 01 al 100 para participar"
       },
       "eucalipto-sello": {
         bg: "#F6F8F5", primario: "#5F745E", texto: "#283028", acento: "#C5A059", tarjeta: "#FFFFFF",
         fuenteNombres: "'Great Vibes', cursive", fuenteCuerpo: "'Plus Jakarta Sans', sans-serif", tamNombre: 48, italica: false,
-        tipo: "NOS CASAMOS", nombres: "María & Antonio", lugar: "Jardín Botánico · San Ángel",
+        tipo: "NOS CASAMOS", nombres: "María & Antonio", iniciales: "M | A",
+        foto1: FOTOS_GENERICAS.boda3, foto2: FOTOS_GENERICAS.boda4,
+        cita: "“Así que ya no son dos, sino una sola carne.”",
+        padres: "Junto con nuestros padres · Con la bendición de nuestras familias",
+        lugar: "Capilla del Bosque · San Ángel", recepcion: "Jardín Botánico · Pabellón",
         itinerario: "17:00 Ceremonia · 18:30 Recepción · 20:00 Cena · 22:00 Baile",
-        juego: "¿En qué ciudad o lugar imaginan nuestra luna de miel?"
+        dresscode: "Formal de jardín · Evitar verde salvia y blanco",
+        regalos: "Mesa de regalos · Lluvia de sobres",
+        rifaTitulo: "Rifa del Brindis", rifaPremio: "Botella especial y regalo sorpresa en mesa", rifaRegla: "Anota tu número de la suerte para participar"
       },
       "esmeralda-editorial": {
         bg: "#F5F2EB", primario: "#163832", texto: "#1E2925", acento: "#C7A667", tarjeta: "#FAF8F4",
         fuenteNombres: "'Cormorant Garamond', serif", fuenteCuerpo: "'Raleway', sans-serif", tamNombre: 40, italica: false,
-        tipo: "WE'RE GETTING MARRIED", nombres: "SOPHIA & DANIEL", lugar: "Hacienda San Gabriel · Valle de Bravo",
+        tipo: "WE'RE GETTING MARRIED", nombres: "SOPHIA & DANIEL", iniciales: "S / D",
+        foto1: FOTOS_GENERICAS.boda2, foto2: FOTOS_GENERICAS.boda1,
+        cita: "“In all the world, there is no heart for me like yours.”",
+        padres: "Together with our parents · With love and gratitude",
+        lugar: "St. Mary's Church · Valle de Bravo", recepcion: "Hacienda San Gabriel · Jardín",
         itinerario: "16:00 Ceremonia · 17:30 Cóctel · 19:00 Cena · 21:00 Fiesta",
-        juego: "Déjanos un consejo para nuestra vida juntos"
+        dresscode: "Semi formal / Etiqueta · Verde esmeralda reservado",
+        regalos: "Mesa de regalos · Lluvia de sobres",
+        rifaTitulo: "Rifa de Invitados", rifaPremio: "Detalle especial para la mesa ganadora", rifaRegla: "Registra tu boleto para el sorteo de la noche"
       },
       "marino-lacre": {
         bg: "#F5F7FA", primario: "#243754", texto: "#1F2937", acento: "#D4AF37", tarjeta: "#FFFFFF",
         fuenteNombres: "'Parisienne', cursive", fuenteCuerpo: "'Montserrat', sans-serif", tamNombre: 48, italica: false,
-        tipo: "¡NOS CASAMOS!", nombres: "Samantha & Nicolás", lugar: "Quinta Las Palmas · Lomas",
+        tipo: "¡NOS CASAMOS!", nombres: "Samantha & Nicolás", iniciales: "S | N",
+        foto1: FOTOS_GENERICAS.boda4, foto2: FOTOS_GENERICAS.boda3,
+        cita: "“Mejores son dos que uno, porque tienen mejor paga de su trabajo.”",
+        padres: "Con la bendición de Dios y el apoyo de nuestros padres",
+        lugar: "Iglesia Nuestra Señora · Lomas", recepcion: "Quinta Las Palmas · Salón Imperial",
         itinerario: "18:00 Ceremonia · 19:30 Brindis · 21:00 Cena · 22:30 Fiesta",
-        juego: "¿Quién crees que llorará primero en la ceremonia?"
+        dresscode: "Elegante · Evitar blanco y tonos claros",
+        regalos: "Lluvia de sobres · Mesa de regalos",
+        rifaTitulo: "Rifa & Dinámica", rifaPremio: "Sorpresa especial en la celebración", rifaRegla: "Escribe tu número favorito para participar"
       },
       "champagne-cronograma": {
         bg: "#FAF8F5", primario: "#8C7A6B", texto: "#2B2825", acento: "#B59E84", tarjeta: "#FFFFFF",
         fuenteNombres: "'Marcellus', serif", fuenteCuerpo: "'Plus Jakarta Sans', sans-serif", tamNombre: 36, italica: false,
-        tipo: "NUESTRA BODA", nombres: "ALEJANDRA & MATEO", lugar: "Jardín La Isla · Valle de Bravo",
-        itinerario: "17:00 Ceremonia · 18:30 Cóctel · 20:00 Cena · 21:30 Baile",
-        juego: "¿Cuál es tu recuerdo favorito con nosotros?"
+        tipo: "NOS CASAMOS", nombres: "ALEJANDRA & MATEO", iniciales: "A | M",
+        foto1: FOTOS_GENERICAS.boda1, foto2: FOTOS_GENERICAS.boda4,
+        cita: "“No hay mejor aventura que la que comenzamos juntos.”",
+        padres: "Acompañados de nuestros padres y seres queridos",
+        lugar: "Hacienda San Gabriel · Capilla", recepcion: "Jardín La Isla · Valle de Bravo",
+        itinerario: "17:00 Ceremonia · 18:30 Cóctel · 20:00 Cena · 21:30 Primer Baile",
+        dresscode: "Formal · Calzado cómodo para jardín",
+        regalos: "Nuestro mejor regalo es tu presencia · Lista de regalos",
+        rifaTitulo: "Rifa de la Fiesta", rifaPremio: "Regalo sorpresa de los novios", rifaRegla: "Participa con tu número antes de la cena"
       },
       "vino-clasico": {
         bg: "#FAF6F6", primario: "#5A1F2B", texto: "#2A181C", acento: "#C9A66B", tarjeta: "#FFFFFF",
         fuenteNombres: "'Allura', cursive", fuenteCuerpo: "'Lora', serif", tamNombre: 50, italica: false,
-        tipo: "NUESTRA BODA", nombres: "Marcos & Mariana", lugar: "Salón Vendimia · Centro Histórico",
+        tipo: "¡NOS CASAMOS!", nombres: "Marcos & Mariana", iniciales: "M | M",
+        foto1: FOTOS_GENERICAS.boda3, foto2: FOTOS_GENERICAS.boda2,
+        cita: "“Y sobre todas estas cosas, vístanse de amor, que es el vínculo perfecto.”",
+        padres: "Con la bendición de Dios y el apoyo de nuestros padres",
+        lugar: "Templo del Carmen · Centro", recepcion: "Salón Vendimia · Terraza",
         itinerario: "17:00 Ceremonia · 18:30 Recepción · 20:00 Banquete · 22:00 Fiesta",
-        juego: "¿Qué tema de baile nos recomiendas para abrir la pista?"
+        dresscode: "Formal · Evitar prendas en color blanco",
+        regalos: "Lluvia de sobres · Sugerencia de hospedaje",
+        rifaTitulo: "Rifa Especial", rifaPremio: "Detalle de agradecimiento para los invitados", rifaRegla: "Elige tu número para el sorteo"
       },
       "jardin-itinerario": {
         bg: "#F8F9F7", primario: "#6D7A67", texto: "#2A2E28", acento: "#9AA693", tarjeta: "#FFFFFF",
         fuenteNombres: "'Alex Brush', cursive", fuenteCuerpo: "'Plus Jakarta Sans', sans-serif", tamNombre: 50, italica: false,
-        tipo: "OUR WEDDING", nombres: "Rafaela & Josué", lugar: "Villa de las Flores · Jardín",
+        tipo: "OUR WEDDING", nombres: "Rafaela & Josué", iniciales: "R | J",
+        foto1: FOTOS_GENERICAS.boda2, foto2: FOTOS_GENERICAS.boda3,
+        cita: "“Three things will last forever—faith, hope, and love. And the greatest of these is love.”",
+        padres: "Parents of the Groom & Parents of the Bride",
+        lugar: "Saint Patrick Church · Jardín", recepcion: "Villa das Flores · Salón Cristal",
         itinerario: "17:00 Ceremonia · 18:30 Cóctel · 20:00 Cena · 21:30 Fiesta",
-        juego: "Tu predicción: ¿a qué hora termina el baile?"
+        dresscode: "Semi formal · Solo adultos",
+        regalos: "Sobres de regalo · Detalle de cariño",
+        rifaTitulo: "Rifa del Jardín", rifaPremio: "Sorpresa especial en la celebración", rifaRegla: "Anota tu número para participar"
       },
       "xv-gala-perla": {
         bg: "#FDF8F9", primario: "#9C5A6E", texto: "#2E1E24", acento: "#C89B54", tarjeta: "#FFFFFF",
         fuenteNombres: "'Great Vibes', cursive", fuenteCuerpo: "'Josefin Sans', sans-serif", tamNombre: 52, italica: false,
-        tipo: "MIS QUINCE AÑOS", nombres: "Valentina", lugar: "Salón Real · Ciudad de México",
-        itinerario: "19:00 Misa · 20:30 Recepción · 21:30 Cena · 22:30 Vals & Fiesta",
-        juego: "¿Qué canción propones para la hora loca o el baile?"
+        tipo: "MIS QUINCE AÑOS", nombres: "Valentina", iniciales: "XV",
+        foto1: FOTOS_GENERICAS.xv1, foto2: FOTOS_GENERICAS.xv2,
+        cita: "“Hay momentos en la vida que imaginamos, soñamos y esperamos… uno de esos momentos ha llegado.”",
+        padres: "Mis Padres: Laura & Roberto · Mis Padrinos: Ana & Luis",
+        lugar: "Parroquia Santa Teresita · Lomas", recepcion: "Salón Real · Ciudad de México",
+        itinerario: "18:00 Misa · 19:30 Recepción · 21:00 Cena · 22:00 Vals & Fiesta",
+        dresscode: "Formal de gala · Evitar rosa pastel y blanco",
+        regalos: "Lluvia de sobres · Mesa de regalos",
+        rifaTitulo: "Rifa de Mis XV", rifaPremio: "¡Boleto #01 al #100! Premio sorpresa en la pista", rifaRegla: "Elige tu número de la suerte para participar en la rifa"
       }
     };
 
     const NOMBRES_PAQUETE = {
       p1: "Paquete 1 · Esencial ($250 MXN)",
       p2: "Paquete 2 · Confirmación & Sobre ($550 MXN)",
-      p3: "Paquete 3 · Fotos/Video & Itinerario ($1,200 MXN)",
-      p4: "Paquete 4 · Web, Subir Fotos y Juegos ($2,400 MXN)"
+      p3: "Paquete 3 · Todas las Secciones ($1,200 MXN)",
+      p4: "Paquete 4 · Web + Subir Fotos + Rifa ($2,400 MXN)"
     };
 
     const CATALOGO = typeof BASE_GRAFICOS !== "undefined" ? BASE_GRAFICOS : [];
     let pngSeleccionado = CATALOGO.find(i => i.tipo === "png")?.id || CATALOGO[0]?.id || "";
-    let fotoEventoBase64 = null;
+    let foto1Base64 = null;
+    let foto2Base64 = null;
     let sobreAbierto = false;
 
     function marcarEditado() {
@@ -460,6 +672,7 @@
     function sincronizarSobre() {
       const paquete = document.getElementById("paquete").value;
       const tieneSobre = paquete === "p2" || paquete === "p3" || paquete === "p4";
+      const marco = document.getElementById("marco-movil");
       const capa = document.getElementById("sobre-portada");
       const btn = document.getElementById("btn-sobre-toggle");
       if (!tieneSobre) {
@@ -470,9 +683,7 @@
       capa.classList.remove("hidden");
       btn.classList.remove("hidden");
       btn.textContent = sobreAbierto ? "Ver Sobre" : "Abrir Sobre";
-      capa.style.transform = sobreAbierto ? "translateY(-102%)" : "translateY(0)";
-      capa.style.opacity = sobreAbierto ? "0" : "1";
-      capa.style.pointerEvents = sobreAbierto ? "none" : "auto";
+      marco.classList.toggle("sobre-abierto", sobreAbierto);
     }
 
     function aplicarModeloBase() {
@@ -489,22 +700,36 @@
       document.getElementById("fuente-cuerpo").value = m.fuenteCuerpo;
       document.getElementById("tam-nombre").value = m.tamNombre;
       document.getElementById("nombre-italica").checked = m.italica;
+
       document.getElementById("txt-tipo").value = m.tipo;
       document.getElementById("txt-nombres").value = m.nombres;
+      document.getElementById("txt-iniciales").value = m.iniciales;
+      foto1Base64 = null;
+      foto2Base64 = null;
+      document.getElementById("url-foto-1").value = m.foto1;
+      document.getElementById("url-foto-2").value = m.foto2;
+      document.getElementById("txt-cita").value = m.cita;
+      document.getElementById("txt-padres").value = m.padres;
       document.getElementById("txt-lugar").value = m.lugar;
+      document.getElementById("txt-recepcion").value = m.recepcion;
       document.getElementById("txt-itinerario").value = m.itinerario;
-      document.getElementById("txt-juego").value = m.juego;
+      document.getElementById("txt-dresscode").value = m.dresscode;
+      document.getElementById("txt-regalos").value = m.regalos;
+      document.getElementById("txt-rifa-titulo").value = m.rifaTitulo;
+      document.getElementById("txt-rifa-premio").value = m.rifaPremio;
+      document.getElementById("txt-rifa-regla").value = m.rifaRegla;
 
       sobreAbierto = false;
       actualizarVista();
     }
 
-    function cargarFotoEvento(e) {
+    function cargarFoto(e, num) {
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = ev => {
-        fotoEventoBase64 = ev.target.result;
+        if (num === 1) foto1Base64 = ev.target.result;
+        else foto2Base64 = ev.target.result;
         actualizarVista();
       };
       reader.readAsDataURL(file);
@@ -535,13 +760,14 @@
     }
 
     function calcularCuenta(fechaStr, horaStr) {
-      if (!fechaStr) return { d: 0, h: 0, m: 0 };
-      const diff = new Date(`${fechaStr}T${horaStr || "18:00"}:00`) - new Date();
-      if (diff <= 0) return { d: 0, h: 0, m: 0 };
+      if (!fechaStr) return { d: 0, h: 0, m: 0, s: 0 };
+      const diff = new Date(`${fechaStr}T${horaStr || "17:00"}:00`) - new Date();
+      if (diff <= 0) return { d: 0, h: 0, m: 0, s: 0 };
       return {
         d: Math.floor(diff / 86400000),
         h: Math.floor((diff / 3600000) % 24),
-        m: Math.floor((diff / 60000) % 60)
+        m: Math.floor((diff / 60000) % 60),
+        s: Math.floor((diff / 1000) % 60)
       };
     }
 
@@ -581,12 +807,13 @@
       return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="block p-2.5 text-center text-xs underline font-medium">Ver Video del Evento</a>`;
     }
 
-    function enviarDinamica() {
-      const resp = document.getElementById("juego-respuesta").value.trim();
-      const conf = document.getElementById("juego-confirmacion");
-      conf.textContent = resp
-        ? `¡Respuesta registrada: "${resp}"!`
-        : "Escribe una respuesta o canción para participar.";
+    function registrarRifa() {
+      const num = document.getElementById("rifa-boleto").value.trim();
+      const titulo = document.getElementById("txt-rifa-titulo").value || "Rifa";
+      const est = document.getElementById("rifa-estado");
+      est.textContent = num
+        ? `¡Número ${num} registrado en "${titulo}"!`
+        : "Escribe un número para participar.";
     }
 
     function actualizarVista() {
@@ -604,37 +831,61 @@
       const tamNombre = document.getElementById("tam-nombre").value;
       const italica = document.getElementById("nombre-italica").checked;
       const multiply = document.getElementById("png-multiply").checked;
+      const incluirFotos = document.getElementById("incluir-fotos").checked;
 
       document.getElementById("val-tam-nombre").textContent = `${tamNombre}px`;
+      document.getElementById("controles-fotos").classList.toggle("opacity-45", !incluirFotos);
 
       const tipo = document.getElementById("txt-tipo").value || "EVENTO";
       const nombres = document.getElementById("txt-nombres").value || "Invitación";
+      const iniciales = document.getElementById("txt-iniciales").value || "A | B";
       const fechaRaw = document.getElementById("txt-fecha").value;
-      const hora = document.getElementById("txt-hora").value || "18:00";
+      const hora = document.getElementById("txt-hora").value || "17:00";
+      const horaRecep = document.getElementById("txt-hora-recep").value || "19:00";
       const lugar = document.getElementById("txt-lugar").value;
       const maps = document.getElementById("txt-maps").value;
-      const waNum = document.getElementById("txt-wa").value.replace(/\D/g, "");
+      const recepcion = document.getElementById("txt-recepcion").value;
+      const mapsRecep = document.getElementById("txt-maps-recep").value;
+      const cita = document.getElementById("txt-cita").value;
+      const padres = document.getElementById("txt-padres").value;
       const itinerario = document.getElementById("txt-itinerario").value;
+      const dresscode = document.getElementById("txt-dresscode").value;
+      const regalos = document.getElementById("txt-regalos").value;
+      const waNum = document.getElementById("txt-wa").value.replace(/\D/g, "");
       const urlSubirFotos = document.getElementById("url-subir-fotos").value;
-      const juegoPreg = document.getElementById("txt-juego").value;
+      const rifaTitulo = document.getElementById("txt-rifa-titulo").value;
+      const rifaPremio = document.getElementById("txt-rifa-premio").value;
+      const rifaRegla = document.getElementById("txt-rifa-regla").value;
 
       const slugInput = document.getElementById("gh-slug");
       if (slugInput && !slugInput.dataset.manual) {
         slugInput.value = slugify(nombres);
       }
 
-      // Sobre (Paquete 2+)
+      const fechaCorta = fechaRaw
+        ? new Date(fechaRaw + "T12:00:00").toLocaleDateString("es-MX", { day: "2-digit", month: "long", year: "numeric" }).toUpperCase()
+        : "";
+      const fechaLarga = fechaRaw
+        ? new Date(fechaRaw + "T12:00:00").toLocaleDateString("es-MX", { weekday: "long", day: "numeric", month: "long", year: "numeric" })
+        : "";
+
+      // Sobre animado
       const sobre = document.getElementById("sobre-portada");
-      sobre.style.background = `linear-gradient(165deg, ${primario} 0%, ${bg} 175%)`;
+      sobre.style.backgroundColor = primario;
       sobre.style.color = "#FFFFFF";
       sobre.style.fontFamily = fuenteCuerpo;
-      document.getElementById("sello-btn").style.backgroundColor = acento;
-      document.getElementById("sobre-nombres").textContent = nombres;
-      document.getElementById("sobre-nombres").style.fontFamily = fuenteNombres;
+      document.getElementById("solapa-sobre").style.backgroundColor = primario;
+      document.getElementById("sello-lacre").style.backgroundColor = acento;
+      document.getElementById("sello-iniciales").textContent = iniciales;
       document.getElementById("sobre-tipo").textContent = tipo;
+      const sobreNom = document.getElementById("sobre-nombres");
+      sobreNom.textContent = nombres;
+      sobreNom.style.fontFamily = fuenteNombres;
+      sobreNom.style.fontStyle = italica ? "italic" : "normal";
+      document.getElementById("sobre-fecha").textContent = fechaCorta;
       sincronizarSobre();
 
-      // Lienzo & Núcleo Fijo
+      // Lienzo
       const lienzo = document.getElementById("lienzo-invitacion");
       lienzo.style.backgroundColor = bg;
       lienzo.style.color = texto;
@@ -650,100 +901,136 @@
       if (fig) {
         if (fig.tipo === "png" && fig.src) {
           const blend = multiply ? "mix-blend-mode: multiply;" : "";
-          ornCont.innerHTML = `<img src="${fig.src}" alt="${fig.nombre}" style="width:86px; opacity:0.95; ${blend}" class="object-contain rounded bg-white/80 p-1">`;
+          ornCont.innerHTML = `<img src="${fig.src}" alt="${fig.nombre}" style="width:82px; opacity:0.95; ${blend}" class="object-contain rounded bg-white/85 p-1">`;
         } else {
-          ornCont.innerHTML = `<div style="width:86px;" class="opacity-95">${fig.svg || ""}</div>`;
+          ornCont.innerHTML = `<div style="width:82px;" class="opacity-95">${fig.svg || ""}</div>`;
         }
       } else {
         ornCont.innerHTML = "";
       }
 
+      document.getElementById("prev-iniciales").textContent = iniciales;
+      document.getElementById("prev-iniciales").style.color = acento;
       document.getElementById("prev-tipo").textContent = tipo;
       const elNom = document.getElementById("prev-nombres");
       elNom.textContent = nombres;
       elNom.style.fontFamily = fuenteNombres;
       elNom.style.fontSize = `${tamNombre}px`;
       elNom.style.fontStyle = italica ? "italic" : "normal";
-
-      const fechaLarga = fechaRaw
-        ? new Date(fechaRaw + "T12:00:00").toLocaleDateString("es-MX", { weekday: "long", day: "numeric", month: "long", year: "numeric" })
-        : "";
       document.getElementById("prev-fecha-hora").textContent = `${fechaLarga} · ${hora} hrs`;
 
+      // Fotos Genéricas / Cliente (Opcionales)
+      const f1 = foto1Base64 || document.getElementById("url-foto-1").value.trim();
+      const f2 = foto2Base64 || document.getElementById("url-foto-2").value.trim();
+      const bloqueF1 = document.getElementById("bloque-foto-1");
+      const bloqueF2 = document.getElementById("bloque-foto-2");
+
+      if (incluirFotos && f1) {
+        bloqueF1.classList.remove("hidden");
+        document.getElementById("img-foto-1").src = f1;
+      } else {
+        bloqueF1.classList.add("hidden");
+      }
+
+      if (incluirFotos && f2) {
+        bloqueF2.classList.remove("hidden");
+        document.getElementById("img-foto-2").src = f2;
+      } else {
+        bloqueF2.classList.add("hidden");
+      }
+
       [
-        document.getElementById("sec-lugar"),
+        document.getElementById("sec-cita-padres"),
         document.getElementById("sec-calendario"),
         document.getElementById("sec-cuenta"),
+        document.getElementById("sec-lugares"),
         document.getElementById("sec-itinerario"),
+        document.getElementById("sec-dress-regalos"),
         document.getElementById("sec-fotos-invitados"),
-        document.getElementById("sec-juego")
+        document.getElementById("sec-rifa")
       ].forEach(el => { el.style.backgroundColor = tarjeta; });
 
+      // Cita y Padres (Paquete 3+)
+      const secCitaPadres = document.getElementById("sec-cita-padres");
+      secCitaPadres.classList.toggle("hidden", paquete === "p1" || paquete === "p2");
+      document.getElementById("prev-cita").textContent = cita;
+      document.getElementById("prev-padres").textContent = padres;
+
+      // Núcleo Fijo: Calendario, Cuenta Regresiva y Maps
+      renderCalendario(fechaRaw, acento);
+
+      const cd = calcularCuenta(fechaRaw, hora);
+      document.getElementById("cuenta-numeros").style.color = primario;
+      document.getElementById("cuenta-numeros").innerHTML = `
+        <div><span>${cd.d}</span><span class="block text-[8px] uppercase font-normal opacity-70">D</span></div>
+        <div><span>${cd.h}</span><span class="block text-[8px] uppercase font-normal opacity-70">H</span></div>
+        <div><span>${cd.m}</span><span class="block text-[8px] uppercase font-normal opacity-70">M</span></div>
+        <div><span>${cd.s}</span><span class="block text-[8px] uppercase font-normal opacity-70">S</span></div>
+      `;
+
+      document.getElementById("prev-hora-cer").textContent = `${hora} hrs`;
       document.getElementById("prev-lugar").textContent = lugar;
       const btnMapa = document.getElementById("btn-mapa");
       btnMapa.href = maps || "#";
       btnMapa.style.color = primario;
       btnMapa.style.borderColor = primario;
 
-      renderCalendario(fechaRaw, acento);
+      document.getElementById("prev-hora-rec").textContent = `${horaRecep} hrs`;
+      document.getElementById("prev-recepcion").textContent = recepcion;
+      const btnMapaRecep = document.getElementById("btn-mapa-recep");
+      btnMapaRecep.href = mapsRecep || "#";
+      btnMapaRecep.style.color = primario;
+      btnMapaRecep.style.borderColor = primario;
 
-      const cd = calcularCuenta(fechaRaw, hora);
-      document.getElementById("cuenta-numeros").style.color = primario;
-      document.getElementById("cuenta-numeros").innerHTML = `
-        <div><span>${cd.d}</span><span class="block text-[8px] uppercase font-normal opacity-70">Días</span></div>
-        <div><span>${cd.h}</span><span class="block text-[8px] uppercase font-normal opacity-70">Hrs</span></div>
-        <div><span>${cd.m}</span><span class="block text-[8px] uppercase font-normal opacity-70">Min</span></div>
-      `;
-
-      // Extras Paquete 2+ (Confirmación)
-      const extraRsvp = document.getElementById("extra-rsvp");
-      if (paquete === "p2" || paquete === "p3" || paquete === "p4") {
-        extraRsvp.classList.remove("hidden");
-        const msgWa = encodeURIComponent(`¡Hola! Confirmo mi asistencia a ${nombres} (${tipo} · ${fechaLarga}).`);
-        const btnWa = document.getElementById("btn-wa");
-        btnWa.href = `https://wa.me/52${waNum}?text=${msgWa}`;
-        btnWa.style.backgroundColor = primario;
-        btnWa.style.color = "#FFFFFF";
+      // Video (Paquete 3+)
+      const videoBox = document.getElementById("bloque-video");
+      const videoUrl = document.getElementById("url-video").value.trim();
+      if ((paquete === "p3" || paquete === "p4") && videoUrl) {
+        videoBox.innerHTML = embedVideo(videoUrl);
+        videoBox.classList.remove("hidden");
       } else {
-        extraRsvp.classList.add("hidden");
+        videoBox.classList.add("hidden");
       }
 
-      // Extras Paquete 3+ (Fotos/Video + Itinerario)
-      const extraP3 = document.getElementById("extra-p3");
-      if (paquete === "p3" || paquete === "p4") {
-        extraP3.classList.remove("hidden");
-        document.getElementById("prev-itinerario").textContent = itinerario;
+      // Itinerario + Dress Code + Regalos (Paquete 3+)
+      const esPaquete3o4 = paquete === "p3" || paquete === "p4";
+      document.getElementById("sec-itinerario").classList.toggle("hidden", !esPaquete3o4);
+      document.getElementById("sec-dress-regalos").classList.toggle("hidden", !esPaquete3o4);
 
-        const mediaBox = document.getElementById("bloque-media");
-        const videoUrl = document.getElementById("url-video").value.trim();
-        mediaBox.innerHTML = "";
-        if (fotoEventoBase64) {
-          mediaBox.innerHTML += `<img src="${fotoEventoBase64}" alt="Foto del evento" class="w-full h-44 object-cover">`;
-        }
-        if (videoUrl) {
-          mediaBox.innerHTML += embedVideo(videoUrl);
-        }
-        mediaBox.classList.toggle("hidden", !fotoEventoBase64 && !videoUrl);
-      } else {
-        extraP3.classList.add("hidden");
-      }
+      const listaIt = document.getElementById("lista-itinerario");
+      listaIt.innerHTML = itinerario
+        .split("·")
+        .map(p => p.trim())
+        .filter(Boolean)
+        .map(paso => `<li class="flex items-center gap-2"><span style="background-color:${acento}" class="w-2 h-2 rounded-full shrink-0"></span><span>${paso}</span></li>`)
+        .join("");
 
-      // Extras Paquete 4 (Subir Fotos + Juegos y Dinámicas)
+      document.getElementById("prev-dresscode").textContent = dresscode;
+      document.getElementById("prev-regalos").textContent = regalos;
+
+      // Paquete 4: Subir Fotos + Rifa / Dinámica
       const extraP4 = document.getElementById("extra-p4");
-      if (paquete === "p4") {
-        extraP4.classList.remove("hidden");
-        const btnSubir = document.getElementById("btn-subir-fotos");
-        btnSubir.href = urlSubirFotos || "#";
-        btnSubir.style.backgroundColor = acento;
-        btnSubir.style.color = "#FFFFFF";
+      extraP4.classList.toggle("hidden", paquete !== "p4");
+      const btnSubir = document.getElementById("btn-subir-fotos");
+      btnSubir.href = urlSubirFotos || "#";
+      btnSubir.style.backgroundColor = acento;
+      btnSubir.style.color = "#FFFFFF";
 
-        document.getElementById("prev-juego-pregunta").textContent = juegoPreg;
-        const btnJuego = document.getElementById("btn-juego-enviar");
-        btnJuego.style.backgroundColor = primario;
-        btnJuego.style.color = "#FFFFFF";
-      } else {
-        extraP4.classList.add("hidden");
-      }
+      document.getElementById("prev-rifa-titulo").textContent = rifaTitulo;
+      document.getElementById("prev-rifa-premio").textContent = rifaPremio;
+      document.getElementById("prev-rifa-regla").textContent = rifaRegla;
+      const btnRifa = document.getElementById("btn-rifa-participar");
+      btnRifa.style.backgroundColor = primario;
+      btnRifa.style.color = "#FFFFFF";
+
+      // Paquete 2+: Confirmación WhatsApp
+      const extraRsvp = document.getElementById("extra-rsvp");
+      extraRsvp.classList.toggle("hidden", paquete === "p1");
+      const msgWa = encodeURIComponent(`¡Hola! Confirmo mi asistencia a ${nombres} (${tipo} · ${fechaLarga}).`);
+      const btnWa = document.getElementById("btn-wa");
+      btnWa.href = `https://wa.me/52${waNum}?text=${msgWa}`;
+      btnWa.style.backgroundColor = primario;
+      btnWa.style.color = "#FFFFFF";
     }
 
     function construirHtmlExportable() {
@@ -763,10 +1050,7 @@
       if (paquete === "p2" || paquete === "p3" || paquete === "p4") {
         const sobreClon = document.getElementById("sobre-portada").cloneNode(true);
         sobreClon.classList.remove("hidden");
-        sobreClon.style.transform = "translateY(0)";
-        sobreClon.style.opacity = "1";
-        sobreClon.style.pointerEvents = "auto";
-        sobreClon.setAttribute("onclick", "this.style.transform='translateY(-102%)';this.style.opacity='0';this.style.pointerEvents='none';");
+        sobreClon.setAttribute("onclick", "this.parentElement.classList.add('sobre-abierto');");
         sobreHtml = sobreClon.outerHTML;
       }
 
@@ -780,9 +1064,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Allura&family=Bodoni+Moda:ital,wght@0,400;0,600;1,400&family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=DM+Serif+Display:ital@0;1&family=Great+Vibes&family=Italianno&family=Josefin+Sans:wght@300;400;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&family=Marcellus&family=Montserrat:wght@300;400;500;600&family=Parisienne&family=Petit+Formal+Script&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Prata&family=Raleway:wght@300;400;500;600&family=Sacramento&family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    .escena-sobre { perspective: 1200px; }
+    .solapa-superior { transform-origin: top center; transform-style: preserve-3d; transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease; }
+    .sobre-abierto .solapa-superior { transform: rotateX(174deg); opacity: 0.2; }
+    .sello-lacre { transition: transform 0.35s ease, opacity 0.35s ease; }
+    .sobre-abierto .sello-lacre { opacity: 0; transform: translate(-50%, -50%) scale(0.45); }
+    .cuerpo-sobre { transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.35s, opacity 0.7s ease 0.35s; }
+    .sobre-abierto .cuerpo-sobre { transform: translateY(-104%); opacity: 0; pointer-events: none; }
+  </style>
 </head>
 <body class="m-0 min-h-screen flex items-center justify-center bg-stone-100 p-3">
-  <div class="w-full max-w-[420px] rounded-[32px] overflow-hidden shadow-2xl relative bg-white">
+  <div class="escena-sobre w-full max-w-[420px] rounded-[32px] overflow-hidden shadow-2xl relative bg-white">
     ${sobreHtml}
     ${lienzo.outerHTML}
   </div>
@@ -861,6 +1154,24 @@
 
     renderCatalogo();
     aplicarModeloBase();
+    setInterval(() => {
+      const f = document.getElementById("txt-fecha")?.value;
+      const h = document.getElementById("txt-hora")?.value;
+      const p = document.getElementById("col-primario")?.value;
+      if (f) {
+        const cd = calcularCuenta(f, h);
+        const el = document.getElementById("cuenta-numeros");
+        if (el) {
+          el.style.color = p || "#2D2926";
+          el.innerHTML = `
+            <div><span>${cd.d}</span><span class="block text-[8px] uppercase font-normal opacity-70">D</span></div>
+            <div><span>${cd.h}</span><span class="block text-[8px] uppercase font-normal opacity-70">H</span></div>
+            <div><span>${cd.m}</span><span class="block text-[8px] uppercase font-normal opacity-70">M</span></div>
+            <div><span>${cd.s}</span><span class="block text-[8px] uppercase font-normal opacity-70">S</span></div>
+          `;
+        }
+      }
+    }, 1000);
   </script>
 </body>
 </html>
