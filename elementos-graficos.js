@@ -2,7 +2,7 @@
 // BASE DE DATOS GRÁFICA · DIGITAL INVITATIONS CREATOR
 // ==========================================
 
-// 1. TUS 33 PNGs SUBIDOS EN LA RAÍZ DE MAIN
+// 1. TUS 33 PNGs SUBIDOS EN LA RAÍZ DE MA
 const MIS_PNGS = [
   { archivo: "png-clipart-flower-flowers-flowers-pink-poppies-with-blue-background-flower-arranging-branch-thumbnail.png", nombre: "Amapolas Rosas", categoria: "floral", zona: "esquinas" },
   { archivo: "png-clipart-garden-roses-centifolia-roses-floral-design-cut-flowers-flower-bouquet-hand-painted-flowers-background-pink-rose-watercolor-painting-flower-arranging-thumbnail.png", nombre: "Rosas Acuarela", categoria: "floral", zona: "esquinas" },
