@@ -2,22 +2,53 @@
 // BASE DE DATOS GRÁFICA · DIGITAL INVITATIONS CREATOR
 // ==========================================
 
-// 1. LISTA DE TUS IMÁGENES PNG (Súbelas a la carpeta assets/png/ en GitHub)
-// Ejemplo: { archivo: "peonia-acuarela.png", nombre: "Peonía Acuarela", categoria: "floral", zona: "esquinas" }
+// 1. TUS 33 PNGs SUBIDOS EN LA RAÍZ DE MAIN
 const MIS_PNGS = [
-  // Agrega aquí tus archivos .png cuando los subas a assets/png/
+  { archivo: "png-clipart-flower-flowers-flowers-pink-poppies-with-blue-background-flower-arranging-branch-thumbnail.png", nombre: "Amapolas Rosas", categoria: "floral", zona: "esquinas" },
+  { archivo: "png-clipart-garden-roses-centifolia-roses-floral-design-cut-flowers-flower-bouquet-hand-painted-flowers-background-pink-rose-watercolor-painting-flower-arranging-thumbnail.png", nombre: "Rosas Acuarela", categoria: "floral", zona: "esquinas" },
+  { archivo: "png-transparent-dried-flowers-flowers-wildflowers-thumbnail (1).png", nombre: "Flores Secas 2", categoria: "floral", zona: "cabecera" },
+  { archivo: "png-transparent-dried-flowers-flowers-wildflowers-thumbnail.png", nombre: "Flores Secas 1", categoria: "floral", zona: "cabecera" },
+  { archivo: "png-transparent-flowers-flowers-decoration-flowers-clipart.png", nombre: "Ramo Decorativo", categoria: "floral", zona: "cabecera" },
+  { archivo: "png-transparent-pink-cherry-blossom-cherry-blossom-pink-peach-blossom-in-full-bloom-branch-flower-fruit-nut-thumbnail.png", nombre: "Flor de Cerezo", categoria: "floral", zona: "esquinas" },
+  { archivo: "png-transparent-pink-flowers-watercolor-painting-pink-watercolor-flowers-in-full-bloom-pink-peony-flower-illustration-watercolor-leaves-wedding-color-thumbnail.png", nombre: "Peonías Acuarela", categoria: "floral", zona: "esquinas" },
+  { archivo: "png-transparent-wedding-invitation-birthday-convite-greeting-card-painted-bright-flowers-leaves-petals-pink-petaled-flowers-illustration-watercolor-painting-watercolor-leaves-flower-arr.png", nombre: "Arreglo Boda/XV", categoria: "celebracion", zona: "esquinas" },
+  { archivo: "png-transparent-white-flowers-decoration-flower-white-flowers-decoration-flower-thumbnail.png", nombre: "Flores Blancas", categoria: "floral", zona: "cabecera" },
+  { archivo: "png-transparent-white-flowers-decoration-white-blue-leaves-stars-thumbnail.png", nombre: "Blancas & Estrellas", categoria: "celebracion", zona: "esquinas" },
+  { archivo: "pngwing.com (1).png", nombre: "PNG Extra 01", categoria: "floral", zona: "cabecera" },
+  { archivo: "pngwing.com (2).png", nombre: "PNG Extra 02", categoria: "floral", zona: "cabecera" },
+  { archivo: "pngwing.com (3).png", nombre: "PNG Extra 03", categoria: "floral", zona: "cabecera" },
+  { archivo: "pngwing.com (4).png", nombre: "PNG Extra 04", categoria: "floral", zona: "cabecera" },
+  { archivo: "pngwing.com (5).png", nombre: "PNG Extra 05", categoria: "floral", zona: "cabecera" },
+  { archivo: "pngwing.com (6).png", nombre: "PNG Extra 06", categoria: "floral", zona: "cabecera" },
+  { archivo: "pngwing.com (10).png", nombre: "PNG Extra 10", categoria: "celebracion", zona: "cabecera" },
+  { archivo: "pngwing.com (11).png", nombre: "PNG Extra 11", categoria: "celebracion", zona: "cabecera" },
+  { archivo: "pngwing.com (12).png", nombre: "PNG Extra 12", categoria: "celebracion", zona: "cabecera" },
+  { archivo: "pngwing.com (13).png", nombre: "PNG Extra 13", categoria: "celebracion", zona: "cabecera" },
+  { archivo: "pngwing.com (14).png", nombre: "PNG Extra 14", categoria: "celebracion", zona: "cabecera" },
+  { archivo: "pngwing.com (15).png", nombre: "PNG Extra 15", categoria: "celebracion", zona: "cabecera" },
+  { archivo: "pngwing.com (16).png", nombre: "PNG Extra 16", categoria: "celebracion", zona: "cabecera" },
+  { archivo: "pngwing.com (17).png", nombre: "PNG Extra 17", categoria: "celebracion", zona: "cabecera" },
+  { archivo: "pngwing.com (18).png", nombre: "PNG Extra 18", categoria: "celebracion", zona: "cabecera" },
+  { archivo: "pngwing.com (19).png", nombre: "PNG Extra 19", categoria: "celebracion", zona: "cabecera" },
+  { archivo: "pngwing.com (20).png", nombre: "PNG Extra 20", categoria: "celebracion", zona: "cabecera" },
+  { archivo: "pngwing.com (21).png", nombre: "PNG Extra 21", categoria: "celebracion", zona: "cabecera" },
+  { archivo: "pngwing.com (22).png", nombre: "PNG Extra 22", categoria: "celebracion", zona: "cabecera" },
+  { archivo: "pngwing.com (23).png", nombre: "PNG Extra 23", categoria: "celebracion", zona: "cabecera" },
+  { archivo: "pngwing.com (24).png", nombre: "PNG Extra 24", categoria: "celebracion", zona: "cabecera" },
+  { archivo: "pngwing.com (25).png", nombre: "PNG Extra 25", categoria: "celebracion", zona: "cabecera" },
+  { archivo: "pngwing.com (26).png", nombre: "PNG Extra 26", categoria: "celebracion", zona: "cabecera" }
 ];
 
 const PNGS_PROCESADOS = MIS_PNGS.map((item, idx) => ({
-  id: `png-${idx}-${item.archivo}`,
+  id: `png-${idx}`,
   nombre: item.nombre,
   tipo: "png",
   categoria: item.categoria || "floral",
   zonaSugerida: item.zona || "cabecera",
-  src: `./assets/png/${item.archivo}`
+  src: `./${encodeURIComponent(item.archivo)}`
 }));
 
-// 2. VECTORES SVG RECOLOREABLES (Cambian de color con el selector de Acento)
+// 2. VECTORES SVG RECOLOREABLES
 const VECTORES_SVG = [
   {
     id: "limpio-punto",
@@ -65,9 +96,6 @@ const VECTORES_SVG = [
             <path d="M40 35 C31 33, 29 26, 36 26"/>
             <path d="M40 31 C49 29, 51 22, 44 22"/>
             <circle cx="40" cy="17" r="6.5" fill="currentColor" fill-opacity="0.12"/>
-            <path d="M35 12 C37 7, 43 7, 45 12"/>
-            <path d="M34 19 C29 18, 30 23, 35 22"/>
-            <path d="M46 19 C51 18, 50 23, 45 22"/>
           </svg>`
   },
   {
@@ -80,24 +108,6 @@ const VECTORES_SVG = [
             <path d="M30 11 C20 25, 27 40, 45 43" stroke-linecap="round"/>
             <path d="M70 11 C80 25, 73 40, 55 43" stroke-linecap="round"/>
             <circle cx="50" cy="43" r="2.2" fill="currentColor"/>
-            <ellipse cx="25" cy="21" rx="4.2" ry="2" transform="rotate(-28 25 21)" fill="currentColor" fill-opacity="0.22"/>
-            <ellipse cx="75" cy="21" rx="4.2" ry="2" transform="rotate(28 75 21)" fill="currentColor" fill-opacity="0.22"/>
-            <ellipse cx="31" cy="33" rx="4.2" ry="2" transform="rotate(-58 31 33)" fill="currentColor" fill-opacity="0.22"/>
-            <ellipse cx="69" cy="33" rx="4.2" ry="2" transform="rotate(58 69 33)" fill="currentColor" fill-opacity="0.22"/>
-          </svg>`
-  },
-  {
-    id: "ramo-esquina",
-    nombre: "Ramo Esquina",
-    tipo: "svg",
-    categoria: "floral",
-    zonaSugerida: "esquinas",
-    svg: `<svg viewBox="0 0 90 90" fill="none" stroke="currentColor" stroke-width="1.3" class="w-full h-full">
-            <path d="M12 78 Q38 45 68 18" stroke-linecap="round"/>
-            <path d="M28 58 C18 52, 22 40, 34 46" fill="currentColor" fill-opacity="0.16"/>
-            <path d="M44 40 C36 28, 48 22, 54 33" fill="currentColor" fill-opacity="0.16"/>
-            <path d="M38 52 C48 60, 58 52, 48 44" fill="currentColor" fill-opacity="0.16"/>
-            <circle cx="58" cy="24" r="5" fill="currentColor" fill-opacity="0.2"/>
           </svg>`
   },
   {
@@ -108,50 +118,9 @@ const VECTORES_SVG = [
     zonaSugerida: "cabecera",
     svg: `<svg viewBox="0 0 80 46" fill="currentColor" class="w-full h-full">
             <path d="M40 5 L42.8 19.2 L57 22 L42.8 24.8 L40 39 L37.2 24.8 L23 22 L37.2 19.2 Z"/>
-            <path d="M18 11 L19.2 15.8 L24 17 L19.2 18.2 L18 23 L16.8 18.2 L12 17 L16.8 15.8 Z" opacity="0.55"/>
-            <path d="M62 11 L63.2 15.8 L68 17 L63.2 18.2 L62 23 L60.8 18.2 L56 17 L60.8 15.8 Z" opacity="0.55"/>
           </svg>`
-  },
-  {
-    id: "alianzas-bodas",
-    nombre: "Alianzas",
-    tipo: "svg",
-    categoria: "geometrico",
-    zonaSugerida: "cabecera",
-    svg: `<svg viewBox="0 0 80 45" fill="none" stroke="currentColor" stroke-width="1.35" class="w-full h-full">
-            <circle cx="34" cy="23" r="10.5"/>
-            <circle cx="46" cy="23" r="10.5"/>
-          </svg>`
-  },
-  {
-    id: "marco-rombo",
-    nombre: "Sello Rombo",
-    tipo: "svg",
-    categoria: "geometrico",
-    zonaSugerida: "cabecera",
-    svg: `<svg viewBox="0 0 80 48" fill="none" stroke="currentColor" stroke-width="1.25" class="w-full h-full">
-            <polygon points="40,4 58,24 40,44 22,24"/>
-            <polygon points="40,9 53,24 40,39 27,24" stroke-opacity="0.45"/>
-            <circle cx="40" cy="24" r="2" fill="currentColor"/>
-          </svg>`
-  },
-  {
-    id: "copas-brindis",
-    nombre: "Brindis",
-    tipo: "svg",
-    categoria: "celebracion",
-    zonaSugerida: "cabecera",
-    svg: `<svg viewBox="0 0 90 48" fill="none" stroke="currentColor" stroke-width="1.35" class="w-full h-full">
-            <path d="M32 11 L39 11 L37 24 C36 27, 31 27, 30 24 Z" fill="currentColor" fill-opacity="0.14"/>
-            <line x1="33.5" y1="27" x2="32.5" y2="39"/><line x1="28.5" y1="39" x2="36.5" y2="39"/>
-            <path d="M53 11 L60 11 L62 24 C61 27, 56 27, 55 24 Z" fill="currentColor" fill-opacity="0.14"/>
-            <line x1="58.5" y1="27" x2="59.5" y2="39"/><line x1="55.5" y1="39" x2="63.5" y2="39"/>
-            <circle cx="45" cy="9" r="1.5" fill="currentColor"/>
-          </svg>`
-  },
-  {
-    id: "nube-luna",
-    nombre: "Nube & Luna",
-    tipo: "svg",
-    categoria: "infantil",
-    zonaSugerida: "cabecera",
+  }
+];
+
+// 3. CATÁLOGO UNIFICADO
+const BASE_GRAFICOS = [...PNGS_PROCESADOS, ...VECTORES_SVG];
