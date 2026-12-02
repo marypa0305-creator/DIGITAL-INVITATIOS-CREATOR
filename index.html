@@ -3,55 +3,156 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Estudio Minimalista de Invitaciones</title>
+  <title>Estudio de Invitaciones · Modelos, Tipografías y Publicación Web</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="./elementos-graficos.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    .font-editorial { font-family: 'Cormorant Garamond', serif; }
-    .font-clean { font-family: 'Plus Jakarta Sans', sans-serif; }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Allura&family=Bodoni+Moda:ital,wght@0,400;0,600;1,400&family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=DM+Serif+Display:ital@0;1&family=Great+Vibes&family=Italianno&family=Josefin+Sans:wght@300;400;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&family=Marcellus&family=Monsieur+La+Doulaise&family=Montserrat:wght@300;400;500;600&family=Parisienne&family=Petit+Formal+Script&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Prata&family=Raleway:wght@300;400;500;600&family=Sacramento&family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
 </head>
-<body class="bg-stone-100 text-stone-800 font-clean min-h-screen">
+<body class="bg-stone-100 text-stone-800 min-h-screen" style="font-family: 'Plus Jakarta Sans', sans-serif;">
 
   <div class="max-w-7xl mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
     
     <!-- PANEL IZQUIERDO: CONFIGURADOR -->
     <section class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-stone-200 p-6 space-y-5">
-      <div class="flex items-center justify-between border-b border-stone-100 pb-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-4">
         <div>
-          <h1 class="text-xl font-bold text-stone-900">Estudio Minimalista de Invitaciones</h1>
-          <p class="text-xs text-stone-500">Configura paquete, arte, cuenta regresiva y ubicación</p>
+          <h1 class="text-xl font-bold text-stone-900">Estudio de Invitaciones Digitales</h1>
+          <p class="text-xs text-stone-500">Modelos Boda y XV Años · 24 Tipografías · Publicación Web</p>
         </div>
         <span id="badge-precio" class="px-3 py-1 rounded-full text-xs font-bold bg-stone-900 text-white">
-          $490 MXN
+          $1,100 MXN
         </span>
       </div>
 
-      <!-- Paquete y Encuadre -->
+      <!-- 1. Modelos Prearmados + Paquete -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-[11px] font-semibold uppercase tracking-wider text-stone-500 mb-1">Modelo Estético Prearmado</label>
+          <select id="modelo-preset" onchange="aplicarModelo()" class="w-full rounded-lg border-stone-300 border p-2.5 text-sm bg-stone-50 font-medium">
+            <option value="personalizado">Personalizado / Manual</option>
+            <option value="boda-editorial" selected>Boda · Editorial Clásica</option>
+            <option value="boda-botanica">Boda · Botánica Romántica</option>
+            <option value="boda-caligrafia">Boda · Caligrafía Imperial</option>
+            <option value="xv-gala">XV Años · Gala Dorado & Marfil</option>
+            <option value="xv-rose">XV Años · Rose & Editorial</option>
+            <option value="xv-princesa">XV Años · Caligrafía & Cristal</option>
+          </select>
+        </div>
+
         <div>
           <label class="block text-[11px] font-semibold uppercase tracking-wider text-stone-500 mb-1">Paquete</label>
           <select id="paquete" onchange="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2.5 text-sm bg-stone-50">
             <option value="basico">1. Esencial ($200 MXN)</option>
-            <option value="interactivo" selected>2. Interactivo ($490 MXN)</option>
-            <option value="web_rsvp">3. Web & RSVP ($1,100 MXN)</option>
+            <option value="interactivo">2. Interactivo ($490 MXN)</option>
+            <option value="web_rsvp" selected>3. Web & RSVP ($1,100 MXN)</option>
             <option value="vip">4. Experiencia Total VIP ($2,200 MXN)</option>
-          </select>
-        </div>
-
-        <div>
-          <label class="block text-[11px] font-semibold uppercase tracking-wider text-stone-500 mb-1">Encuadre Minimalista</label>
-          <select id="encuadre" onchange="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2.5 text-sm bg-stone-50">
-            <option value="puro" selected>Minimalismo Puro</option>
-            <option value="linea-fina">Marco Línea Fina</option>
-            <option value="arco">Arco Arquitectónico</option>
-            <option value="doble-filete">Doble Filete</option>
           </select>
         </div>
       </div>
 
-      <!-- Arte subido al vuelo + Posición y Escala -->
+      <!-- 2. Selector de Tipografías (Nombres + Cuerpo) y Tamaño -->
+      <div class="p-4 rounded-xl bg-stone-50 border border-stone-200/80 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-stone-700">Tipografías del Diseño</span>
+          <span id="preview-fuente-label" class="text-[11px] text-stone-500">Cormorant + Plus Jakarta</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-[11px] font-semibold text-stone-600 mb-1">Fuente Principal (Nombres)</label>
+            <select id="fuente-titulos" onchange="marcarPersonalizado(); actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-xs bg-white">
+              <optgroup label="Caligráficas & Script">
+                <option value="'Great Vibes', cursive">Great Vibes (Clásica)</option>
+                <option value="'Alex Brush', cursive">Alex Brush (Fluida)</option>
+                <option value="'Allura', cursive">Allura (Romántica)</option>
+                <option value="'Parisienne', cursive">Parisienne (Parisina)</option>
+                <option value="'Pinyon Script', cursive">Pinyon Script (Gala)</option>
+                <option value="'Sacramento', cursive">Sacramento (Monolínea)</option>
+                <option value="'Tangerine', cursive">Tangerine (Alta y Fina)</option>
+                <option value="'Italianno', cursive">Italianno (Italiana)</option>
+                <option value="'Monsieur La Doulaise', cursive">Monsieur La Doulaise (Real)</option>
+                <option value="'Petit Formal Script', cursive">Petit Formal Script</option>
+              </optgroup>
+              <optgroup label="Editoriales & Serif">
+                <option value="'Cormorant Garamond', serif" selected>Cormorant Garamond</option>
+                <option value="'Playfair Display', serif">Playfair Display</option>
+                <option value="'Bodoni Moda', serif">Bodoni Moda (Vogue)</option>
+                <option value="'Cinzel', serif">Cinzel (Mayúsculas Clásicas)</option>
+                <option value="'Cinzel Decorative', serif">Cinzel Decorative (Ornamental)</option>
+                <option value="'DM Serif Display', serif">DM Serif Display</option>
+                <option value="'Prata', serif">Prata (Editorial)</option>
+                <option value="'Marcellus', serif">Marcellus (Romana)</option>
+                <option value="'Libre Baskerville', serif">Libre Baskerville</option>
+                <option value="'Lora', serif">Lora</option>
+              </optgroup>
+              <optgroup label="Modernas & Limpias">
+                <option value="'Josefin Sans', sans-serif">Josefin Sans</option>
+                <option value="'Montserrat', sans-serif">Montserrat</option>
+                <option value="'Raleway', sans-serif">Raleway</option>
+                <option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-semibold text-stone-600 mb-1">Fuente Secundaria (Textos)</label>
+            <select id="fuente-cuerpo" onchange="marcarPersonalizado(); actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-xs bg-white">
+              <option value="'Plus Jakarta Sans', sans-serif" selected>Plus Jakarta Sans (Limpia)</option>
+              <option value="'Montserrat', sans-serif">Montserrat (Geométrica)</option>
+              <option value="'Raleway', sans-serif">Raleway (Elegante Fina)</option>
+              <option value="'Josefin Sans', sans-serif">Josefin Sans (Vintage)</option>
+              <option value="'Cormorant Garamond', serif">Cormorant Garamond (Editorial)</option>
+              <option value="'Lora', serif">Lora (Literaria)</option>
+              <option value="'Libre Baskerville', serif">Libre Baskerville (Clásica)</option>
+              <option value="'Marcellus', serif">Marcellus (Sofisticada)</option>
+            </select>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-[11px] font-semibold text-stone-600 mb-1">
+              <span>Tamaño Nombres</span>
+              <span id="val-tamano-titulo">46px</span>
+            </div>
+            <input type="range" id="tamano-titulo" min="30" max="68" value="46" oninput="actualizarVista()" class="w-full accent-stone-800 mt-2">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4 pt-1">
+          <label class="inline-flex items-center gap-1.5 text-xs text-stone-600 cursor-pointer">
+            <input type="checkbox" id="titulo-italica" checked onchange="actualizarVista()" class="rounded border-stone-300 accent-stone-900">
+            <span>Estilo Itálica en Nombres</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- 3. Encuadre y Colores -->
+      <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 bg-stone-50 p-3 rounded-xl border border-stone-200/70">
+        <div>
+          <label class="block text-[11px] font-semibold text-stone-600 mb-1">Encuadre</label>
+          <select id="encuadre" onchange="marcarPersonalizado(); actualizarVista()" class="w-full rounded-lg border-stone-300 border p-1.5 text-xs bg-white">
+            <option value="puro">Limpio</option>
+            <option value="linea-fina" selected>Línea Fina</option>
+            <option value="arco">Arco</option>
+            <option value="doble-filete">Doble Filete</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs text-stone-600 mb-1">Fondo</label>
+          <input type="color" id="color-bg" value="#FAF7F2" oninput="marcarPersonalizado(); actualizarVista()" class="w-full h-8 rounded cursor-pointer border-0 bg-transparent">
+        </div>
+        <div>
+          <label class="block text-xs text-stone-600 mb-1">Texto</label>
+          <input type="color" id="color-primario" value="#262320" oninput="marcarPersonalizado(); actualizarVista()" class="w-full h-8 rounded cursor-pointer border-0 bg-transparent">
+        </div>
+        <div>
+          <label class="block text-xs text-stone-600 mb-1">Acento</label>
+          <input type="color" id="color-acento" value="#9A7B4F" oninput="marcarPersonalizado(); actualizarVista()" class="w-full h-8 rounded cursor-pointer border-0 bg-transparent">
+        </div>
+      </div>
+
+      <!-- 4. Arte subido al vuelo + Base Gráfica -->
       <div class="p-4 rounded-xl bg-stone-50 border border-stone-200/80 space-y-3">
         <div class="flex items-center justify-between">
           <span class="text-[11px] font-bold uppercase tracking-wider text-stone-700">Arte Extra / PNG / Foto</span>
@@ -88,48 +189,31 @@
             <input type="range" id="arte-opacidad" min="10" max="100" value="100" oninput="actualizarVista()" class="w-full accent-stone-800">
           </div>
         </div>
-      </div>
 
-      <!-- Catálogo desde BASE_GRAFICOS -->
-      <div class="space-y-2">
-        <div class="flex items-center justify-between">
-          <label class="block text-[11px] font-semibold uppercase tracking-wider text-stone-500">Base de Datos Gráfica</label>
-          <select id="filtro-categoria" onchange="renderizarCatalogo()" class="text-xs border border-stone-200 rounded-md px-2 py-1 bg-stone-50 text-slate-600">
-            <option value="todos">Todas</option>
-            <option value="floral">Floral</option>
-            <option value="geometrico">Geométrico</option>
-            <option value="celebracion">Celebración</option>
-            <option value="infantil">Infantil</option>
-          </select>
-        </div>
-        <div id="catalogo-figuras" class="grid grid-cols-3 sm:grid-cols-6 gap-2 max-h-40 overflow-y-auto p-1"></div>
-      </div>
-
-      <!-- Colores -->
-      <div class="grid grid-cols-3 gap-3 bg-stone-50 p-3 rounded-xl border border-stone-200/70">
-        <div>
-          <label class="block text-xs text-stone-600 mb-1">Fondo</label>
-          <input type="color" id="color-bg" value="#FAF8F5" oninput="actualizarVista()" class="w-full h-8 rounded cursor-pointer border-0 bg-transparent">
-        </div>
-        <div>
-          <label class="block text-xs text-stone-600 mb-1">Texto</label>
-          <input type="color" id="color-primario" value="#262626" oninput="actualizarVista()" class="w-full h-8 rounded cursor-pointer border-0 bg-transparent">
-        </div>
-        <div>
-          <label class="block text-xs text-stone-600 mb-1">Acento</label>
-          <input type="color" id="color-acento" value="#8C6D46" oninput="actualizarVista()" class="w-full h-8 rounded cursor-pointer border-0 bg-transparent">
+        <div class="pt-2 border-t border-stone-200/60">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-stone-500">Elementos de tu Carpeta / Base Gráfica</span>
+            <select id="filtro-categoria" onchange="renderizarCatalogo()" class="text-xs border border-stone-200 rounded-md px-2 py-0.5 bg-white text-stone-600">
+              <option value="todos">Todas</option>
+              <option value="floral">Floral</option>
+              <option value="geometrico">Geométrico</option>
+              <option value="celebracion">Celebración</option>
+              <option value="infantil">Infantil</option>
+            </select>
+          </div>
+          <div id="catalogo-figuras" class="grid grid-cols-3 sm:grid-cols-6 gap-2 max-h-36 overflow-y-auto p-1"></div>
         </div>
       </div>
 
-      <!-- Datos del evento -->
+      <!-- 5. Datos del Evento -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
           <label class="block text-xs font-semibold text-stone-600 mb-1">Encabezado</label>
-          <input type="text" id="tipo-evento" value="CELEBREMOS JUNTOS" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-sm">
+          <input type="text" id="tipo-evento" value="NUESTRA BODA" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-sm">
         </div>
         <div>
-          <label class="block text-xs font-semibold text-stone-600 mb-1">Nombres</label>
-          <input type="text" id="nombres" value="Camila & Alejandro" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-sm">
+          <label class="block text-xs font-semibold text-stone-600 mb-1">Nombres / Festejada</label>
+          <input type="text" id="nombres" value="Sofía & Mateo" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-sm">
         </div>
         <div>
           <label class="block text-xs font-semibold text-stone-600 mb-1">Fecha</label>
@@ -137,18 +221,18 @@
         </div>
         <div>
           <label class="block text-xs font-semibold text-stone-600 mb-1">Hora</label>
-          <input type="time" id="hora" value="18:30" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-sm">
+          <input type="time" id="hora" value="18:00" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-sm">
         </div>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
           <label class="block text-xs font-semibold text-stone-600 mb-1">Lugar y Dirección</label>
-          <input type="text" id="lugar" value="Terraza Virreyes · Lomas de Chapultepec" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-sm">
+          <input type="text" id="lugar" value="Hacienda San José · Bosque de las Lomas" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-sm">
         </div>
         <div>
           <label class="block text-xs font-semibold text-stone-600 mb-1">Link Google Maps</label>
-          <input type="url" id="link-maps" value="https://maps.google.com/?q=Lomas+de+Chapultepec+CDMX" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-sm">
+          <input type="url" id="link-maps" value="https://maps.google.com/?q=Bosque+de+las+Lomas+CDMX" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-sm">
         </div>
       </div>
 
@@ -159,22 +243,40 @@
         </div>
         <div>
           <label class="block text-xs font-semibold text-stone-600 mb-1">Dress Code (Paquete 3+)</label>
-          <input type="text" id="dresscode" value="Formal · Paleta neutra" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-sm">
+          <input type="text" id="dresscode" value="Etiqueta formal · Evitar blanco" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-sm">
         </div>
         <div>
           <label class="block text-xs font-semibold text-stone-600 mb-1">Regalos / Mesa (Paquete 3+)</label>
-          <input type="text" id="regalos" value="Amazon · Lluvia de sobres" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-sm">
+          <input type="text" id="regalos" value="Liverpool #51234567 · Lluvia de sobres" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-sm">
         </div>
       </div>
 
-      <div class="flex flex-wrap gap-3 pt-2">
-        <button onclick="copiarCodigoInvitacion()" class="px-4 py-2.5 bg-stone-900 hover:bg-stone-800 text-white text-xs font-semibold tracking-wide rounded-lg transition">
-          Copiar HTML Listo
-        </button>
-        <button onclick="window.print()" class="px-4 py-2.5 bg-white hover:bg-stone-50 text-stone-700 border border-stone-300 text-xs font-semibold rounded-lg transition">
-          Exportar PDF / Imprimir
-        </button>
-        <span id="msg-copiado" class="text-xs text-emerald-600 self-center font-medium hidden">¡Código copiado!</span>
+      <!-- 6. Generar, Descargar o Publicar Página Web del Evento -->
+      <div class="p-4 rounded-xl bg-stone-900 text-white space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-amber-300">Generación y Publicación Web</p>
+            <p class="text-[11px] text-stone-300">Descarga la página HTML del evento o publícala directo en tu GitHub Pages</p>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="descargarHtmlEvento()" class="px-3.5 py-2 bg-white text-stone-900 hover:bg-stone-100 text-xs font-bold rounded-lg transition">
+              Descargar .HTML
+            </button>
+            <button type="button" onclick="publicarEnGitHub()" class="px-3.5 py-2 bg-amber-500 hover:bg-amber-400 text-stone-950 text-xs font-bold rounded-lg transition">
+              Publicar en GitHub
+            </button>
+          </div>
+        </div>
+
+        <details class="text-xs bg-stone-800/80 rounded-lg p-3">
+          <summary class="cursor-pointer font-medium text-stone-200">Configurar publicación automática en GitHub (Token y Ruta)</summary>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-3">
+            <input type="password" id="gh-token" placeholder="GitHub Token (ghp_...)" onchange="guardarConfigGh()" class="rounded bg-stone-900 border border-stone-700 px-2.5 py-1.5 text-xs text-white">
+            <input type="text" id="gh-slug" placeholder="Nombre archivo (ej. boda-sofia-mateo)" oninput="actualizarVista()" class="rounded bg-stone-900 border border-stone-700 px-2.5 py-1.5 text-xs text-white">
+            <input type="text" id="gh-carpeta" value="eventos" onchange="guardarConfigGh()" placeholder="Carpeta (ej. eventos)" class="rounded bg-stone-900 border border-stone-700 px-2.5 py-1.5 text-xs text-white">
+          </div>
+          <p id="estado-publicacion" class="text-[11px] text-amber-300 mt-2"></p>
+        </details>
       </div>
     </section>
 
@@ -188,7 +290,7 @@
           <div class="relative z-10 flex flex-col items-center space-y-2.5 pt-4">
             <div id="contenedor-arte-superior" class="flex items-center justify-center transition-all"></div>
             <p id="prev-tipo" class="text-[11px] tracking-[0.28em] uppercase font-medium"></p>
-            <h2 id="prev-nombres" class="font-editorial italic text-5xl leading-none py-1"></h2>
+            <h2 id="prev-nombres" class="leading-tight py-1 px-2 break-words max-w-full"></h2>
             <div id="prev-divisor" class="w-10 h-[1px] mx-auto my-2 opacity-60"></div>
             <p id="prev-fecha-hora" class="text-xs tracking-wide font-medium"></p>
             <p id="prev-lugar" class="text-xs opacity-75 max-w-[250px] leading-relaxed"></p>
@@ -204,8 +306,122 @@
   </div>
 
   <script>
+    const REPO_OWNER = "marypa0305-creator";
+    const REPO_NAME = "DIGITAL-INVITATIOS-CREATOR";
+
+    const MODELOS_ESTETICOS = {
+      "boda-editorial": {
+        paquete: "web_rsvp",
+        encuadre: "linea-fina",
+        bg: "#FAF7F2",
+        primario: "#262320",
+        acento: "#9A7B4F",
+        fuenteTitulos: "'Cormorant Garamond', serif",
+        fuenteCuerpo: "'Plus Jakarta Sans', sans-serif",
+        tamanoTitulo: 48,
+        italica: true,
+        tipoEvento: "NUESTRA BODA",
+        nombres: "Sofía & Mateo",
+        lugar: "Hacienda San José · Bosque de las Lomas",
+        dresscode: "Etiqueta formal · Evitar blanco",
+        regalos: "Liverpool #51234567 · Lluvia de sobres",
+        figuraPreferida: "rama-olivo",
+        modoArte: "cabecera"
+      },
+      "boda-botanica": {
+        paquete: "vip",
+        encuadre: "arco",
+        bg: "#F8F9F6",
+        primario: "#1F2E26",
+        acento: "#6B7F68",
+        fuenteTitulos: "'Playfair Display', serif",
+        fuenteCuerpo: "'Lora', serif",
+        tamanoTitulo: 42,
+        italica: true,
+        tipoEvento: "JUNTOS PARA SIEMPRE",
+        nombres: "Valeria & Diego",
+        lugar: "Jardín Botánico · San Ángel",
+        dresscode: "Formal de jardín · Tonos naturales",
+        regalos: "Mesa de regalos online · Lluvia de sobres",
+        figuraPreferida: "flor-botanica",
+        modoArte: "cabecera"
+      },
+      "boda-caligrafia": {
+        paquete: "web_rsvp",
+        encuadre: "linea-fina",
+        bg: "#FBF9F6",
+        primario: "#2B2623",
+        acento: "#8C6D46",
+        fuenteTitulos: "'Great Vibes', cursive",
+        fuenteCuerpo: "'Montserrat', sans-serif",
+        tamanoTitulo: 54,
+        italica: false,
+        tipoEvento: "NOS CASAMOS",
+        nombres: "Camila & Sebastián",
+        lugar: "Ex Convento de San Hipólito · Centro",
+        dresscode: "Formal rigor · Colores oscuros o neutros",
+        regalos: "Amazon · Lluvia de sobres",
+        figuraPreferida: "png-1",
+        modoArte: "esquinas"
+      },
+      "xv-gala": {
+        paquete: "web_rsvp",
+        encuadre: "doble-filete",
+        bg: "#FDFBF9",
+        primario: "#27272A",
+        acento: "#B0894C",
+        fuenteTitulos: "'Cinzel Decorative', serif",
+        fuenteCuerpo: "'Raleway', sans-serif",
+        tamanoTitulo: 36,
+        italica: false,
+        tipoEvento: "MIS QUINCE AÑOS",
+        nombres: "Regina Valentina",
+        lugar: "Salón Real · Polanco",
+        dresscode: "Formal de noche · Evitar dorado y blanco",
+        regalos: "Lluvia de sobres · Mesa de regalos",
+        figuraPreferida: "destello-editorial",
+        modoArte: "cabecera"
+      },
+      "xv-rose": {
+        paquete: "vip",
+        encuadre: "linea-fina",
+        bg: "#FDF7F8",
+        primario: "#3B1F2B",
+        acento: "#B56576",
+        fuenteTitulos: "'Allura', cursive",
+        fuenteCuerpo: "'Plus Jakarta Sans', sans-serif",
+        tamanoTitulo: 56,
+        italica: false,
+        tipoEvento: "XV AÑOS",
+        nombres: "Isabella Sofía",
+        lugar: "Quinta Las Rosas · Interlomas",
+        dresscode: "Formal · Tonos pastel y neutros",
+        regalos: "Obsequio o lluvia de sobres",
+        figuraPreferida: "png-6",
+        modoArte: "esquinas"
+      },
+      "xv-princesa": {
+        paquete: "vip",
+        encuadre: "arco",
+        bg: "#F8F7FA",
+        primario: "#282336",
+        acento: "#7E6B9E",
+        fuenteTitulos: "'Alex Brush', cursive",
+        fuenteCuerpo: "'Josefin Sans', sans-serif",
+        tamanoTitulo: 54,
+        italica: false,
+        tipoEvento: "MIS XV AÑOS",
+        nombres: "Renata Victoria",
+        lugar: "Jardín Santa Fe · Ciudad de México",
+        dresscode: "Etiqueta · Evitar lila y lavanda",
+        regalos: "Mesa de regalos · Lluvia de sobres",
+        figuraPreferida: "png-9",
+        modoArte: "esquinas"
+      }
+    };
+
     const CATALOGO = typeof BASE_GRAFICOS !== "undefined" ? BASE_GRAFICOS : [];
-    let figuraSeleccionada = CATALOGO[2]?.id || CATALOGO[0]?.id || "";
+    let figuraSeleccionada = CATALOGO[0]?.id || "";
     let imagenPersonalizadaBase64 = null;
 
     const precios = {
@@ -214,6 +430,47 @@
       web_rsvp: "$1,100 MXN · Web & RSVP",
       vip: "$2,200 MXN · Experiencia Total"
     };
+
+    function marcarPersonalizado() {
+      document.getElementById("modelo-preset").value = "personalizado";
+    }
+
+    function slugify(texto) {
+      return (texto || "evento")
+        .toLowerCase()
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "") || "evento";
+    }
+
+    function aplicarModelo() {
+      const clave = document.getElementById("modelo-preset").value;
+      const m = MODELOS_ESTETICOS[clave];
+      if (!m) return;
+
+      document.getElementById("paquete").value = m.paquete;
+      document.getElementById("encuadre").value = m.encuadre;
+      document.getElementById("color-bg").value = m.bg;
+      document.getElementById("color-primario").value = m.primario;
+      document.getElementById("color-acento").value = m.acento;
+      document.getElementById("fuente-titulos").value = m.fuenteTitulos;
+      document.getElementById("fuente-cuerpo").value = m.fuenteCuerpo;
+      document.getElementById("tamano-titulo").value = m.tamanoTitulo;
+      document.getElementById("titulo-italica").checked = m.italica;
+      document.getElementById("tipo-evento").value = m.tipoEvento;
+      document.getElementById("nombres").value = m.nombres;
+      document.getElementById("lugar").value = m.lugar;
+      document.getElementById("dresscode").value = m.dresscode;
+      document.getElementById("regalos").value = m.regalos;
+      document.getElementById("modo-arte").value = m.modoArte;
+
+      imagenPersonalizadaBase64 = null;
+      const matchFig = CATALOGO.find(f => f.id === m.figuraPreferida);
+      if (matchFig) figuraSeleccionada = matchFig.id;
+
+      renderizarCatalogo();
+      actualizarVista();
+    }
 
     function renderizarElemento(item, tamano, opacidad) {
       if (!item) return "";
@@ -229,6 +486,7 @@
       const reader = new FileReader();
       reader.onload = e => {
         imagenPersonalizadaBase64 = e.target.result;
+        marcarPersonalizado();
         actualizarVista();
       };
       reader.readAsDataURL(file);
@@ -255,6 +513,7 @@
           imagenPersonalizadaBase64 = null;
           figuraSeleccionada = fig.id;
           if (fig.zonaSugerida) document.getElementById("modo-arte").value = fig.zonaSugerida;
+          marcarPersonalizado();
           renderizarCatalogo();
           actualizarVista();
         };
@@ -274,13 +533,13 @@
     function calcularCuentaRegresiva(fechaStr, horaStr) {
       if (!fechaStr) return { dias: 0, horas: 0, mins: 0 };
       const objetivo = new Date(`${fechaStr}T${horaStr || "12:00"}:00`);
-      const ahora = new Date();
-      const diff = objetivo - ahora;
+      const diff = objetivo - new Date();
       if (diff <= 0) return { dias: 0, horas: 0, mins: 0 };
-      const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const horas = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const mins = Math.floor((diff / 1000 / 60) % 60);
-      return { dias, horas, mins };
+      return {
+        dias: Math.floor(diff / (1000 * 60 * 60 * 24)),
+        horas: Math.floor((diff / (1000 * 60 * 60)) % 24),
+        mins: Math.floor((diff / 1000 / 60) % 60)
+      };
     }
 
     function actualizarVista() {
@@ -290,8 +549,18 @@
       const tamano = document.getElementById("arte-tamano").value;
       const opacidad = document.getElementById("arte-opacidad").value;
 
+      const fuenteTitulos = document.getElementById("fuente-titulos").value;
+      const fuenteCuerpo = document.getElementById("fuente-cuerpo").value;
+      const tamanoTitulo = document.getElementById("tamano-titulo").value;
+      const italica = document.getElementById("titulo-italica").checked;
+
       document.getElementById("val-tamano").textContent = `${tamano}px`;
       document.getElementById("val-opacidad").textContent = `${opacidad}%`;
+      document.getElementById("val-tamano-titulo").textContent = `${tamanoTitulo}px`;
+
+      const nombreT = fuenteTitulos.split(",")[0].replace(/'/g, "");
+      const nombreC = fuenteCuerpo.split(",")[0].replace(/'/g, "");
+      document.getElementById("preview-fuente-label").textContent = `${nombreT} + ${nombreC}`;
 
       const bg = document.getElementById("color-bg").value;
       const primario = document.getElementById("color-primario").value;
@@ -302,6 +571,7 @@
       const preview = document.getElementById("invitacion-preview");
       preview.style.backgroundColor = bg;
       preview.style.color = primario;
+      preview.style.fontFamily = fuenteCuerpo;
 
       const marco = document.getElementById("capa-marco");
       marco.style.borderColor = acento;
@@ -343,9 +613,20 @@
       const linkMaps = document.getElementById("link-maps").value;
       const whatsappNum = document.getElementById("whatsapp-num").value.replace(/\D/g, "");
 
+      const slugInput = document.getElementById("gh-slug");
+      if (slugInput && !slugInput.dataset.manual) {
+        slugInput.value = slugify(nombres);
+      }
+
       document.getElementById("prev-tipo").style.color = acento;
       document.getElementById("prev-tipo").textContent = tipoEvento;
-      document.getElementById("prev-nombres").textContent = nombres;
+
+      const elNombres = document.getElementById("prev-nombres");
+      elNombres.textContent = nombres;
+      elNombres.style.fontFamily = fuenteTitulos;
+      elNombres.style.fontSize = `${tamanoTitulo}px`;
+      elNombres.style.fontStyle = italica ? "italic" : "normal";
+
       document.getElementById("prev-divisor").style.backgroundColor = acento;
 
       const fechaFormateada = fechaRaw
@@ -354,13 +635,11 @@
       document.getElementById("prev-fecha-hora").textContent = `${fechaFormateada} · ${hora} hrs`;
       document.getElementById("prev-lugar").textContent = lugar;
 
-      // Botón de ubicación Google Maps
       const mapaCont = document.getElementById("contenedor-mapa-btn");
       mapaCont.innerHTML = linkMaps
         ? `<a href="${linkMaps}" target="_blank" rel="noopener noreferrer" style="color:${acento}; border-color:${acento}" class="inline-block text-[10px] uppercase tracking-widest border px-3 py-1 rounded-full hover:opacity-75 transition">Ver Ubicación</a>`
         : "";
 
-      // Módulos por paquete
       const modulos = document.getElementById("modulos-dinamicos");
       modulos.innerHTML = "";
 
@@ -385,3 +664,150 @@
             <p><strong style="color:${acento}">Mesa de Regalos:</strong> ${document.getElementById("regalos").value}</p>
           </div>
         `;
+      }
+
+      if (paquete === "vip") {
+        modulos.innerHTML += `
+          <div class="p-3 rounded-xl border border-current/15 bg-white/50">
+            <p class="font-semibold" style="color:${acento}">✦ Pase Digital QR + Álbum Compartido</p>
+            <p class="opacity-75 text-[11px]">Acceso personalizado con código QR y galería en vivo.</p>
+          </div>
+        `;
+      }
+
+      const cta = document.getElementById("zona-cta");
+      const msgWa = encodeURIComponent(`¡Hola! Confirmo mi asistencia al evento: ${nombres} (${fechaFormateada}).`);
+      const urlWa = `https://wa.me/52${whatsappNum}?text=${msgWa}`;
+
+      if (paquete === "basico") {
+        cta.innerHTML = `<p class="text-[10px] tracking-widest uppercase opacity-60">Esperamos contar con tu presencia</p>`;
+      } else if (paquete === "interactivo") {
+        cta.innerHTML = `
+          <a href="${urlWa}" target="_blank" rel="noopener noreferrer" style="background-color:${primario}; color:${bg}" class="block w-full py-2.5 rounded-full text-xs font-medium tracking-wider uppercase text-center">
+            Confirmar por WhatsApp
+          </a>
+        `;
+      } else {
+        cta.innerHTML = `
+          <div class="bg-white/80 p-3 rounded-xl border border-current/15 space-y-2 text-left">
+            <p class="text-[10px] font-bold uppercase tracking-widest" style="color:${acento}">Confirmación RSVP</p>
+            <input type="text" placeholder="Tu nombre completo" class="w-full text-xs p-2 rounded border border-stone-200 bg-white text-stone-800">
+            <a href="${urlWa}" target="_blank" rel="noopener noreferrer" style="background-color:${primario}; color:${bg}" class="block w-full py-2 rounded-lg text-xs font-medium uppercase tracking-wider text-center">
+              Confirmar Asistencia
+            </a>
+          </div>
+        `;
+      }
+    }
+
+    function construirHtmlEventoCompleto() {
+      const nombres = document.getElementById("nombres").value || "Invitación";
+      const clon = document.getElementById("invitacion-preview").cloneNode(true);
+      clon.querySelectorAll("img").forEach(img => {
+        const srcAttr = img.getAttribute("src") || "";
+        if (srcAttr.startsWith("./")) {
+          img.setAttribute("src", `https://${REPO_OWNER}.github.io/${REPO_NAME}/${srcAttr.slice(2)}`);
+        }
+      });
+      return `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${nombres}</title>
+  <script src="https://cdn.tailwindcss.com"><\/script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Allura&family=Bodoni+Moda:ital,wght@0,400;0,600;1,400&family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=DM+Serif+Display:ital@0;1&family=Great+Vibes&family=Italianno&family=Josefin+Sans:wght@300;400;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&family=Marcellus&family=Monsieur+La+Doulaise&family=Montserrat:wght@300;400;500;600&family=Parisienne&family=Petit+Formal+Script&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Prata&family=Raleway:wght@300;400;500;600&family=Sacramento&family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="m-0 min-h-screen flex items-center justify-center bg-stone-100 p-4">
+  <div class="w-full max-w-[420px] rounded-[32px] overflow-hidden shadow-xl">
+    ${clon.outerHTML}
+  </div>
+</body>
+</html>`;
+    }
+
+    function descargarHtmlEvento() {
+      const slug = slugify(document.getElementById("gh-slug").value || document.getElementById("nombres").value);
+      const blob = new Blob([construirHtmlEventoCompleto()], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${slug}.html`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function guardarConfigGh() {
+      localStorage.setItem("gh_inv_token", document.getElementById("gh-token").value.trim());
+      localStorage.setItem("gh_inv_carpeta", document.getElementById("gh-carpeta").value.trim() || "eventos");
+    }
+
+    async function publicarEnGitHub() {
+      const token = document.getElementById("gh-token").value.trim();
+      const carpeta = (document.getElementById("gh-carpeta").value.trim() || "eventos").replace(/^\/+|\/+$/g, "");
+      const slug = slugify(document.getElementById("gh-slug").value || document.getElementById("nombres").value);
+      const estado = document.getElementById("estado-publicacion");
+
+      if (!token) {
+        estado.textContent = "Primero pega tu GitHub Token en la configuración desplegable de arriba.";
+        return;
+      }
+
+      guardarConfigGh();
+      const rutaArchivo = `${carpeta}/${slug}.html`;
+      const apiUrl = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${rutaArchivo}`;
+      const contenidoBase64 = btoa(unescape(encodeURIComponent(construirHtmlEventoCompleto())));
+
+      estado.textContent = "Publicando página del evento en GitHub...";
+
+      try {
+        let shaActual = undefined;
+        const checkResp = await fetch(apiUrl, {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        if (checkResp.ok) {
+          const dataCheck = await checkResp.json();
+          shaActual = dataCheck.sha;
+        }
+
+        const putResp = await fetch(apiUrl, {
+          method: "PUT",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            message: `Publica invitación ${rutaArchivo}`,
+            content: contenidoBase64,
+            ...(shaActual ? { sha: shaActual } : {})
+          })
+        });
+
+        if (!putResp.ok) {
+          const errData = await putResp.json();
+          throw new Error(errData.message || "Error al publicar");
+        }
+
+        const urlPublica = `https://${REPO_OWNER}.github.io/${REPO_NAME}/${rutaArchivo}`;
+        estado.innerHTML = `¡Publicado! En ~1 min estará disponible en: <a href="${urlPublica}" target="_blank" class="underline font-bold">${urlPublica}</a>`;
+      } catch (err) {
+        estado.textContent = `No se pudo publicar: ${err.message}`;
+      }
+    }
+
+    document.getElementById("gh-slug").addEventListener("input", e => {
+      e.target.dataset.manual = e.target.value.trim() ? "1" : "";
+    });
+
+    const tokenGuardado = localStorage.getItem("gh_inv_token");
+    const carpetaGuardada = localStorage.getItem("gh_inv_carpeta");
+    if (tokenGuardado) document.getElementById("gh-token").value = tokenGuardado;
+    if (carpetaGuardada) document.getElementById("gh-carpeta").value = carpetaGuardada;
+
+    renderizarCatalogo();
+    aplicarModelo();
+  </script>
+</body>
+</html>
