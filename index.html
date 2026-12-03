@@ -3,14 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NODO Estudio · Muestra, Sobre y Gestor de Pases por Confirmación</title>
+  <title>NODO Estudio · Aprobación Automática, Google Sheets y Pases</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="./elementos-graficos.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Allura&family=Bodoni+Moda:ital,wght@0,400;0,600;1,400&family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=DM+Serif+Display:ital@0;1&family=Great+Vibes&family=Italianno&family=Josefin+Sans:wght@300;400;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&family=Marcellus&family=Montserrat:wght@300;400;500;600&family=Parisienne&family=Petit+Formal+Script&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Prata&family=Raleway:wght@300;400;500;600&family=Sacramento&family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
   <style>
-    /* Textura de papel artesanal */
     .papel-artesanal {
       background-image:
         radial-gradient(rgba(55, 40, 25, 0.05) 0.85px, transparent 0.85px),
@@ -19,11 +17,8 @@
       background-size: 13px 13px, 100% 100%, 100% 100%;
     }
 
-    .escena-sobre {
-      perspective: 1400px;
-    }
+    .escena-sobre { perspective: 1400px; }
 
-    /* Solapa superior del sobre */
     .solapa-sobre {
       transform-origin: top center;
       transform-style: preserve-3d;
@@ -37,7 +32,6 @@
       z-index: 5;
     }
 
-    /* Sello de cera */
     .sello-cera {
       border-radius: 47% 53% 49% 51% / 52% 46% 54% 48%;
       box-shadow:
@@ -64,7 +58,6 @@
       pointer-events: none;
     }
 
-    /* Tarjeta oculta al estar cerrado */
     .tarjeta-mensaje {
       opacity: 0;
       visibility: hidden;
@@ -79,7 +72,6 @@
       z-index: 12;
     }
 
-    /* Tarjeta visible al abrir el sobre */
     .sobre-abierto .tarjeta-mensaje {
       opacity: 1;
       visibility: visible;
@@ -95,7 +87,6 @@
         box-shadow 0.7s ease 0.32s;
     }
 
-    /* Manchón suave botánico estilo acuarela de la referencia */
     .mancha-acuarela {
       background:
         radial-gradient(ellipse 95% 85% at 50% 50%, rgba(168, 180, 165, 0.34) 0%, rgba(168, 180, 165, 0.16) 58%, transparent 82%);
@@ -113,16 +104,57 @@
 
   <div class="max-w-7xl mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
 
-    <!-- PANEL IZQUIERDO: CONFIGURACIÓN DEL DISEÑO + GESTOR DE INVITADOS Y PASES -->
-    <section class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-stone-200 p-5 md:p-6 space-y-5">
+    <!-- PANEL IZQUIERDO: CONFIGURACIÓN, GOOGLE SHEETS Y GESTOR DE PASES -->
+    <section id="panel-controles" class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-stone-200 p-5 md:p-6 space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-4">
         <div>
-          <h1 class="text-xl font-bold text-stone-900">NODO Estudio · Invitación Muestra & Gestor de Pases</h1>
-          <p class="text-xs text-stone-500">Alta uno por uno o por lista · WhatsApp / Correo · Envío habilitado tras confirmar</p>
+          <h1 class="text-xl font-bold text-stone-900">NODO Estudio · Aprobación Automática & Google Sheets</h1>
+          <p class="text-xs text-stone-500">Al aprobar el diseño se guarda en Sheets y se generan los enlaces de invitación y pases</p>
         </div>
         <span id="badge-paquete" class="px-3 py-1 rounded-full text-xs font-bold bg-stone-900 text-white">
           Paquete 4 · Completo con Pases ($2,400 MXN)
         </span>
+      </div>
+
+      <!-- 0. Conexión Automática con Google Apps Script / Google Sheets -->
+      <div class="p-4 rounded-xl bg-indigo-50/75 border border-indigo-200 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-950">
+              Conexión Automática · Google Sheets + Apps Script
+            </p>
+            <p class="text-[11px] text-indigo-900/80">
+              Pega la URL de tu Web App de Apps Script para guardar el diseño aprobado, sincronizar invitados y publicar automáticamente.
+            </p>
+          </div>
+          <button type="button" onclick="cargarEventoDesdeSheets()" class="px-3 py-1.5 rounded-lg bg-white text-indigo-950 border border-indigo-300 text-xs font-bold hover:bg-indigo-100">
+            Cargar Evento de Sheets
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+          <div class="sm:col-span-8">
+            <label class="block text-[10px] font-semibold text-stone-700 mb-1">URL Web App (Google Apps Script)</label>
+            <input type="url" id="gs-url" placeholder="https://script.google.com/macros/s/.../exec" onchange="guardarConfigGs()" class="w-full rounded-lg border-stone-300 border p-2 text-xs bg-white">
+          </div>
+          <div class="sm:col-span-4">
+            <label class="block text-[10px] font-semibold text-stone-700 mb-1">Slug / ID del Evento</label>
+            <input type="text" id="gs-slug" placeholder="rafaela-y-josue" class="w-full rounded-lg border-stone-300 border p-2 text-xs bg-white">
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <button type="button" onclick="aprobarDisenoYGenerarAutomatico()" class="px-4 py-2 rounded-lg bg-indigo-900 text-white text-xs font-bold hover:bg-indigo-800 shadow-sm">
+            ✓ Aprobar Diseño y Generar Automático
+          </button>
+          <span id="gs-estado" class="text-[11px] font-semibold text-indigo-950"></span>
+        </div>
+
+        <div id="enlaces-generados" class="hidden bg-white rounded-lg border border-indigo-200 p-3 space-y-1.5 text-xs">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-indigo-900">Enlaces Generados Automáticamente</p>
+          <p class="break-all"><strong>Invitación:</strong> <a id="link-inv-generada" href="#" target="_blank" class="text-indigo-700 underline"></a></p>
+          <p class="break-all"><strong>Panel del Cliente:</strong> <a id="link-panel-generado" href="#" target="_blank" class="text-indigo-700 underline"></a></p>
+        </div>
       </div>
 
       <!-- 1. Modelo Base y Paquete -->
@@ -362,16 +394,20 @@
 
       <!-- 7. PANEL DEL CLIENTE: ALTA UNO POR UNO O POR LISTA + ENVÍO TRAS CONFIRMACIÓN -->
       <div class="p-4 rounded-xl bg-emerald-50/75 border border-emerald-200 space-y-4">
-        <div>
-          <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-950">
-            Sitio de Gestión de Pases del Cliente (Uno por Uno o por Lista)
-          </p>
-          <p class="text-[11px] text-emerald-900/80">
-            Agrega invitados, revisa sus datos y <strong>confirma</strong> cada fila antes de enviar por WhatsApp o Correo.
-          </p>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-950">
+              Sitio de Gestión de Pases del Cliente (Uno por Uno o por Lista)
+            </p>
+            <p class="text-[11px] text-emerald-900/80">
+              Agrega invitados, <strong>confirma</strong> cada fila y sincroniza con Google Sheets antes de enviar por WhatsApp o correo.
+            </p>
+          </div>
+          <button type="button" onclick="sincronizarInvitadosSheets()" class="px-3 py-1.5 rounded-lg bg-emerald-900 text-white text-xs font-bold hover:bg-emerald-800">
+            Guardar Lista en Sheets
+          </button>
         </div>
 
-        <!-- Alta individual -->
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-white p-3 rounded-xl border border-emerald-200/80">
           <div class="sm:col-span-4">
             <label class="block text-[10px] font-semibold text-stone-600 mb-1">Nombre del Invitado</label>
@@ -397,7 +433,6 @@
           </div>
         </div>
 
-        <!-- Alta por lista -->
         <div class="bg-white p-3 rounded-xl border border-emerald-200/80 space-y-2">
           <label class="block text-[10px] font-semibold uppercase tracking-wider text-stone-600">
             Cargar Lista Rápida (1 invitado por línea: Nombre | Pases | WhatsApp | Correo)
@@ -410,7 +445,6 @@ Sofía Navarro | 1 | 5544332211 | sofia@mail.com"
           </button>
         </div>
 
-        <!-- Tabla de invitados: Confirmar antes de enviar -->
         <div class="bg-white rounded-xl border border-emerald-200 overflow-hidden">
           <div class="px-3 py-2 bg-emerald-100/60 text-[10px] font-bold uppercase tracking-wider text-emerald-950 flex justify-between">
             <span>Lista de Invitados</span>
@@ -422,7 +456,7 @@ Sofía Navarro | 1 | 5544332211 | sofia@mail.com"
         </div>
       </div>
 
-      <!-- 8. Descargar Invitación de Muestra o Sitio Independiente del Cliente (Sin tocar GitHub) -->
+      <!-- 8. Descargar Muestra o Sitio Independiente del Cliente -->
       <div class="p-4 rounded-xl bg-stone-900 text-white space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -430,25 +464,25 @@ Sofía Navarro | 1 | 5544332211 | sofia@mail.com"
               Entrega de Muestra y Sitio del Cliente (Sin Acceso a GitHub)
             </p>
             <p class="text-[11px] text-stone-300">
-              Descarga la invitación de muestra o el sitio web independiente del cliente con su gestor de pases
+              Descarga la invitación de muestra o el sitio web independiente del cliente conectado a Google Sheets
             </p>
           </div>
           <div class="flex flex-wrap gap-2">
             <button type="button" onclick="descargarMuestraHtml()" class="px-3.5 py-2 bg-white text-stone-900 text-xs font-bold rounded-lg hover:bg-stone-100">
-              Descargar Invitación Muestra (.HTML)
+              Descargar Muestra (.HTML)
             </button>
             <button type="button" onclick="descargarSitioClienteHtml()" class="px-3.5 py-2 bg-amber-500 text-stone-950 text-xs font-bold rounded-lg hover:bg-amber-400">
-              Descargar Sitio Cliente + Pases (.HTML)
+              Descargar Sitio Cliente (.HTML)
             </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- PANEL DERECHO: VISTA PREVIA EN VIVO DE LA INVITACIÓN DE MUESTRA -->
-    <section class="lg:col-span-5 flex flex-col items-center">
+    <!-- PANEL DERECHO: VISTA PREVIA DE LA INVITACIÓN -->
+    <section id="panel-preview" class="lg:col-span-5 flex flex-col items-center">
       <div class="flex items-center gap-2 mb-2 text-xs text-stone-500">
-        <span>Muestra en vivo · Sobre y Referencia</span>
+        <span>Invitación · Sobre y Referencia</span>
         <button id="btn-sobre-toggle" type="button" onclick="toggleSobre()" class="px-3 py-1 rounded-full bg-stone-800 text-white text-[11px] font-medium">
           Abrir Sobre
         </button>
@@ -456,7 +490,6 @@ Sofía Navarro | 1 | 5544332211 | sofia@mail.com"
 
       <div id="marco-movil" class="escena-sobre w-full max-w-[390px] h-[740px] rounded-[40px] border-[8px] border-stone-900 shadow-2xl overflow-y-auto relative papel-artesanal">
 
-        <!-- SOBRE CON ANIMACIÓN + SELLO DE CERA + TARJETA OCULTA HASTA ABRIR -->
         <div id="bloque-sobre-top" onclick="toggleSobre()" class="cursor-pointer w-full relative pt-24 pb-4 px-5 select-none border-b border-black/10">
           <div id="tarjeta-mensaje" class="tarjeta-mensaje mx-auto w-[92%] rounded-xl papel-artesanal border border-stone-300/90 p-4 text-center relative">
             <p class="text-[9px] uppercase tracking-[0.26em] opacity-60">Mensaje Especial</p>
@@ -485,7 +518,6 @@ Sofía Navarro | 1 | 5544332211 | sofia@mail.com"
           </p>
         </div>
 
-        <!-- DISEÑO IDÉNTICO A LA REFERENCIA BOTÁNICA -->
         <div id="lienzo-invitacion" class="relative overflow-hidden pb-8">
 
           <svg class="w-28 h-28 absolute -top-2 -left-2 pointer-events-none opacity-85" viewBox="0 0 120 120" fill="none">
@@ -711,16 +743,216 @@ Sofía Navarro | 1 | 5544332211 | sofia@mail.com"
     let invitados = [];
     let invitadoActivoId = null;
 
-    function marcarEditado() {
-      document.getElementById("modelo-base").value = "personalizado";
-    }
-
     function slugify(s) {
       return (s || "invitacion")
         .toLowerCase()
         .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
         .replace(/[^a-z0-9]+/g, "-")
         .replace(/^-+|-+$/g, "") || "invitacion";
+    }
+
+    function marcarEditado() {
+      document.getElementById("modelo-base").value = "personalizado";
+    }
+
+    function guardarConfigGs() {
+      localStorage.setItem("nodo_gs_url", document.getElementById("gs-url").value.trim());
+    }
+
+    function obtenerConfigActual() {
+      return {
+        paquete: document.getElementById("paquete").value,
+        bg: document.getElementById("col-bg").value,
+        primario: document.getElementById("col-primario").value,
+        papelSobre: document.getElementById("col-papel-sobre").value,
+        cera: document.getElementById("col-cera").value,
+        tarjeta: document.getElementById("col-tarjeta").value,
+        texto: document.getElementById("col-texto").value,
+        fuenteNombres: document.getElementById("fuente-nombres").value,
+        fuenteCuerpo: document.getElementById("fuente-cuerpo").value,
+        tamNombre: document.getElementById("tam-nombre").value,
+        italica: document.getElementById("nombre-italica").checked,
+        incluirFotos: document.getElementById("incluir-fotos").checked,
+        iniciales: document.getElementById("txt-iniciales").value,
+        tipo: document.getElementById("txt-tipo").value,
+        nombres: document.getElementById("txt-nombres").value,
+        cita: document.getElementById("txt-cita").value,
+        citaFuente: document.getElementById("txt-cita-fuente").value,
+        mensajeSobre: document.getElementById("txt-mensaje-sobre").value,
+        invitacionTexto: document.getElementById("txt-invitacion-texto").value,
+        padresNovio: document.getElementById("txt-padres-novio").value,
+        padresNovia: document.getElementById("txt-padres-novia").value,
+        fecha: document.getElementById("txt-fecha").value,
+        hora: document.getElementById("txt-hora").value,
+        horaRecep: document.getElementById("txt-hora-recep").value,
+        lugar: document.getElementById("txt-lugar").value,
+        maps: document.getElementById("txt-maps").value,
+        recepcion: document.getElementById("txt-recepcion").value,
+        mapsRecep: document.getElementById("txt-maps-recep").value,
+        itinerario: document.getElementById("txt-itinerario").value,
+        regalos: document.getElementById("txt-regalos").value,
+        adultos: document.getElementById("txt-adultos").value,
+        wa: document.getElementById("txt-wa").value,
+        foto1: foto1Base64 || document.getElementById("url-foto-1").value.trim(),
+        foto2: foto2Base64 || document.getElementById("url-foto-2").value.trim()
+      };
+    }
+
+    function aplicarConfigDesdeObjeto(cfg) {
+      if (!cfg) return;
+      if (cfg.paquete) document.getElementById("paquete").value = cfg.paquete;
+      if (cfg.bg) document.getElementById("col-bg").value = cfg.bg;
+      if (cfg.primario) document.getElementById("col-primario").value = cfg.primario;
+      if (cfg.papelSobre) document.getElementById("col-papel-sobre").value = cfg.papelSobre;
+      if (cfg.cera) document.getElementById("col-cera").value = cfg.cera;
+      if (cfg.tarjeta) document.getElementById("col-tarjeta").value = cfg.tarjeta;
+      if (cfg.texto) document.getElementById("col-texto").value = cfg.texto;
+      if (cfg.fuenteNombres) document.getElementById("fuente-nombres").value = cfg.fuenteNombres;
+      if (cfg.fuenteCuerpo) document.getElementById("fuente-cuerpo").value = cfg.fuenteCuerpo;
+      if (cfg.tamNombre) document.getElementById("tam-nombre").value = cfg.tamNombre;
+      if (typeof cfg.italica === "boolean") document.getElementById("nombre-italica").checked = cfg.italica;
+      if (typeof cfg.incluirFotos === "boolean") document.getElementById("incluir-fotos").checked = cfg.incluirFotos;
+      if (cfg.iniciales) document.getElementById("txt-iniciales").value = cfg.iniciales;
+      if (cfg.tipo) document.getElementById("txt-tipo").value = cfg.tipo;
+      if (cfg.nombres) document.getElementById("txt-nombres").value = cfg.nombres;
+      if (cfg.cita) document.getElementById("txt-cita").value = cfg.cita;
+      if (cfg.citaFuente) document.getElementById("txt-cita-fuente").value = cfg.citaFuente;
+      if (cfg.mensajeSobre) document.getElementById("txt-mensaje-sobre").value = cfg.mensajeSobre;
+      if (cfg.invitacionTexto) document.getElementById("txt-invitacion-texto").value = cfg.invitacionTexto;
+      if (cfg.padresNovio) document.getElementById("txt-padres-novio").value = cfg.padresNovio;
+      if (cfg.padresNovia) document.getElementById("txt-padres-novia").value = cfg.padresNovia;
+      if (cfg.fecha) document.getElementById("txt-fecha").value = cfg.fecha;
+      if (cfg.hora) document.getElementById("txt-hora").value = cfg.hora;
+      if (cfg.horaRecep) document.getElementById("txt-hora-recep").value = cfg.horaRecep;
+      if (cfg.lugar) document.getElementById("txt-lugar").value = cfg.lugar;
+      if (cfg.maps) document.getElementById("txt-maps").value = cfg.maps;
+      if (cfg.recepcion) document.getElementById("txt-recepcion").value = cfg.recepcion;
+      if (cfg.mapsRecep) document.getElementById("txt-maps-recep").value = cfg.mapsRecep;
+      if (cfg.itinerario) document.getElementById("txt-itinerario").value = cfg.itinerario;
+      if (cfg.regalos) document.getElementById("txt-regalos").value = cfg.regalos;
+      if (cfg.adultos) document.getElementById("txt-adultos").value = cfg.adultos;
+      if (cfg.wa) document.getElementById("txt-wa").value = cfg.wa;
+      if (cfg.foto1) document.getElementById("url-foto-1").value = cfg.foto1;
+      if (cfg.foto2) document.getElementById("url-foto-2").value = cfg.foto2;
+      actualizarVista();
+    }
+
+    async function aprobarDisenoYGenerarAutomatico() {
+      const gsUrl = document.getElementById("gs-url").value.trim();
+      const estado = document.getElementById("gs-estado");
+      const nombres = document.getElementById("txt-nombres").value || "Evento";
+      const slug = slugify(document.getElementById("gs-slug").value || nombres);
+      document.getElementById("gs-slug").value = slug;
+
+      if (!gsUrl) {
+        estado.textContent = "Pega primero la URL de tu Google Apps Script (Web App).";
+        return;
+      }
+
+      guardarConfigGs();
+      estado.textContent = "Aprobando diseño y guardando en Google Sheets...";
+
+      try {
+        const res = await fetch(gsUrl, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "aprobar_diseno",
+            event_id: slug,
+            slug,
+            nombres,
+            config: obtenerConfigActual()
+          })
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || "Error en Apps Script");
+
+        const baseActual = window.location.href.split("?")[0];
+        const urlInvLocal = `${baseActual}?evento=${encodeURIComponent(slug)}&gs=${encodeURIComponent(gsUrl)}`;
+        const urlPanelLocal = `${baseActual}?evento=${encodeURIComponent(slug)}&gs=${encodeURIComponent(gsUrl)}&vista=panel`;
+
+        const linkInv = document.getElementById("link-inv-generada");
+        const linkPanel = document.getElementById("link-panel-generado");
+        linkInv.href = urlInvLocal;
+        linkInv.textContent = urlInvLocal;
+        linkPanel.href = urlPanelLocal;
+        linkPanel.textContent = urlPanelLocal;
+        document.getElementById("enlaces-generados").classList.remove("hidden");
+
+        estado.textContent = `✓ Diseño aprobado y publicado en Sheets (${slug}).`;
+      } catch (err) {
+        estado.textContent = `Error al conectar con Google Sheets: ${err.message}`;
+      }
+    }
+
+    async function cargarEventoDesdeSheets(overrideEvento, overrideGs) {
+      const gsUrl = (overrideGs || document.getElementById("gs-url").value).trim();
+      const evento = (overrideEvento || document.getElementById("gs-slug").value || slugify(document.getElementById("txt-nombres").value)).trim();
+      const estado = document.getElementById("gs-estado");
+
+      if (!gsUrl || !evento) {
+        estado.textContent = "Indica la URL de Apps Script y el slug del evento.";
+        return;
+      }
+
+      estado.textContent = "Cargando diseño e invitados desde Google Sheets...";
+      try {
+        const resEv = await fetch(`${gsUrl}?evento=${encodeURIComponent(evento)}&modo=config`);
+        const dataEv = await resEv.json();
+        if (dataEv.ok && dataEv.config) {
+          aplicarConfigDesdeObjeto(dataEv.config);
+          document.getElementById("gs-slug").value = dataEv.slug || evento;
+        }
+
+        const resInv = await fetch(`${gsUrl}?evento=${encodeURIComponent(evento)}&modo=invitados`);
+        const dataInv = await resInv.json();
+        if (dataInv.ok && Array.isArray(dataInv.invitados) && dataInv.invitados.length) {
+          invitados = dataInv.invitados.map((r, idx) => ({
+            id: `${Date.now()}-${idx}`,
+            codigo: r.codigo_pase || `PASE-${String(idx + 1).padStart(3, "0")}`,
+            nombre: r.nombre_invitado || "",
+            pases: Number(r.pases || 1),
+            wa: String(r.whatsapp || ""),
+            email: String(r.correo || ""),
+            confirmado: Boolean(r.confirmado),
+            enviado: Boolean(r.enviado)
+          }));
+          invitadoActivoId = invitados[0].id;
+          renderTablaInvitados();
+          actualizarPaseActivo();
+        }
+
+        estado.textContent = `✓ Sincronizado desde Google Sheets (${evento}).`;
+      } catch (err) {
+        estado.textContent = `Error al cargar desde Sheets: ${err.message}`;
+      }
+    }
+
+    async function sincronizarInvitadosSheets() {
+      const gsUrl = document.getElementById("gs-url").value.trim();
+      const slug = slugify(document.getElementById("gs-slug").value || document.getElementById("txt-nombres").value);
+      const estado = document.getElementById("estado-pases");
+
+      if (!gsUrl) {
+        estado.textContent = "Lista actualizada localmente. Agrega la URL de Google Apps Script para guardarla en Sheets.";
+        return;
+      }
+
+      estado.textContent = "Guardando lista de invitados en Google Sheets...";
+      try {
+        const res = await fetch(gsUrl, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "guardar_invitados",
+            event_id: slug,
+            invitados
+          })
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || "No se pudo guardar");
+        estado.textContent = `✓ ${data.total} invitado(s) guardados en Google Sheets.`;
+      } catch (err) {
+        estado.textContent = `Error al guardar en Sheets: ${err.message}`;
+      }
     }
 
     function toggleSobre() {
@@ -866,13 +1098,14 @@ Sofía Navarro | 1 | 5544332211 | sofia@mail.com"
       const item = invitados.find(i => i.id === id);
       if (!item || !item.confirmado) return;
       const nombresNovios = document.getElementById("txt-nombres").value || "Rafaela & Josué";
-      const texto = `¡Hola ${item.nombre}! Te compartimos tu invitación para la boda de ${nombresNovios}. Tienes ${item.pases} pase(s) asignado(s) · Código: ${item.codigo}.`;
+      const texto = `¡Hola ${item.nombre}! Te compartimos tu invitación para ${nombresNovios}. Tienes ${item.pases} pase(s) asignado(s) · Código: ${item.codigo}.`;
       const tel = item.wa ? `52${item.wa}` : "";
       const url = tel
         ? `https://wa.me/${tel}?text=${encodeURIComponent(texto)}`
         : `https://wa.me/?text=${encodeURIComponent(texto)}`;
       item.enviado = true;
       renderTablaInvitados();
+      sincronizarInvitadosSheets();
       window.open(url, "_blank", "noopener,noreferrer");
     }
 
@@ -890,6 +1123,7 @@ Sofía Navarro | 1 | 5544332211 | sofia@mail.com"
       );
       item.enviado = true;
       renderTablaInvitados();
+      sincronizarInvitadosSheets();
       window.location.href = `mailto:${encodeURIComponent(item.email)}?subject=${asunto}&body=${cuerpo}`;
     }
 
@@ -971,6 +1205,7 @@ Sofía Navarro | 1 | 5544332211 | sofia@mail.com"
       document.getElementById("txt-iniciales").value = m.iniciales;
       document.getElementById("txt-tipo").value = m.tipo;
       document.getElementById("txt-nombres").value = m.nombres;
+      document.getElementById("gs-slug").value = slugify(m.nombres);
       document.getElementById("txt-cita").value = m.cita;
       document.getElementById("txt-cita-fuente").value = m.citaFuente;
       document.getElementById("txt-mensaje-sobre").value = m.mensajeSobre;
@@ -1222,16 +1457,8 @@ Sofía Navarro | 1 | 5544332211 | sofia@mail.com"
 
     function descargarSitioClienteHtml() {
       const nombres = document.getElementById("txt-nombres").value || "Evento";
-      const datosIniciales = JSON.stringify(invitados);
-      const configEvento = JSON.stringify({
-        nombres,
-        tipo: document.getElementById("txt-tipo").value || "NUESTRA BODA",
-        fecha: document.getElementById("txt-fecha").value || "",
-        lugar: document.getElementById("txt-lugar").value || "",
-        recepcion: document.getElementById("txt-recepcion").value || "",
-        primario: document.getElementById("col-primario").value,
-        bg: document.getElementById("col-bg").value
-      });
+      const slug = slugify(document.getElementById("gs-slug").value || nombres);
+      const gsUrl = document.getElementById("gs-url").value.trim();
 
       const sitioCliente = `<!DOCTYPE html>
 <html lang="es">
@@ -1243,10 +1470,14 @@ Sofía Navarro | 1 | 5544332211 | sofia@mail.com"
 </head>
 <body class="bg-stone-100 text-stone-800 min-h-screen p-4 md:p-8">
   <div class="max-w-3xl mx-auto bg-white rounded-2xl shadow-sm border border-stone-200 p-6 space-y-5">
-    <div>
-      <h1 class="text-xl font-bold text-stone-900">Panel de Invitados y Pases · ${nombres}</h1>
-      <p class="text-xs text-stone-500">Da de alta invitados uno por uno o por lista y confirma antes de enviar por WhatsApp o correo.</p>
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <h1 class="text-xl font-bold text-stone-900">Panel de Invitados y Pases · ${nombres}</h1>
+        <p class="text-xs text-stone-500">Da de alta invitados uno por uno o por lista y confirma antes de enviar por WhatsApp o correo.</p>
+      </div>
+      <button onclick="syncSheets()" class="px-3.5 py-2 rounded-lg bg-indigo-900 text-white text-xs font-bold">Sincronizar con Sheets</button>
     </div>
+    <p id="s-msg" class="text-xs font-medium text-indigo-900"></p>
     <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-stone-50 p-3 rounded-xl border">
       <input id="c-nom" placeholder="Nombre invitado" class="sm:col-span-4 border rounded-lg p-2 text-xs bg-white">
       <input id="c-pas" type="number" min="1" value="2" class="sm:col-span-2 border rounded-lg p-2 text-xs bg-white">
@@ -1261,8 +1492,47 @@ Sofía Navarro | 1 | 5544332211 | sofia@mail.com"
     <div id="c-rows" class="divide-y border rounded-xl overflow-hidden text-xs"></div>
   </div>
   <script>
-    const CFG = ${configEvento};
-    let rows = ${datosIniciales};
+    const GS_URL = ${JSON.stringify(gsUrl)};
+    const EVENT_ID = ${JSON.stringify(slug)};
+    const EVENT_NAMES = ${JSON.stringify(nombres)};
+    let rows = [];
+
+    async function loadFromSheets(){
+      if(!GS_URL) return;
+      try {
+        const res = await fetch(GS_URL + "?evento=" + encodeURIComponent(EVENT_ID) + "&modo=invitados");
+        const data = await res.json();
+        if(data.ok && Array.isArray(data.invitados)){
+          rows = data.invitados.map((r,i)=>({
+            id: String(Date.now()+i),
+            codigo: r.codigo_pase || ("PASE-" + String(i+1).padStart(3,"0")),
+            nombre: r.nombre_invitado || "",
+            pases: Number(r.pases || 1),
+            wa: String(r.whatsapp || ""),
+            email: String(r.correo || ""),
+            confirmado: Boolean(r.confirmado),
+            enviado: Boolean(r.enviado)
+          }));
+          paint();
+        }
+      } catch(e){}
+    }
+
+    async function syncSheets(){
+      if(!GS_URL){ document.getElementById("s-msg").textContent="Sin URL de Google Apps Script configurada."; return; }
+      document.getElementById("s-msg").textContent="Guardando en Google Sheets...";
+      try {
+        const res = await fetch(GS_URL, {
+          method: "POST",
+          body: JSON.stringify({ action: "guardar_invitados", event_id: EVENT_ID, invitados: rows })
+        });
+        const data = await res.json();
+        document.getElementById("s-msg").textContent = data.ok ? ("✓ Guardado en Sheets (" + data.total + " invitados).") : ("Error: " + data.error);
+      } catch(e){
+        document.getElementById("s-msg").textContent = "Error: " + e.message;
+      }
+    }
+
     function addOne(){
       const nom = document.getElementById("c-nom").value.trim();
       if(!nom) return;
@@ -1281,6 +1551,7 @@ Sofía Navarro | 1 | 5544332211 | sofia@mail.com"
       document.getElementById("c-eml").value="";
       paint();
     }
+
     function addBulk(){
       document.getElementById("c-list").value.split(/\\r?\\n/).map(s=>s.trim()).filter(Boolean).forEach(l=>{
         const p=l.split("|").map(x=>x.trim());
@@ -1298,6 +1569,7 @@ Sofía Navarro | 1 | 5544332211 | sofia@mail.com"
       document.getElementById("c-list").value="";
       paint();
     }
+
     function toggleConf(id){
       const r = rows.find(x=>x.id===id);
       if(!r) return;
@@ -1305,21 +1577,26 @@ Sofía Navarro | 1 | 5544332211 | sofia@mail.com"
       if(!r.confirmado) r.enviado = false;
       paint();
     }
+
     function sendWa(id){
       const r = rows.find(x=>x.id===id);
       if(!r || !r.confirmado) return;
-      const msg = encodeURIComponent("¡Hola " + r.nombre + "! Tu invitación a " + CFG.nombres + " incluye " + r.pases + " pase(s) · Código: " + r.codigo + ".");
+      const msg = encodeURIComponent("¡Hola " + r.nombre + "! Tu invitación a " + EVENT_NAMES + " incluye " + r.pases + " pase(s) · Código: " + r.codigo + ".");
       r.enviado = true;
       paint();
+      syncSheets();
       window.open((r.wa ? "https://wa.me/52" + r.wa : "https://wa.me/") + "?text=" + msg, "_blank");
     }
+
     function sendMail(id){
       const r = rows.find(x=>x.id===id);
       if(!r || !r.confirmado || !r.email) return;
       r.enviado = true;
       paint();
-      window.location.href = "mailto:" + encodeURIComponent(r.email) + "?subject=" + encodeURIComponent("Pases · " + CFG.nombres) + "&body=" + encodeURIComponent("Hola " + r.nombre + ", tienes " + r.pases + " pase(s) · Código: " + r.codigo);
+      syncSheets();
+      window.location.href = "mailto:" + encodeURIComponent(r.email) + "?subject=" + encodeURIComponent("Pases · " + EVENT_NAMES) + "&body=" + encodeURIComponent("Hola " + r.nombre + ", tienes " + r.pases + " pase(s) · Código: " + r.codigo);
     }
+
     function paint(){
       const el = document.getElementById("c-rows");
       if(!rows.length){ el.innerHTML='<div class="p-3 text-stone-400">Sin invitados aún.</div>'; return; }
@@ -1337,7 +1614,9 @@ Sofía Navarro | 1 | 5544332211 | sofia@mail.com"
         </div>
       \`).join("");
     }
+
     paint();
+    loadFromSheets();
   <\/script>
 </body>
 </html>`;
@@ -1346,13 +1625,34 @@ Sofía Navarro | 1 | 5544332211 | sofia@mail.com"
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `sitio-pases-${slugify(nombres)}.html`;
+      a.download = `sitio-pases-${slug}.html`;
       a.click();
       URL.revokeObjectURL(url);
     }
 
+    const savedGs = localStorage.getItem("nodo_gs_url");
+    if (savedGs) document.getElementById("gs-url").value = savedGs;
+
     aplicarModeloBase();
     renderTablaInvitados();
+
+    const params = new URLSearchParams(window.location.search);
+    const paramEvento = params.get("evento");
+    const paramGs = params.get("gs") || savedGs;
+    if (paramGs) document.getElementById("gs-url").value = paramGs;
+    if (paramEvento) {
+      document.getElementById("gs-slug").value = paramEvento;
+      if (paramGs) cargarEventoDesdeSheets(paramEvento, paramGs);
+    }
+    if (params.get("invitado")) {
+      document.getElementById("prev-pase-invitado").textContent = params.get("invitado");
+    }
+    if (params.get("pases")) {
+      document.getElementById("prev-asientos").textContent = params.get("pases");
+    }
+    if (params.get("codigo")) {
+      document.getElementById("prev-pase-codigo").textContent = params.get("codigo");
+    }
   </script>
 </body>
 </html>
