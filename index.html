@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NODO Estudio · Invitación Botánica & Generador de Pases</title>
+  <title>NODO Estudio · Muestra, Sobre y Gestor de Pases por Confirmación</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="./elementos-graficos.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -101,7 +101,6 @@
         radial-gradient(ellipse 95% 85% at 50% 50%, rgba(168, 180, 165, 0.34) 0%, rgba(168, 180, 165, 0.16) 58%, transparent 82%);
     }
 
-    /* Borde irregular sutil superior/inferior en foto tipo referencia */
     .borde-rasgado-top {
       clip-path: polygon(0% 10%, 8% 0%, 17% 12%, 28% 2%, 39% 11%, 51% 1%, 63% 12%, 75% 3%, 87% 11%, 100% 2%, 100% 100%, 0% 100%);
     }
@@ -114,15 +113,15 @@
 
   <div class="max-w-7xl mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
 
-    <!-- PANEL IZQUIERDO: GENERADOR DE INVITACIÓN + GENERADOR DE PASES EN WEB -->
+    <!-- PANEL IZQUIERDO: CONFIGURACIÓN DEL DISEÑO + GESTOR DE INVITADOS Y PASES -->
     <section class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-stone-200 p-5 md:p-6 space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-4">
         <div>
-          <h1 class="text-xl font-bold text-stone-900">NODO Estudio · Referencia Botánica & Pases</h1>
-          <p class="text-xs text-stone-500">Diseño fiel a la referencia + animación de sobre + generador de pases por invitado</p>
+          <h1 class="text-xl font-bold text-stone-900">NODO Estudio · Invitación Muestra & Gestor de Pases</h1>
+          <p class="text-xs text-stone-500">Alta uno por uno o por lista · WhatsApp / Correo · Envío habilitado tras confirmar</p>
         </div>
         <span id="badge-paquete" class="px-3 py-1 rounded-full text-xs font-bold bg-stone-900 text-white">
-          Paquete 4 · Completo ($2,400 MXN)
+          Paquete 4 · Completo con Pases ($2,400 MXN)
         </span>
       </div>
 
@@ -145,7 +144,7 @@
             <option value="p1">Paquete 1 · Esencial ($250 MXN)</option>
             <option value="p2">Paquete 2 · Sobre de Cera & Confirmación ($550 MXN)</option>
             <option value="p3">Paquete 3 · Todas las Secciones ($1,200 MXN)</option>
-            <option value="p4" selected>Paquete 4 · Web + Subir Fotos + Pases ($2,400 MXN)</option>
+            <option value="p4" selected>Paquete 4 · Web + Muestra + Pases ($2,400 MXN)</option>
           </select>
         </div>
       </div>
@@ -218,7 +217,7 @@
         </div>
       </div>
 
-      <!-- 4. Datos Principales & Cita -->
+      <!-- 4. Datos Principales & Mensajes -->
       <div class="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-3">
         <p class="text-[11px] font-bold uppercase tracking-wider text-stone-800">Encabezado, Monograma & Mensajes</p>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -355,95 +354,101 @@
             <input type="text" id="txt-adultos" value="Esperamos que comprendan que nuestra celebración es exclusivamente para adultos." oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-xs bg-white">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-stone-700 mb-1">WhatsApp Confirmación</label>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">WhatsApp del Evento</label>
             <input type="tel" id="txt-wa" value="5512345678" oninput="actualizarVista()" class="w-full rounded-lg border-stone-300 border p-2 text-xs bg-white">
           </div>
         </div>
       </div>
 
-      <!-- 7. GENERADOR DE PASES EN LA PÁGINA WEB (PARA QUE EL CLIENTE GENERE LOS PASES QUE REQUIERA CADA INVITADO) -->
-      <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-950">
-              Generador de Pases por Invitado (Desde la Página Web)
-            </p>
-            <p class="text-[11px] text-emerald-900/80">
-              El cliente genera cada pase con nombre, cantidad de pases y código; se refleja en la invitación y puede copiar el enlace o descargar su pase
-            </p>
-          </div>
+      <!-- 7. PANEL DEL CLIENTE: ALTA UNO POR UNO O POR LISTA + ENVÍO TRAS CONFIRMACIÓN -->
+      <div class="p-4 rounded-xl bg-emerald-50/75 border border-emerald-200 space-y-4">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-950">
+            Sitio de Gestión de Pases del Cliente (Uno por Uno o por Lista)
+          </p>
+          <p class="text-[11px] text-emerald-900/80">
+            Agrega invitados, revisa sus datos y <strong>confirma</strong> cada fila antes de enviar por WhatsApp o Correo.
+          </p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-          <div class="sm:col-span-6">
-            <label class="block text-[11px] font-semibold text-stone-700 mb-1">Nombre del Invitado o Familia</label>
-            <input type="text" id="pase-invitado" placeholder="Ej. Familia Pérez López" oninput="actualizarPaseEnVivo()" class="w-full rounded-lg border-stone-300 border p-2 text-xs bg-white">
+        <!-- Alta individual -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-white p-3 rounded-xl border border-emerald-200/80">
+          <div class="sm:col-span-4">
+            <label class="block text-[10px] font-semibold text-stone-600 mb-1">Nombre del Invitado</label>
+            <input type="text" id="inv-nombre" placeholder="Ej. Familia Pérez" oninput="actualizarPaseActivo()" class="w-full rounded-lg border-stone-300 border p-2 text-xs">
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-[10px] font-semibold text-stone-600 mb-1">Pases</label>
+            <input type="number" id="inv-pases" value="2" min="1" max="20" oninput="actualizarPaseActivo()" class="w-full rounded-lg border-stone-300 border p-2 text-xs">
           </div>
           <div class="sm:col-span-3">
-            <label class="block text-[11px] font-semibold text-stone-700 mb-1">Cantidad de Pases</label>
-            <input type="number" id="pase-cantidad" value="2" min="1" max="20" oninput="actualizarPaseEnVivo()" class="w-full rounded-lg border-stone-300 border p-2 text-xs bg-white">
+            <label class="block text-[10px] font-semibold text-stone-600 mb-1">WhatsApp</label>
+            <input type="tel" id="inv-wa" placeholder="5512345678" class="w-full rounded-lg border-stone-300 border p-2 text-xs">
           </div>
           <div class="sm:col-span-3">
-            <label class="block text-[11px] font-semibold text-stone-700 mb-1">Código de Pase</label>
-            <input type="text" id="pase-codigo" value="RJ-001" oninput="actualizarPaseEnVivo()" class="w-full rounded-lg border-stone-300 border p-2 text-xs bg-white">
+            <label class="block text-[10px] font-semibold text-stone-600 mb-1">Correo</label>
+            <input type="email" id="inv-email" placeholder="invitado@correo.com" class="w-full rounded-lg border-stone-300 border p-2 text-xs">
+          </div>
+          <div class="sm:col-span-12 flex flex-wrap items-center justify-between gap-2 pt-1">
+            <button type="button" onclick="agregarInvitadoIndividual()" class="px-3.5 py-2 rounded-lg bg-emerald-800 text-white text-xs font-bold hover:bg-emerald-700">
+              + Agregar Invitado
+            </button>
+            <span id="estado-pases" class="text-[11px] font-medium text-emerald-900"></span>
           </div>
         </div>
 
-        <div class="flex flex-wrap gap-2">
-          <button type="button" onclick="agregarPaseALista()" class="px-3.5 py-2 rounded-lg bg-emerald-800 text-white text-xs font-bold hover:bg-emerald-700">
-            + Generar / Guardar Pase
-          </button>
-          <button type="button" onclick="copiarEnlaceInvitado()" class="px-3.5 py-2 rounded-lg bg-white text-stone-900 border border-stone-300 text-xs font-bold hover:bg-stone-100">
-            Copiar Enlace del Invitado
-          </button>
-          <button type="button" onclick="descargarPaseHtml()" class="px-3.5 py-2 rounded-lg bg-stone-900 text-white text-xs font-bold hover:bg-stone-800">
-            Descargar Pase (.HTML)
+        <!-- Alta por lista -->
+        <div class="bg-white p-3 rounded-xl border border-emerald-200/80 space-y-2">
+          <label class="block text-[10px] font-semibold uppercase tracking-wider text-stone-600">
+            Cargar Lista Rápida (1 invitado por línea: Nombre | Pases | WhatsApp | Correo)
+          </label>
+          <textarea id="lista-masiva" rows="3" placeholder="Familia Gómez | 3 | 5598765432 | gomez@mail.com
+Sofía Navarro | 1 | 5544332211 | sofia@mail.com"
+            class="w-full rounded-lg border-stone-300 border p-2 text-xs font-mono"></textarea>
+          <button type="button" onclick="importarListaInvitados()" class="px-3.5 py-1.5 rounded-lg bg-stone-800 text-white text-xs font-semibold hover:bg-stone-700">
+            Importar Lista
           </button>
         </div>
 
-        <p id="pase-estado" class="text-[11px] font-medium text-emerald-900"></p>
-
-        <!-- Lista de pases generados en la sesión -->
-        <div class="space-y-1.5">
-          <p class="text-[10px] font-bold uppercase tracking-wider text-stone-600">Pases Generados en Esta Sesión</p>
-          <div id="lista-pases-generados" class="divide-y divide-emerald-200/70 bg-white rounded-lg border border-emerald-200 max-h-40 overflow-y-auto text-xs">
-            <div class="p-2.5 text-stone-400 text-[11px]">Aún no has guardado pases en la lista. Escribe un invitado y pulsa "+ Generar / Guardar Pase".</div>
+        <!-- Tabla de invitados: Confirmar antes de enviar -->
+        <div class="bg-white rounded-xl border border-emerald-200 overflow-hidden">
+          <div class="px-3 py-2 bg-emerald-100/60 text-[10px] font-bold uppercase tracking-wider text-emerald-950 flex justify-between">
+            <span>Lista de Invitados</span>
+            <span>Confirmación previa al envío</span>
+          </div>
+          <div id="tabla-invitados" class="divide-y divide-stone-100 max-h-56 overflow-y-auto text-xs">
+            <div class="p-3 text-stone-400 text-[11px]">Agrega un invitado individual o importa una lista para empezar.</div>
           </div>
         </div>
       </div>
 
-      <!-- 8. Exportar o Publicar en GitHub -->
+      <!-- 8. Descargar Invitación de Muestra o Sitio Independiente del Cliente (Sin tocar GitHub) -->
       <div class="p-4 rounded-xl bg-stone-900 text-white space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <p class="text-xs font-bold uppercase tracking-wider text-amber-300">Exportar o Publicar en GitHub</p>
-            <p class="text-[11px] text-stone-300">Descarga el archivo .html o publícalo en eventos/ de GitHub Pages</p>
+            <p class="text-xs font-bold uppercase tracking-wider text-amber-300">
+              Entrega de Muestra y Sitio del Cliente (Sin Acceso a GitHub)
+            </p>
+            <p class="text-[11px] text-stone-300">
+              Descarga la invitación de muestra o el sitio web independiente del cliente con su gestor de pases
+            </p>
           </div>
-          <div class="flex gap-2">
-            <button type="button" onclick="descargarHtml()" class="px-3.5 py-2 bg-white text-stone-900 text-xs font-bold rounded-lg hover:bg-stone-100">
-              Descargar .HTML
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="descargarMuestraHtml()" class="px-3.5 py-2 bg-white text-stone-900 text-xs font-bold rounded-lg hover:bg-stone-100">
+              Descargar Invitación Muestra (.HTML)
             </button>
-            <button type="button" onclick="publicarGitHub()" class="px-3.5 py-2 bg-amber-500 text-stone-950 text-xs font-bold rounded-lg hover:bg-amber-400">
-              Publicar en GitHub
+            <button type="button" onclick="descargarSitioClienteHtml()" class="px-3.5 py-2 bg-amber-500 text-stone-950 text-xs font-bold rounded-lg hover:bg-amber-400">
+              Descargar Sitio Cliente + Pases (.HTML)
             </button>
           </div>
         </div>
-        <details class="text-xs bg-stone-800 rounded-lg p-3">
-          <summary class="cursor-pointer font-medium text-stone-200">Token y nombre de archivo para GitHub</summary>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-3">
-            <input type="password" id="gh-token" placeholder="GitHub Token (ghp_...)" onchange="guardarGh()" class="rounded bg-stone-900 border border-stone-700 px-2.5 py-1.5 text-xs text-white">
-            <input type="text" id="gh-slug" placeholder="rafaela-y-josue" class="rounded bg-stone-900 border border-stone-700 px-2.5 py-1.5 text-xs text-white">
-            <input type="text" id="gh-carpeta" value="eventos" onchange="guardarGh()" class="rounded bg-stone-900 border border-stone-700 px-2.5 py-1.5 text-xs text-white">
-          </div>
-          <p id="gh-estado" class="text-[11px] text-amber-300 mt-2"></p>
-        </details>
       </div>
     </section>
 
-    <!-- PANEL DERECHO: VISTA PREVIA MÓVIL (SOBRE + REFERENCIA BOTÁNICA + PASE GENERADO) -->
+    <!-- PANEL DERECHO: VISTA PREVIA EN VIVO DE LA INVITACIÓN DE MUESTRA -->
     <section class="lg:col-span-5 flex flex-col items-center">
       <div class="flex items-center gap-2 mb-2 text-xs text-stone-500">
-        <span>Vista previa móvil · Referencia Botánica</span>
+        <span>Muestra en vivo · Sobre y Referencia</span>
         <button id="btn-sobre-toggle" type="button" onclick="toggleSobre()" class="px-3 py-1 rounded-full bg-stone-800 text-white text-[11px] font-medium">
           Abrir Sobre
         </button>
@@ -453,14 +458,12 @@
 
         <!-- SOBRE CON ANIMACIÓN + SELLO DE CERA + TARJETA OCULTA HASTA ABRIR -->
         <div id="bloque-sobre-top" onclick="toggleSobre()" class="cursor-pointer w-full relative pt-24 pb-4 px-5 select-none border-b border-black/10">
-          <!-- Tarjeta oculta mientras está cerrado -->
           <div id="tarjeta-mensaje" class="tarjeta-mensaje mx-auto w-[92%] rounded-xl papel-artesanal border border-stone-300/90 p-4 text-center relative">
             <p class="text-[9px] uppercase tracking-[0.26em] opacity-60">Mensaje Especial</p>
             <p id="prev-mensaje-sobre" class="mt-2 text-sm italic leading-relaxed" style="font-family: 'Cormorant Garamond', serif;"></p>
             <p id="prev-firma-sobre" class="mt-2.5 text-2xl leading-none"></p>
           </div>
 
-          <!-- Bolsillo del sobre -->
           <div id="bolsillo-sobre" class="relative -mt-16 rounded-2xl papel-artesanal border border-black/15 shadow-xl min-h-[210px] flex flex-col justify-end p-5 overflow-hidden">
             <div class="absolute inset-0 pointer-events-none"
                  style="background: linear-gradient(33deg, rgba(0,0,0,0.09) 0%, transparent 48%), linear-gradient(-33deg, rgba(0,0,0,0.09) 0%, transparent 48%);"></div>
@@ -485,7 +488,6 @@
         <!-- DISEÑO IDÉNTICO A LA REFERENCIA BOTÁNICA -->
         <div id="lienzo-invitacion" class="relative overflow-hidden pb-8">
 
-          <!-- Follaje botánico en esquinas superiores -->
           <svg class="w-28 h-28 absolute -top-2 -left-2 pointer-events-none opacity-85" viewBox="0 0 120 120" fill="none">
             <path d="M8 112C20 68 48 34 104 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
             <ellipse cx="26" cy="84" rx="13" ry="6" transform="rotate(-48 26 84)" fill="currentColor" fill-opacity="0.45"/>
@@ -501,7 +503,6 @@
             <ellipse cx="88" cy="20" rx="11" ry="5" transform="rotate(-16 88 20)" fill="currentColor" fill-opacity="0.45"/>
           </svg>
 
-          <!-- Cita + Monograma R | J + Subtítulo -->
           <div class="px-7 pt-10 pb-5 text-center relative z-10">
             <p id="prev-cita" class="text-[9px] uppercase tracking-[0.14em] leading-relaxed opacity-80"></p>
             <p id="prev-cita-fuente" class="text-[8px] uppercase tracking-[0.22em] opacity-60 mt-1"></p>
@@ -516,12 +517,10 @@
             <div class="my-1.5 text-xs opacity-60">♥</div>
           </div>
 
-          <!-- Foto 1 (Jardín) con borde superior/inferior tipo referencia -->
           <div id="bloque-foto-1" class="relative my-1">
             <img id="img-foto-1" src="" alt="Fotografía de los novios en jardín" class="w-full h-56 object-cover borde-rasgado-top borde-rasgado-bottom">
           </div>
 
-          <!-- Texto de Invitación + Padres del Novio y de la Novia -->
           <div class="px-6 pt-5 pb-4 text-center space-y-4">
             <p id="prev-invitacion-texto" class="text-[9px] uppercase tracking-[0.15em] leading-relaxed opacity-85"></p>
 
@@ -536,12 +535,10 @@
               </div>
             </div>
 
-            <!-- Nombres Grandes en Caligrafía -->
             <div class="pt-2">
               <h2 id="prev-nombres" class="leading-none break-words"></h2>
             </div>
 
-            <!-- Fecha (Mes · Día de la Semana | Número | Año) -->
             <div class="pt-1">
               <p class="text-[8px] uppercase tracking-[0.22em] opacity-70">Tenemos el honor de invitarte a nuestra boda</p>
               <p id="prev-mes-anio" class="text-xs uppercase tracking-[0.26em] font-medium mt-3"></p>
@@ -554,7 +551,6 @@
             </div>
           </div>
 
-          <!-- Ceremonia y Recepción con Botones Ver Ubicación -->
           <div class="px-6 py-4 text-center space-y-4 border-t border-black/10">
             <div>
               <p id="prev-hora-cer" class="text-xs font-semibold tracking-widest"></p>
@@ -579,32 +575,30 @@
             </div>
           </div>
 
-          <!-- Itinerario de Actividades sobre Mancha Acuarela con Íconos -->
           <div class="my-3 py-5 px-6 mancha-acuarela">
             <p class="text-[10px] uppercase tracking-[0.24em] font-semibold text-center mb-4">Itinerario de Actividades</p>
             <div id="lista-itinerario" class="space-y-3 text-xs"></div>
           </div>
 
-          <!-- Pase / Asientos Reservados Generado por el Cliente -->
           <div class="px-6 py-4 text-center space-y-5 relative">
-            <div id="tarjeta-pase-invitado" class="p-4 rounded-xl border border-current/25 bg-white/80 space-y-2 shadow-sm">
-              <p class="text-[9px] uppercase tracking-[0.22em] font-semibold opacity-70">Pase Personalizado para</p>
-              <p id="prev-pase-invitado" class="text-sm font-bold tracking-wide">Invitado Especial</p>
+            <div id="tarjeta-pase-invitado" class="p-4 rounded-xl border border-current/25 bg-white/80 space-y-1.5 shadow-sm">
+              <p class="text-[9px] uppercase tracking-[0.22em] font-semibold opacity-70">Asientos Reservados Para</p>
+              <p id="prev-pase-invitado" class="text-sm font-bold tracking-wide">Invitado de Muestra</p>
               <div class="inline-flex items-center gap-2 border border-current/40 px-4 py-1 rounded">
                 <span id="prev-asientos" class="text-sm font-bold">2</span>
                 <span class="text-[9px] uppercase tracking-[0.2em]">Pases</span>
               </div>
-              <p class="text-[9px] uppercase tracking-[0.2em] opacity-65">Código: <span id="prev-pase-codigo" class="font-bold">RJ-001</span></p>
+              <p id="prev-pase-codigo-wrap" class="text-[9px] uppercase tracking-[0.2em] opacity-65">
+                Código: <span id="prev-pase-codigo" class="font-bold">MUESTRA-01</span>
+              </p>
             </div>
 
-            <!-- Sugerencia de Regalo -->
             <div class="space-y-1.5 pt-2 border-t border-black/10">
               <p class="text-[10px] uppercase tracking-[0.2em] font-semibold">Sugerencia de Regalo</p>
               <p id="prev-regalos" class="text-[11px] italic leading-relaxed opacity-85" style="font-family: 'Cormorant Garamond', serif;"></p>
               <p class="text-[9px] uppercase tracking-[0.22em] font-semibold opacity-75 pt-1">Lluvia de Sobres</p>
             </div>
 
-            <!-- Confirmación por WhatsApp -->
             <div class="space-y-2 pt-2 border-t border-black/10">
               <p class="text-[10px] uppercase tracking-[0.2em] font-semibold">Confirmación de Asistencia</p>
               <p class="text-[10px] opacity-80">Por favor confirma tu asistencia por mensaje</p>
@@ -614,7 +608,6 @@
               </a>
             </div>
 
-            <!-- Solo Adultos -->
             <div class="space-y-1 pt-2 border-t border-black/10">
               <p class="text-[10px] uppercase tracking-[0.2em] font-semibold">Solo Adultos, Por Favor</p>
               <p id="prev-adultos" class="text-[10px] opacity-80 leading-relaxed"></p>
@@ -623,7 +616,6 @@
             </div>
           </div>
 
-          <!-- Foto 2 de Cierre -->
           <div id="bloque-foto-2" class="mt-2">
             <img id="img-foto-2" src="" alt="Fotografía de cierre" class="w-full h-56 object-cover borde-rasgado-top">
           </div>
@@ -636,9 +628,6 @@
   </div>
 
   <script>
-    const REPO_OWNER = "marypa0305-creator";
-    const REPO_NAME = "DIGITAL-INVITATIOS-CREATOR";
-
     const FOTOS_GENERICAS = {
       boda1: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80",
       boda2: "https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=900&q=80",
@@ -713,13 +702,14 @@
       p1: "Paquete 1 · Esencial ($250 MXN)",
       p2: "Paquete 2 · Sobre de Cera & Confirmación ($550 MXN)",
       p3: "Paquete 3 · Todas las Secciones ($1,200 MXN)",
-      p4: "Paquete 4 · Web + Subir Fotos + Pases ($2,400 MXN)"
+      p4: "Paquete 4 · Web + Muestra + Pases ($2,400 MXN)"
     };
 
     let foto1Base64 = null;
     let foto2Base64 = null;
     let sobreAbierto = false;
-    let pasesGenerados = [];
+    let invitados = [];
+    let invitadoActivoId = null;
 
     function marcarEditado() {
       document.getElementById("modelo-base").value = "personalizado";
@@ -781,130 +771,185 @@
       return `<svg class="w-4 h-4 shrink-0 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>`;
     }
 
-    function actualizarPaseEnVivo() {
-      const invitado = document.getElementById("pase-invitado").value.trim() || "Invitado Especial";
-      const cantidad = Math.max(1, parseInt(document.getElementById("pase-cantidad").value, 10) || 1);
-      const codigo = document.getElementById("pase-codigo").value.trim() || "RJ-001";
+    function actualizarPaseActivo() {
+      const activo = invitados.find(i => i.id === invitadoActivoId);
+      const nombreInput = document.getElementById("inv-nombre").value.trim();
+      const pasesInput = Math.max(1, parseInt(document.getElementById("inv-pases").value, 10) || 2);
 
-      document.getElementById("prev-pase-invitado").textContent = invitado;
-      document.getElementById("prev-asientos").textContent = String(cantidad);
-      document.getElementById("prev-pase-codigo").textContent = codigo;
+      if (activo) {
+        document.getElementById("prev-pase-invitado").textContent = activo.nombre;
+        document.getElementById("prev-asientos").textContent = String(activo.pases);
+        document.getElementById("prev-pase-codigo").textContent = activo.codigo;
+      } else {
+        document.getElementById("prev-pase-invitado").textContent = nombreInput || "Invitado de Muestra";
+        document.getElementById("prev-asientos").textContent = String(pasesInput);
+        document.getElementById("prev-pase-codigo").textContent = "MUESTRA-01";
+      }
     }
 
-    function renderListaPases() {
-      const cont = document.getElementById("lista-pases-generados");
-      if (!pasesGenerados.length) {
-        cont.innerHTML = `<div class="p-2.5 text-stone-400 text-[11px]">Aún no has guardado pases en la lista. Escribe un invitado y pulsa "+ Generar / Guardar Pase".</div>`;
+    function crearRegistroInvitado(nombre, pases, wa, email) {
+      const idx = invitados.length + 1;
+      return {
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        codigo: `PASE-${String(idx).padStart(3, "0")}`,
+        nombre: nombre.trim(),
+        pases: Math.max(1, parseInt(pases, 10) || 1),
+        wa: (wa || "").replace(/\D/g, ""),
+        email: (email || "").trim(),
+        confirmado: false,
+        enviado: false
+      };
+    }
+
+    function agregarInvitadoIndividual() {
+      const nombre = document.getElementById("inv-nombre").value.trim();
+      const pases = document.getElementById("inv-pases").value;
+      const wa = document.getElementById("inv-wa").value;
+      const email = document.getElementById("inv-email").value;
+
+      if (!nombre) {
+        document.getElementById("estado-pases").textContent = "Ingresa el nombre del invitado.";
         return;
       }
-      cont.innerHTML = pasesGenerados.map((p, idx) => `
-        <div class="p-2 flex items-center justify-between gap-2">
-          <div>
-            <span class="font-semibold text-stone-800">${p.invitado}</span>
-            <span class="text-stone-500"> · ${p.cantidad} pase(s) · <code class="text-emerald-800">${p.codigo}</code></span>
-          </div>
-          <button type="button" onclick="seleccionarPase(${idx})" class="px-2.5 py-1 rounded bg-emerald-100 text-emerald-900 font-semibold text-[11px] hover:bg-emerald-200">
-            Ver Pase
-          </button>
-        </div>
-      `).join("");
+
+      const reg = crearRegistroInvitado(nombre, pases, wa, email);
+      invitados.push(reg);
+      invitadoActivoId = reg.id;
+
+      document.getElementById("inv-nombre").value = "";
+      document.getElementById("inv-wa").value = "";
+      document.getElementById("inv-email").value = "";
+
+      renderTablaInvitados();
+      actualizarPaseActivo();
+      document.getElementById("estado-pases").textContent = `Agregado "${reg.nombre}". Confírmalo antes de enviar.`;
     }
 
-    function agregarPaseALista() {
-      const invitado = document.getElementById("pase-invitado").value.trim();
-      const cantidad = Math.max(1, parseInt(document.getElementById("pase-cantidad").value, 10) || 1);
-      const codigo = document.getElementById("pase-codigo").value.trim() || `RJ-${String(pasesGenerados.length + 1).padStart(3, "0")}`;
+    function importarListaInvitados() {
+      const raw = document.getElementById("lista-masiva").value.trim();
+      if (!raw) return;
 
-      if (!invitado) {
-        document.getElementById("pase-estado").textContent = "Escribe el nombre del invitado antes de guardar el pase.";
-        return;
-      }
+      const lineas = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      let agregados = 0;
 
-      pasesGenerados.push({ invitado, cantidad, codigo });
-      document.getElementById("pase-codigo").value = `RJ-${String(pasesGenerados.length + 1).padStart(3, "0")}`;
-      actualizarPaseEnVivo();
-      renderListaPases();
-      document.getElementById("pase-estado").textContent = `Pase generado para "${invitado}" (${cantidad} pase(s) · ${codigo}).`;
-    }
-
-    function seleccionarPase(idx) {
-      const p = pasesGenerados[idx];
-      if (!p) return;
-      document.getElementById("pase-invitado").value = p.invitado;
-      document.getElementById("pase-cantidad").value = p.cantidad;
-      document.getElementById("pase-codigo").value = p.codigo;
-      actualizarPaseEnVivo();
-      document.getElementById("pase-estado").textContent = `Mostrando pase de ${p.invitado} (${p.cantidad} pase(s)).`;
-    }
-
-    function construirUrlPase(invitado, cantidad, codigo) {
-      const baseUrl = window.location.href.split("?")[0];
-      const params = new URLSearchParams({
-        invitado: invitado || "Invitado Especial",
-        pases: String(Math.max(1, parseInt(cantidad, 10) || 1)),
-        codigo: codigo || "RJ-001"
+      lineas.forEach(linea => {
+        const partes = linea.split("|").map(p => p.trim());
+        if (partes[0]) {
+          const reg = crearRegistroInvitado(partes[0], partes[1] || 2, partes[2] || "", partes[3] || "");
+          invitados.push(reg);
+          invitadoActivoId = reg.id;
+          agregados++;
+        }
       });
-      return `${baseUrl}?${params.toString()}`;
+
+      document.getElementById("lista-masiva").value = "";
+      renderTablaInvitados();
+      actualizarPaseActivo();
+      document.getElementById("estado-pases").textContent = `${agregados} invitado(s) agregados. Confirma cada fila para habilitar el envío.`;
     }
 
-    async function copiarEnlaceInvitado() {
-      const invitado = document.getElementById("pase-invitado").value.trim() || "Invitado Especial";
-      const cantidad = document.getElementById("pase-cantidad").value || "2";
-      const codigo = document.getElementById("pase-codigo").value.trim() || "RJ-001";
-      const link = construirUrlPase(invitado, cantidad, codigo);
-      try {
-        await navigator.clipboard.writeText(link);
-        document.getElementById("pase-estado").textContent = `Enlace copiado: ${link}`;
-      } catch (_) {
-        document.getElementById("pase-estado").textContent = `Enlace listo: ${link}`;
+    function toggleConfirmarInvitado(id) {
+      const item = invitados.find(i => i.id === id);
+      if (!item) return;
+      item.confirmado = !item.confirmado;
+      if (!item.confirmado) item.enviado = false;
+      renderTablaInvitados();
+    }
+
+    function seleccionarInvitadoVista(id) {
+      invitadoActivoId = id;
+      actualizarPaseActivo();
+      renderTablaInvitados();
+    }
+
+    function enviarInvitadoWhatsApp(id) {
+      const item = invitados.find(i => i.id === id);
+      if (!item || !item.confirmado) return;
+      const nombresNovios = document.getElementById("txt-nombres").value || "Rafaela & Josué";
+      const texto = `¡Hola ${item.nombre}! Te compartimos tu invitación para la boda de ${nombresNovios}. Tienes ${item.pases} pase(s) asignado(s) · Código: ${item.codigo}.`;
+      const tel = item.wa ? `52${item.wa}` : "";
+      const url = tel
+        ? `https://wa.me/${tel}?text=${encodeURIComponent(texto)}`
+        : `https://wa.me/?text=${encodeURIComponent(texto)}`;
+      item.enviado = true;
+      renderTablaInvitados();
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function enviarInvitadoCorreo(id) {
+      const item = invitados.find(i => i.id === id);
+      if (!item || !item.confirmado || !item.email) return;
+      const nombresNovios = document.getElementById("txt-nombres").value || "Rafaela & Josué";
+      const asunto = encodeURIComponent(`Invitación y Pases · ${nombresNovios}`);
+      const cuerpo = encodeURIComponent(
+        `Hola ${item.nombre},\n\n` +
+        `Aquí tienes los detalles de tus pases para ${nombresNovios}:\n` +
+        `• Cantidad de pases: ${item.pases}\n` +
+        `• Código de pase: ${item.codigo}\n\n` +
+        `¡Te esperamos!`
+      );
+      item.enviado = true;
+      renderTablaInvitados();
+      window.location.href = `mailto:${encodeURIComponent(item.email)}?subject=${asunto}&body=${cuerpo}`;
+    }
+
+    function renderTablaInvitados() {
+      const cont = document.getElementById("tabla-invitados");
+      if (!invitados.length) {
+        cont.innerHTML = `<div class="p-3 text-stone-400 text-[11px]">Agrega un invitado individual o importa una lista para empezar.</div>`;
+        return;
       }
-    }
 
-    function descargarPaseHtml() {
-      const invitado = document.getElementById("pase-invitado").value.trim() || "Invitado Especial";
-      const cantidad = Math.max(1, parseInt(document.getElementById("pase-cantidad").value, 10) || 1);
-      const codigo = document.getElementById("pase-codigo").value.trim() || "RJ-001";
-      const nombres = document.getElementById("txt-nombres").value || "Rafaela & Josué";
-      const tipo = document.getElementById("txt-tipo").value || "NUESTRA BODA";
-      const fecha = document.getElementById("txt-fecha").value || "";
-      const lugar = document.getElementById("txt-lugar").value || "";
-      const recepcion = document.getElementById("txt-recepcion").value || "";
-      const primario = document.getElementById("col-primario").value;
-      const bg = document.getElementById("col-bg").value;
+      cont.innerHTML = invitados.map(item => {
+        const esActivo = item.id === invitadoActivoId;
+        const puedeEnviar = item.confirmado;
+        return `
+          <div class="p-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${esActivo ? "bg-emerald-50/70" : ""}">
+            <div class="space-y-0.5">
+              <div class="flex items-center gap-2 flex-wrap">
+                <button type="button" onclick="seleccionarInvitadoVista('${item.id}')" class="font-bold text-stone-900 underline decoration-dotted">
+                  ${item.nombre}
+                </button>
+                <span class="px-2 py-0.5 rounded bg-stone-100 text-stone-700 text-[10px] font-semibold">${item.pases} pase(s)</span>
+                <span class="text-[10px] text-stone-400">${item.codigo}</span>
+                ${item.enviado ? `<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 text-[10px] font-bold">Enviado</span>` : ""}
+              </div>
+              <p class="text-[10px] text-stone-500">
+                WA: ${item.wa || "—"} · Correo: ${item.email || "—"}
+              </p>
+            </div>
 
-      const htmlPase = `<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pase · ${invitado}</title>
-  <script src="https://cdn.tailwindcss.com"><\/script>
-  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
-</head>
-<body style="background:${bg}; font-family:'Montserrat',sans-serif;" class="min-h-screen flex items-center justify-center p-4">
-  <div class="max-w-sm w-full bg-white rounded-2xl border-2 p-6 text-center shadow-lg" style="border-color:${primario};">
-    <p class="text-[10px] uppercase tracking-[0.26em] text-stone-500">${tipo}</p>
-    <p class="text-4xl mt-1" style="font-family:'Allura',cursive; color:${primario};">${nombres}</p>
-    <div class="my-4 border-t border-b border-dashed border-stone-300 py-4 space-y-1.5">
-      <p class="text-[10px] uppercase tracking-[0.2em] text-stone-500">Pase Personalizado</p>
-      <p class="text-lg font-bold text-stone-900">${invitado}</p>
-      <p class="text-sm font-semibold" style="color:${primario};">${cantidad} ${cantidad === 1 ? "Pase" : "Pases"}</p>
-      <p class="text-[11px] text-stone-500">Código: <strong>${codigo}</strong></p>
-    </div>
-    <p class="text-xs text-stone-600"><strong>Fecha:</strong> ${fecha}</p>
-    <p class="text-xs text-stone-600 mt-1"><strong>Ceremonia:</strong> ${lugar}</p>
-    <p class="text-xs text-stone-600 mt-1"><strong>Recepción:</strong> ${recepcion}</p>
-  </div>
-</body>
-</html>`;
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="toggleConfirmarInvitado('${item.id}')"
+                class="px-2.5 py-1 rounded text-[10px] font-bold border ${
+                  item.confirmado
+                    ? "bg-emerald-700 text-white border-emerald-700"
+                    : "bg-amber-50 text-amber-950 border-amber-300"
+                }">
+                ${item.confirmado ? "✓ Confirmado" : "Confirmar"}
+              </button>
 
-      const blob = new Blob([htmlPase], { type: "text/html;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `pase-${slugify(invitado)}-${slugify(codigo)}.html`;
-      a.click();
-      URL.revokeObjectURL(url);
+              <button type="button" onclick="enviarInvitadoWhatsApp('${item.id}')" ${!puedeEnviar ? "disabled" : ""}
+                class="px-2.5 py-1 rounded text-[10px] font-bold ${
+                  puedeEnviar
+                    ? "bg-green-600 text-white hover:bg-green-500"
+                    : "bg-stone-100 text-stone-400 cursor-not-allowed"
+                }">
+                WhatsApp
+              </button>
+
+              <button type="button" onclick="enviarInvitadoCorreo('${item.id}')" ${(!puedeEnviar || !item.email) ? "disabled" : ""}
+                class="px-2.5 py-1 rounded text-[10px] font-bold ${
+                  (puedeEnviar && item.email)
+                    ? "bg-stone-900 text-white hover:bg-stone-800"
+                    : "bg-stone-100 text-stone-400 cursor-not-allowed"
+                }">
+                Correo
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
     }
 
     function aplicarModeloBase() {
@@ -935,7 +980,7 @@
       document.getElementById("txt-fecha").value = m.fecha;
       document.getElementById("txt-hora").value = m.hora;
       document.getElementById("txt-hora-recep").value = m.horaRecep;
-      document.getElementById("pase-cantidad").value = m.asientos;
+      document.getElementById("inv-pases").value = m.asientos;
       document.getElementById("txt-lugar").value = m.lugar;
       document.getElementById("txt-recepcion").value = m.recepcion;
       document.getElementById("txt-itinerario").value = m.itinerario;
@@ -949,7 +994,6 @@
 
       sobreAbierto = false;
       actualizarVista();
-      actualizarPaseEnVivo();
     }
 
     function actualizarVista() {
@@ -993,17 +1037,11 @@
       const adultos = document.getElementById("txt-adultos").value;
       const waNum = document.getElementById("txt-wa").value.replace(/\D/g, "");
 
-      const slugInput = document.getElementById("gh-slug");
-      if (slugInput && !slugInput.dataset.manual) {
-        slugInput.value = slugify(nombres);
-      }
-
       const marco = document.getElementById("marco-movil");
       marco.style.backgroundColor = bg;
       marco.style.color = texto;
       marco.style.fontFamily = fuenteCuerpo;
 
-      // Sobre y tarjeta oculta al estar cerrado
       document.getElementById("bolsillo-sobre").style.backgroundColor = papelSobre;
       document.getElementById("solapa-sobre").style.backgroundColor = papelSobre;
       document.getElementById("sello-cera").style.backgroundColor = cera;
@@ -1027,7 +1065,6 @@
 
       sincronizarSobre();
 
-      // Referencia botánica
       const lienzo = document.getElementById("lienzo-invitacion");
       lienzo.style.color = primario;
 
@@ -1122,7 +1159,7 @@
       const tarjetaPase = document.getElementById("tarjeta-pase-invitado");
       tarjetaPase.style.color = texto;
       tarjetaPase.style.borderColor = primario;
-      actualizarPaseEnVivo();
+      actualizarPaseActivo();
 
       document.getElementById("prev-regalos").textContent = regalos;
       document.getElementById("prev-regalos").style.color = texto;
@@ -1135,35 +1172,26 @@
       document.getElementById("prev-adultos").style.color = texto;
     }
 
-    function construirHtmlExportable() {
-      const nombres = document.getElementById("txt-nombres").value || "Invitación";
+    function descargarMuestraHtml() {
+      const nombres = document.getElementById("txt-nombres").value || "Muestra";
       const marco = document.getElementById("marco-movil").cloneNode(true);
       marco.classList.remove("sobre-abierto");
       marco.style.height = "auto";
       marco.style.maxHeight = "none";
-
-      marco.querySelectorAll("img").forEach(img => {
-        const s = img.getAttribute("src") || "";
-        if (s.startsWith("./")) {
-          img.setAttribute("src", `https://${REPO_OWNER}.github.io/${REPO_NAME}/${s.slice(2)}`);
-        }
-      });
 
       const trigger = marco.querySelector("[onclick='toggleSobre()']");
       if (trigger) {
         trigger.setAttribute("onclick", "this.parentElement.classList.toggle('sobre-abierto');");
       }
 
-      return `<!DOCTYPE html>
+      const html = `<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${nombres}</title>
+  <title>Muestra · ${nombres}</title>
   <script src="https://cdn.tailwindcss.com"><\/script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Allura&family=Bodoni+Moda:ital,wght@0,400;0,600;1,400&family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=DM+Serif+Display:ital@0;1&family=Great+Vibes&family=Italianno&family=Josefin+Sans:wght@300;400;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&family=Marcellus&family=Montserrat:wght@300;400;500;600&family=Parisienne&family=Petit+Formal+Script&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Prata&family=Raleway:wght@300;400;500;600&family=Sacramento&family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     .papel-artesanal { background-image: radial-gradient(rgba(55,40,25,0.05) 0.85px, transparent 0.85px), repeating-linear-gradient(24deg, rgba(255,255,255,0.16) 0px, rgba(255,255,255,0.16) 2px, transparent 2px, transparent 6px); background-size: 13px 13px, 100% 100%; }
     .escena-sobre { perspective: 1400px; }
@@ -1180,104 +1208,151 @@
 </head>
 <body class="m-0 min-h-screen flex items-center justify-center bg-stone-100 p-3">
   ${marco.outerHTML}
-  <script>
-    const q = new URLSearchParams(window.location.search);
-    if (q.get("invitado")) {
-      const el = document.getElementById("prev-pase-invitado");
-      if (el) el.textContent = q.get("invitado");
-    }
-    if (q.get("pases")) {
-      const el = document.getElementById("prev-asientos");
-      if (el) el.textContent = q.get("pases");
-    }
-    if (q.get("codigo")) {
-      const el = document.getElementById("prev-pase-codigo");
-      if (el) el.textContent = q.get("codigo");
-    }
-  <\/script>
 </body>
 </html>`;
-    }
 
-    function descargarHtml() {
-      const slug = slugify(document.getElementById("gh-slug").value || document.getElementById("txt-nombres").value);
-      const blob = new Blob([construirHtmlExportable()], { type: "text/html;charset=utf-8" });
+      const blob = new Blob([html], { type: "text/html;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `${slug}.html`;
+      a.download = `muestra-${slugify(nombres)}.html`;
       a.click();
       URL.revokeObjectURL(url);
     }
 
-    function guardarGh() {
-      localStorage.setItem("gh_token_inv", document.getElementById("gh-token").value.trim());
-      localStorage.setItem("gh_carpeta_inv", document.getElementById("gh-carpeta").value.trim() || "eventos");
+    function descargarSitioClienteHtml() {
+      const nombres = document.getElementById("txt-nombres").value || "Evento";
+      const datosIniciales = JSON.stringify(invitados);
+      const configEvento = JSON.stringify({
+        nombres,
+        tipo: document.getElementById("txt-tipo").value || "NUESTRA BODA",
+        fecha: document.getElementById("txt-fecha").value || "",
+        lugar: document.getElementById("txt-lugar").value || "",
+        recepcion: document.getElementById("txt-recepcion").value || "",
+        primario: document.getElementById("col-primario").value,
+        bg: document.getElementById("col-bg").value
+      });
+
+      const sitioCliente = `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestión de Pases · ${nombres}</title>
+  <script src="https://cdn.tailwindcss.com"><\/script>
+</head>
+<body class="bg-stone-100 text-stone-800 min-h-screen p-4 md:p-8">
+  <div class="max-w-3xl mx-auto bg-white rounded-2xl shadow-sm border border-stone-200 p-6 space-y-5">
+    <div>
+      <h1 class="text-xl font-bold text-stone-900">Panel de Invitados y Pases · ${nombres}</h1>
+      <p class="text-xs text-stone-500">Da de alta invitados uno por uno o por lista y confirma antes de enviar por WhatsApp o correo.</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-stone-50 p-3 rounded-xl border">
+      <input id="c-nom" placeholder="Nombre invitado" class="sm:col-span-4 border rounded-lg p-2 text-xs bg-white">
+      <input id="c-pas" type="number" min="1" value="2" class="sm:col-span-2 border rounded-lg p-2 text-xs bg-white">
+      <input id="c-wa" placeholder="WhatsApp" class="sm:col-span-3 border rounded-lg p-2 text-xs bg-white">
+      <input id="c-eml" placeholder="Correo" class="sm:col-span-3 border rounded-lg p-2 text-xs bg-white">
+      <button onclick="addOne()" class="sm:col-span-12 py-2 rounded-lg bg-stone-900 text-white text-xs font-bold">+ Agregar Invitado</button>
+    </div>
+    <div class="space-y-2">
+      <textarea id="c-list" rows="3" placeholder="Familia López | 2 | 5512345678 | lopez@mail.com" class="w-full border rounded-lg p-2 text-xs font-mono"></textarea>
+      <button onclick="addBulk()" class="px-3.5 py-1.5 rounded-lg bg-stone-700 text-white text-xs font-semibold">Importar Lista</button>
+    </div>
+    <div id="c-rows" class="divide-y border rounded-xl overflow-hidden text-xs"></div>
+  </div>
+  <script>
+    const CFG = ${configEvento};
+    let rows = ${datosIniciales};
+    function addOne(){
+      const nom = document.getElementById("c-nom").value.trim();
+      if(!nom) return;
+      rows.push({
+        id: String(Date.now()+Math.random()),
+        codigo: "PASE-" + String(rows.length+1).padStart(3,"0"),
+        nombre: nom,
+        pases: Math.max(1, parseInt(document.getElementById("c-pas").value,10)||1),
+        wa: (document.getElementById("c-wa").value||"").replace(/\\D/g,""),
+        email: document.getElementById("c-eml").value.trim(),
+        confirmado: false,
+        enviado: false
+      });
+      document.getElementById("c-nom").value="";
+      document.getElementById("c-wa").value="";
+      document.getElementById("c-eml").value="";
+      paint();
     }
-
-    async function publicarGitHub() {
-      const token = document.getElementById("gh-token").value.trim();
-      const carpeta = (document.getElementById("gh-carpeta").value.trim() || "eventos").replace(/^\/+|\/+$/g, "");
-      const slug = slugify(document.getElementById("gh-slug").value || document.getElementById("txt-nombres").value);
-      const estado = document.getElementById("gh-estado");
-
-      if (!token) {
-        estado.textContent = "Pega tu GitHub Token en la sección desplegable de arriba para publicar.";
-        return;
-      }
-
-      guardarGh();
-      const ruta = `${carpeta}/${slug}.html`;
-      const api = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${ruta}`;
-      const b64 = btoa(unescape(encodeURIComponent(construirHtmlExportable())));
-      estado.textContent = "Publicando en GitHub...";
-
-      try {
-        let sha = undefined;
-        const resGet = await fetch(api, { headers: { Authorization: `Bearer ${token}` } });
-        if (resGet.ok) {
-          const j = await resGet.json();
-          sha = j.sha;
-        }
-        const resPut = await fetch(api, {
-          method: "PUT",
-          headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-          body: JSON.stringify({
-            message: `Publica ${ruta}`,
-            content: b64,
-            ...(sha ? { sha } : {})
-          })
+    function addBulk(){
+      document.getElementById("c-list").value.split(/\\r?\\n/).map(s=>s.trim()).filter(Boolean).forEach(l=>{
+        const p=l.split("|").map(x=>x.trim());
+        if(p[0]) rows.push({
+          id: String(Date.now()+Math.random()),
+          codigo: "PASE-" + String(rows.length+1).padStart(3,"0"),
+          nombre: p[0],
+          pases: Math.max(1, parseInt(p[1],10)||2),
+          wa: (p[2]||"").replace(/\\D/g,""),
+          email: p[3]||"",
+          confirmado: false,
+          enviado: false
         });
-        if (!resPut.ok) {
-          const err = await resPut.json();
-          throw new Error(err.message || "Error al publicar");
-        }
-        const linkFinal = `https://${REPO_OWNER}.github.io/${REPO_NAME}/${ruta}`;
-        estado.innerHTML = `¡Listo! En ~1 min estará activa en: <a href="${linkFinal}" target="_blank" class="underline font-bold">${linkFinal}</a>`;
-      } catch (e) {
-        estado.textContent = `Error: ${e.message}`;
-      }
+      });
+      document.getElementById("c-list").value="";
+      paint();
     }
+    function toggleConf(id){
+      const r = rows.find(x=>x.id===id);
+      if(!r) return;
+      r.confirmado = !r.confirmado;
+      if(!r.confirmado) r.enviado = false;
+      paint();
+    }
+    function sendWa(id){
+      const r = rows.find(x=>x.id===id);
+      if(!r || !r.confirmado) return;
+      const msg = encodeURIComponent("¡Hola " + r.nombre + "! Tu invitación a " + CFG.nombres + " incluye " + r.pases + " pase(s) · Código: " + r.codigo + ".");
+      r.enviado = true;
+      paint();
+      window.open((r.wa ? "https://wa.me/52" + r.wa : "https://wa.me/") + "?text=" + msg, "_blank");
+    }
+    function sendMail(id){
+      const r = rows.find(x=>x.id===id);
+      if(!r || !r.confirmado || !r.email) return;
+      r.enviado = true;
+      paint();
+      window.location.href = "mailto:" + encodeURIComponent(r.email) + "?subject=" + encodeURIComponent("Pases · " + CFG.nombres) + "&body=" + encodeURIComponent("Hola " + r.nombre + ", tienes " + r.pases + " pase(s) · Código: " + r.codigo);
+    }
+    function paint(){
+      const el = document.getElementById("c-rows");
+      if(!rows.length){ el.innerHTML='<div class="p-3 text-stone-400">Sin invitados aún.</div>'; return; }
+      el.innerHTML = rows.map(r => \`
+        <div class="p-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <strong>\${r.nombre}</strong> · \${r.pases} pase(s) · <span class="text-stone-400">\${r.codigo}</span>
+            <div class="text-[11px] text-stone-500">WA: \${r.wa||"—"} · Correo: \${r.email||"—"} \${r.enviado?"· <b class='text-emerald-700'>Enviado</b>":""}</div>
+          </div>
+          <div class="flex gap-1.5">
+            <button onclick="toggleConf('\${r.id}')" class="px-2.5 py-1 rounded border text-[11px] font-bold \${r.confirmado?'bg-emerald-700 text-white border-emerald-700':'bg-amber-50 border-amber-300'}">\${r.confirmado?'✓ Confirmado':'Confirmar'}</button>
+            <button onclick="sendWa('\${r.id}')" \${!r.confirmado?'disabled':''} class="px-2.5 py-1 rounded text-[11px] font-bold \${r.confirmado?'bg-green-600 text-white':'bg-stone-100 text-stone-400'}">WhatsApp</button>
+            <button onclick="sendMail('\${r.id}')" \${(!r.confirmado||!r.email)?'disabled':''} class="px-2.5 py-1 rounded text-[11px] font-bold \${(r.confirmado&&r.email)?'bg-stone-900 text-white':'bg-stone-100 text-stone-400'}">Correo</button>
+          </div>
+        </div>
+      \`).join("");
+    }
+    paint();
+  <\/script>
+</body>
+</html>`;
 
-    document.getElementById("gh-slug").addEventListener("input", e => {
-      e.target.dataset.manual = e.target.value.trim() ? "1" : "";
-    });
-
-    const tok = localStorage.getItem("gh_token_inv");
-    const carp = localStorage.getItem("gh_carpeta_inv");
-    if (tok) document.getElementById("gh-token").value = tok;
-    if (carp) document.getElementById("gh-carpeta").value = carp;
+      const blob = new Blob([sitioCliente], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `sitio-pases-${slugify(nombres)}.html`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
 
     aplicarModeloBase();
-
-    // Si se abre con parámetros ?invitado=...&pases=...&codigo=...
-    const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get("invitado") || urlParams.get("pases") || urlParams.get("codigo")) {
-      if (urlParams.get("invitado")) document.getElementById("pase-invitado").value = urlParams.get("invitado");
-      if (urlParams.get("pases")) document.getElementById("pase-cantidad").value = urlParams.get("pases");
-      if (urlParams.get("codigo")) document.getElementById("pase-codigo").value = urlParams.get("codigo");
-      actualizarPaseEnVivo();
-    }
+    renderTablaInvitados();
   </script>
 </body>
 </html>
